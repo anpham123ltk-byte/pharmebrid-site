@@ -90,9 +90,13 @@
                 <label for="post-excerpt">Mô tả ngắn</label>
                 <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="300" required></textarea>
 
-                <label for="post-body">Nội dung bài viết</label>
-                <textarea id="post-body" name="body" rows="12" maxlength="20000" required></textarea>
-                <p class="admin-field-hint">Nội dung dạng văn bản; xuống dòng được giữ nguyên khi hiển thị.</p>
+                <span class="admin-form-label" id="post-body-label">Nội dung bài viết</span>
+                <div id="article-sections" class="article-editor-sections" aria-labelledby="post-body-label"></div>
+                <button class="article-editor-add" id="add-article-section" type="button">
+                  <span aria-hidden="true">+</span>
+                  Thêm tiêu đề và nội dung
+                </button>
+                <p class="admin-field-hint" id="post-body-hint">Mỗi phần có thể gồm một tiêu đề nhỏ và nhiều đoạn nội dung.</p>
 
                 <label for="post-image">Ảnh bìa (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
                 <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />

@@ -1,4 +1,5 @@
 import { supabase } from "./supabaseClient.js";
+import { parseArticleBody, serializeArticleBody } from "./article-content.js";
 
 const loginPanel = document.querySelector("#admin-login");
 const loginForm = document.querySelector("#admin-login-form");
@@ -11,7 +12,8 @@ const formHeading = document.querySelector("#editor-heading");
 const formStatus = document.querySelector("#post-form-status");
 const titleInput = document.querySelector("#post-title");
 const excerptInput = document.querySelector("#post-excerpt");
-const bodyInput = document.querySelector("#post-body");
+const articleSectionsContainer = document.querySelector("#article-sections");
+const addArticleSectionButton = document.querySelector("#add-article-section");
 const imageInput = document.querySelector("#post-image");
 const imagePreviewWrap = document.querySelector("#image-preview-wrap");
 const imagePreview = document.querySelector("#image-preview");
@@ -27,6 +29,7 @@ const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 let posts = [];
 let editingPost = null;
 let previewObjectUrl = null;
+let articleSections = [{ heading: "", paragraphs: [""] }];
 
 function setMessage(element, message, isError = false) {
   element.textContent = message;
@@ -53,8 +56,130 @@ function renderImagePreview(url, alt = "Xem trước ảnh bìa") {
   imagePreviewWrap.hidden = !url;
 }
 
+function createArticleEditorButton(label, className) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = className;
+  const icon = document.createElement("span");
+  icon.setAttribute("aria-hidden", "true");
+  icon.textContent = "+";
+  button.append(icon, document.createTextNode(` ${label}`));
+  return button;
+}
+
+function renderArticleSections(focusTarget) {
+  const sectionElements = articleSections.map((section, sectionIndex) => {
+    const fieldset = document.createElement("fieldset");
+    fieldset.className = "article-editor-section";
+
+    const legend = document.createElement("legend");
+    legend.textContent = `Phần ${sectionIndex + 1}`;
+
+    const headingRow = document.createElement("div");
+    headingRow.className = "article-editor-heading-row";
+
+    const headingField = document.createElement("label");
+    headingField.className = "article-editor-title-field";
+    headingField.append(document.createTextNode("Tiêu đề nhỏ"));
+    const headingInput = document.createElement("input");
+    headingInput.type = "text";
+    headingInput.maxLength = 140;
+    headingInput.placeholder = "Ví dụ: Nguyên nhân và dấu hiệu";
+    headingInput.value = section.heading;
+    headingInput.dataset.sectionIndex = String(sectionIndex);
+    headingInput.className = "article-editor-title";
+    headingInput.addEventListener("input", () => {
+      articleSections[sectionIndex].heading = headingInput.value;
+    });
+    headingField.append(headingInput);
+
+    const removeSectionButton = document.createElement("button");
+    removeSectionButton.type = "button";
+    removeSectionButton.className = "article-editor-remove";
+    removeSectionButton.textContent = "Xóa phần";
+    removeSectionButton.setAttribute("aria-label", `Xóa phần ${sectionIndex + 1}`);
+    removeSectionButton.disabled = articleSections.length === 1;
+    removeSectionButton.addEventListener("click", () => {
+      articleSections.splice(sectionIndex, 1);
+      renderArticleSections();
+    });
+    headingRow.append(headingField, removeSectionButton);
+
+    const paragraphs = document.createElement("div");
+    paragraphs.className = "article-editor-paragraphs";
+    section.paragraphs.forEach((paragraph, paragraphIndex) => {
+      const paragraphRow = document.createElement("div");
+      paragraphRow.className = "article-editor-paragraph-row";
+
+      const paragraphField = document.createElement("label");
+      paragraphField.className = "article-editor-paragraph-field";
+      paragraphField.append(document.createTextNode(`Nội dung ${paragraphIndex + 1}`));
+      const textarea = document.createElement("textarea");
+      textarea.rows = 4;
+      textarea.maxLength = 20000;
+      textarea.placeholder = "Nhập nội dung đoạn văn...";
+      textarea.value = paragraph;
+      textarea.dataset.sectionIndex = String(sectionIndex);
+      textarea.dataset.paragraphIndex = String(paragraphIndex);
+      textarea.addEventListener("input", () => {
+        articleSections[sectionIndex].paragraphs[paragraphIndex] = textarea.value;
+      });
+      paragraphField.append(textarea);
+
+      const removeParagraphButton = document.createElement("button");
+      removeParagraphButton.type = "button";
+      removeParagraphButton.className = "article-editor-remove";
+      removeParagraphButton.textContent = "Xóa";
+      removeParagraphButton.setAttribute(
+        "aria-label",
+        `Xóa nội dung ${paragraphIndex + 1} của phần ${sectionIndex + 1}`,
+      );
+      removeParagraphButton.disabled = section.paragraphs.length === 1;
+      removeParagraphButton.addEventListener("click", () => {
+        articleSections[sectionIndex].paragraphs.splice(paragraphIndex, 1);
+        renderArticleSections();
+      });
+      paragraphRow.append(paragraphField, removeParagraphButton);
+      paragraphs.append(paragraphRow);
+    });
+
+    const addParagraphButton = createArticleEditorButton(
+      "Thêm nội dung dưới tiêu đề",
+      "article-editor-add",
+    );
+    addParagraphButton.addEventListener("click", () => {
+      articleSections[sectionIndex].paragraphs.push("");
+      renderArticleSections({
+        kind: "paragraph",
+        sectionIndex,
+        paragraphIndex: articleSections[sectionIndex].paragraphs.length - 1,
+      });
+    });
+
+    fieldset.append(legend, headingRow, paragraphs, addParagraphButton);
+    return fieldset;
+  });
+
+  articleSectionsContainer.replaceChildren(...sectionElements);
+  if (focusTarget?.kind === "heading") {
+    articleSectionsContainer
+      .querySelector(`.article-editor-title[data-section-index="${focusTarget.sectionIndex}"]`)
+      ?.focus();
+  } else if (focusTarget?.kind === "paragraph") {
+    articleSectionsContainer
+      .querySelector(
+        `textarea[data-section-index="${focusTarget.sectionIndex}"][data-paragraph-index="${focusTarget.paragraphIndex}"]`,
+      )
+      ?.focus();
+  }
+}
+
+renderArticleSections();
+
 function resetEditor() {
   postForm.reset();
+  articleSections = [{ heading: "", paragraphs: [""] }];
+  renderArticleSections();
   editingPost = null;
   formHeading.textContent = "Bài viết mới";
   removeImageInput.disabled = false;
@@ -224,6 +349,11 @@ removeImageInput.addEventListener("change", () => {
 
 newPostButton.addEventListener("click", resetEditor);
 
+addArticleSectionButton.addEventListener("click", () => {
+  articleSections.push({ heading: "", paragraphs: [""] });
+  renderArticleSections({ kind: "heading", sectionIndex: articleSections.length - 1 });
+});
+
 postForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!supabase) return;
@@ -232,10 +362,30 @@ postForm.addEventListener("submit", async (event) => {
   const shouldPublish = submitter?.value === "publish";
   const title = titleInput.value.trim();
   const excerpt = excerptInput.value.trim();
-  const body = bodyInput.value.trim();
+  const hasParagraphContent = articleSections.some((section) =>
+    section.paragraphs.some((paragraph) => paragraph.trim()),
+  );
+  const bodyLength = articleSections.reduce(
+    (total, section) => total
+      + section.heading.trim().length
+      + section.paragraphs.reduce(
+        (paragraphTotal, paragraph) => paragraphTotal + paragraph.trim().length,
+        0,
+      ),
+    0,
+  );
+  const body = serializeArticleBody(articleSections);
   const imageFile = imageInput.files[0];
-  if (!title || !excerpt || !body) {
-    setMessage(formStatus, "Vui lòng nhập tiêu đề, mô tả ngắn và nội dung bài viết.", true);
+  if (!title || !excerpt) {
+    setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn của bài viết.", true);
+    return;
+  }
+  if (!hasParagraphContent) {
+    setMessage(formStatus, "Vui lòng thêm ít nhất một đoạn nội dung cho bài viết.", true);
+    return;
+  }
+  if (bodyLength > 20000) {
+    setMessage(formStatus, "Nội dung bài viết không được vượt quá 20.000 ký tự.", true);
     return;
   }
   if (!slugify(title)) {
@@ -338,7 +488,15 @@ postsList.addEventListener("click", async (event) => {
     editingPost = post;
     titleInput.value = post.title;
     excerptInput.value = post.excerpt;
-    bodyInput.value = post.body;
+    const parsedBody = parseArticleBody(post.body);
+    articleSections = parsedBody.format === "structured"
+      ? parsedBody.sections.map((section) => ({
+        heading: section.heading,
+        paragraphs: section.paragraphs.length ? [...section.paragraphs] : [""],
+      }))
+      : [{ heading: "", paragraphs: [parsedBody.text] }];
+    if (!articleSections.length) articleSections = [{ heading: "", paragraphs: [""] }];
+    renderArticleSections();
     imageInput.value = "";
     removeImageInput.checked = false;
     formHeading.textContent = "Chỉnh sửa bài viết";

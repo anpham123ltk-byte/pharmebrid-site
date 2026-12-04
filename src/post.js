@@ -1,4 +1,5 @@
 import { supabase } from "./supabaseClient.js";
+import { parseArticleBody } from "./article-content.js";
 
 const statusMessage = document.querySelector("#article-status");
 const articleContent = document.querySelector("#article-content");
@@ -6,6 +7,31 @@ const articleTitle = document.querySelector("#article-title");
 const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
 const articleImage = document.querySelector("#article-image");
+
+function renderArticleBody(body) {
+  const parsedBody = parseArticleBody(body);
+  if (parsedBody.format === "legacy") {
+    articleBody.textContent = parsedBody.text;
+    return;
+  }
+
+  const content = document.createDocumentFragment();
+  for (const section of parsedBody.sections) {
+    if (section.heading.trim()) {
+      const heading = document.createElement("h2");
+      heading.textContent = section.heading;
+      content.append(heading);
+    }
+
+    for (const paragraph of section.paragraphs) {
+      if (!paragraph.trim()) continue;
+      const paragraphElement = document.createElement("p");
+      paragraphElement.textContent = paragraph;
+      content.append(paragraphElement);
+    }
+  }
+  articleBody.replaceChildren(content);
+}
 
 async function loadArticle() {
   const slug = new URLSearchParams(window.location.search).get("slug");
@@ -43,7 +69,7 @@ async function loadArticle() {
       month: "long",
       day: "numeric",
     });
-    articleBody.textContent = post.body;
+    renderArticleBody(post.body);
     if (post.cover_image_path) {
       articleImage.src = supabase.storage
         .from("article-images")
