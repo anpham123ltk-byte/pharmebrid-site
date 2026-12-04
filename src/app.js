@@ -1,13 +1,24 @@
 const themeToggle = document.querySelector(".theme-toggle");
 const themeLabel = themeToggle.querySelector(".theme-label");
 
-themeToggle.addEventListener("click", () => {
-  const isDark = document.body.classList.toggle("dark");
+function updateThemeToggle(isDark) {
   themeToggle.setAttribute(
     "aria-label",
     isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối",
   );
   themeLabel.textContent = isDark ? "Giao diện sáng" : "Giao diện tối";
+}
+
+updateThemeToggle(document.documentElement.classList.contains("dark"));
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.documentElement.classList.toggle("dark");
+  updateThemeToggle(isDark);
+  try {
+    localStorage.setItem("pharmebrid-theme", isDark ? "dark" : "light");
+  } catch (error) {
+    console.error("Unable to save theme preference:", error);
+  }
 });
 
 const contactWidget = document.querySelector(".contact-widget");

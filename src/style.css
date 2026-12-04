@@ -243,7 +243,7 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-links a { color: #718276; font-size: 11px; transition: color .2s; }
 .footer-links a:hover { color: #456b50; }
 
-body.dark {
+:root.dark {
   color-scheme: dark;
   --page: #17201b;
   --surface: #202a24;
@@ -256,46 +256,46 @@ body.dark {
   --green-pale: #324238;
   --shadow: 0 10px 32px rgb(0 0 0 / 15%);
 }
-body.dark .sidebar { background: var(--surface); }
-body.dark .brand-logo img { filter: brightness(1.5) saturate(.9); }
-body.dark .site-footer { background: var(--surface-soft); }
-body.dark .footer-wordmark strong, body.dark .footer-links h2 { color: #e8f0e9; }
-body.dark .footer-wordmark > span, body.dark .footer-contact-list > a, body.dark .footer-contact-list > span, body.dark .footer-links a { color: #bdcfc1; }
-body.dark .footer-contact-list i { color: #bdd3bb; }
-body.dark .contact-details h1, body.dark .contact-message h2, body.dark .contact-form label { color: #e8f0e9; }
-body.dark .contact-details-list a { color: #88b8ff; }
-body.dark .contact-detail-icon { background: #283c5a; color: #9dc5ff; }
-body.dark .contact-form input, body.dark .contact-form textarea { border-color: var(--line); }
-body.dark .breadcrumb strong, body.dark .hero-copy h1, body.dark .info-card h3, body.dark .panel-heading h2, body.dark .product-panel h3, body.dark .contact-card h2, body.dark .faq-section summary { color: #f0f4ef; }
-body.dark .nav-link.active, body.dark .button-dark { background: #4f7658; color: #fff; }
-body.dark .nav-link:hover { background: #405f48; color: #fff; }
-body.dark .feature-row { background: #29362e; }
-body.dark .contact-card { background: var(--surface-soft); }
-body.dark .hero-card { background: #28372d; }
-body.dark .hero-copy h1 span, body.dark .feature-copy h2 span { color: #bed6b9; }
-body.dark .hero-description, body.dark .hero-proof, body.dark .feature-copy p { color: #c2cec3; }
-body.dark .eyebrow, body.dark .section-kicker { color: #bdcfba; }
-body.dark .hero-art::before { background: #334438; }
-body.dark .art-orbit { border-color: #536959; }
-body.dark .orbit-two { border-color: #485e4d; }
-body.dark .bottle-cap, body.dark .bottle-neck, body.dark .bottle-body, body.dark .mini-bottle { border-color: #bec9b6; background-color: #e7e8d8; }
-body.dark .info-card, body.dark .mini-panel, body.dark .faq-section { border-color: #3b4940; }
-body.dark .icon-sage, body.dark .check-mark { background: #3b5040; }
-body.dark .icon-peach { background: #55453b; }
-body.dark .icon-blue { background: #3c4d58; }
-body.dark .mini-product-art { background: #2b382f; }
-body.dark .mini-orbit { border-color: #526553; background: #344237; }
-body.dark .faq-section details, body.dark .profile-link, body.dark .panel-foot-link { border-color: var(--line); }
-body.dark .breadcrumb, body.dark .nav-link, body.dark .theme-toggle, body.dark .info-card p, body.dark .product-panel > p, body.dark .faq-section details p { color: #c1ccc3; }
-body.dark .card-label, body.dark .product-category, body.dark .faq-aside, body.dark .today-label { color: #b9c8ba; }
-body.dark .subtle-link, body.dark .art-caption { color: #b8c5ba; }
-body.dark .art-caption strong { color: #d7e4d4; }
-body.dark .text-link, body.dark .panel-foot-link, body.dark .contact-card > a { color: #c4ddc1; }
-body.dark .contact-button, body.dark .panel-cta { border-color: #526255; color: #d1e0cf; }
-body.dark .contact-button:hover, body.dark .panel-cta:hover { background: #2d3b31; }
-body.dark .hero-proof .proof-icon { background: #405b45; color: #e0ecdd; }
-body.dark .toggle-track { background: #66836b; }
-body.dark .toggle-track span { transform: translateX(13px); }
+:root.dark body .sidebar { background: var(--surface); }
+:root.dark body .brand-logo img { filter: brightness(1.5) saturate(.9); }
+:root.dark body .site-footer { background: var(--surface-soft); }
+:root.dark body .footer-wordmark strong, :root.dark body .footer-links h2 { color: #e8f0e9; }
+:root.dark body .footer-wordmark > span, :root.dark body .footer-contact-list > a, :root.dark body .footer-contact-list > span, :root.dark body .footer-links a { color: #bdcfc1; }
+:root.dark body .footer-contact-list i { color: #bdd3bb; }
+:root.dark body .contact-details h1, :root.dark body .contact-message h2, :root.dark body .contact-form label { color: #e8f0e9; }
+:root.dark body .contact-details-list a { color: #88b8ff; }
+:root.dark body .contact-detail-icon { background: #283c5a; color: #9dc5ff; }
+:root.dark body .contact-form input, :root.dark body .contact-form textarea { border-color: var(--line); }
+:root.dark body .breadcrumb strong, :root.dark body .hero-copy h1, :root.dark body .info-card h3, :root.dark body .panel-heading h2, :root.dark body .product-panel h3, :root.dark body .contact-card h2, :root.dark body .faq-section summary { color: #f0f4ef; }
+:root.dark body .nav-link.active, :root.dark body .button-dark { background: #4f7658; color: #fff; }
+:root.dark body .nav-link:hover { background: #405f48; color: #fff; }
+:root.dark body .feature-row { background: #29362e; }
+:root.dark body .contact-card { background: var(--surface-soft); }
+:root.dark body .hero-card { background: #28372d; }
+:root.dark body .hero-copy h1 span, :root.dark body .feature-copy h2 span { color: #bed6b9; }
+:root.dark body .hero-description, :root.dark body .hero-proof, :root.dark body .feature-copy p { color: #c2cec3; }
+:root.dark body .eyebrow, :root.dark body .section-kicker { color: #bdcfba; }
+:root.dark body .hero-art::before { background: #334438; }
+:root.dark body .art-orbit { border-color: #536959; }
+:root.dark body .orbit-two { border-color: #485e4d; }
+:root.dark body .bottle-cap, :root.dark body .bottle-neck, :root.dark body .bottle-body, :root.dark body .mini-bottle { border-color: #bec9b6; background-color: #e7e8d8; }
+:root.dark body .info-card, :root.dark body .mini-panel, :root.dark body .faq-section { border-color: #3b4940; }
+:root.dark body .icon-sage, :root.dark body .check-mark { background: #3b5040; }
+:root.dark body .icon-peach { background: #55453b; }
+:root.dark body .icon-blue { background: #3c4d58; }
+:root.dark body .mini-product-art { background: #2b382f; }
+:root.dark body .mini-orbit { border-color: #526553; background: #344237; }
+:root.dark body .faq-section details, :root.dark body .profile-link, :root.dark body .panel-foot-link { border-color: var(--line); }
+:root.dark body .breadcrumb, :root.dark body .nav-link, :root.dark body .theme-toggle, :root.dark body .info-card p, :root.dark body .product-panel > p, :root.dark body .faq-section details p { color: #c1ccc3; }
+:root.dark body .card-label, :root.dark body .product-category, :root.dark body .faq-aside, :root.dark body .today-label { color: #b9c8ba; }
+:root.dark body .subtle-link, :root.dark body .art-caption { color: #b8c5ba; }
+:root.dark body .art-caption strong { color: #d7e4d4; }
+:root.dark body .text-link, :root.dark body .panel-foot-link, :root.dark body .contact-card > a { color: #c4ddc1; }
+:root.dark body .contact-button, :root.dark body .panel-cta { border-color: #526255; color: #d1e0cf; }
+:root.dark body .contact-button:hover, :root.dark body .panel-cta:hover { background: #2d3b31; }
+:root.dark body .hero-proof .proof-icon { background: #405b45; color: #e0ecdd; }
+:root.dark body .toggle-track { background: #66836b; }
+:root.dark body .toggle-track span { transform: translateX(13px); }
 
 @media (min-width: 1500px) {
   .hero-card { min-height: 375px; }
@@ -508,7 +508,7 @@ body.dark .toggle-track span { transform: translateX(13px); }
 .zalo-icon { background: #1182fc; }
 .contact-option-icon .zalo-menu-logo { width: 40px; height: 40px; object-fit: contain; }
 .call-icon { background: var(--green-dark); }
-body.dark .call-icon { background: #52775a; }
+:root.dark body .call-icon { background: #52775a; }
 .articles-section { padding-top: 43px; }
 .articles-heading { margin-bottom: 25px; }
 .articles-heading h1 { margin: 0 0 9px; font-family: Manrope, sans-serif; font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.5px; }
@@ -600,15 +600,15 @@ body.dark .call-icon { background: #52775a; }
 .admin-post-action { min-height: 30px; padding: 0 9px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--text); font: inherit; font-size: 9px; cursor: pointer; }
 .admin-post-action:hover { background: var(--surface-soft); }
 .admin-post-action.is-destructive { color: #b4463c; }
-body.dark .admin-save-status { color: #b5d4ae; }
-body.dark .admin-save-status.is-error, body.dark .article-status.is-error { color: #ffaaa0; }
-body.dark .admin-post-state.is-published { color: #b5d4ae; }
+:root.dark body .admin-save-status { color: #b5d4ae; }
+:root.dark body .admin-save-status.is-error, :root.dark body .article-status.is-error { color: #ffaaa0; }
+:root.dark body .admin-post-state.is-published { color: #b5d4ae; }
 @media (max-width: 850px) {
   .admin-workspace { grid-template-columns: minmax(0, 1fr); }
   .articles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-body.dark .admin-save-status { color: #b5d4ae; }
-body.dark .admin-save-status.is-error { color: #ffaaa0; }
+:root.dark body .admin-save-status { color: #b5d4ae; }
+:root.dark body .admin-save-status.is-error { color: #ffaaa0; }
 @keyframes contact-menu-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
