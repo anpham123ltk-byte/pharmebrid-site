@@ -6,6 +6,10 @@ const articlesStatus = document.querySelector("#articles-status");
 function createArticleCard(post) {
   const article = document.createElement("article");
   article.className = "article-card";
+  const link = document.createElement("a");
+  link.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
+  link.className = "article-card-link";
+  link.setAttribute("aria-label", `Đọc bài viết: ${post.title}`);
 
   if (post.cover_image_path) {
     const image = document.createElement("img");
@@ -14,7 +18,7 @@ function createArticleCard(post) {
       .getPublicUrl(post.cover_image_path).data.publicUrl;
     image.alt = "";
     image.loading = "lazy";
-    article.append(image);
+    link.append(image);
   }
 
   const copy = document.createElement("div");
@@ -30,12 +34,9 @@ function createArticleCard(post) {
   title.textContent = post.title;
   const excerpt = document.createElement("p");
   excerpt.textContent = post.excerpt;
-  const link = document.createElement("a");
-  link.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
-  link.className = "article-read-link";
-  link.textContent = "Đọc bài viết";
-  copy.append(date, title, excerpt, link);
-  article.append(copy);
+  copy.append(date, title, excerpt);
+  link.append(copy);
+  article.append(link);
   return article;
 }
 
