@@ -1,0 +1,66 @@
+const themeToggle = document.querySelector(".theme-toggle");
+const themeLabel = themeToggle.querySelector(".theme-label");
+
+themeToggle.addEventListener("click", () => {
+  const isDark = document.body.classList.toggle("dark");
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối",
+  );
+  themeLabel.textContent = isDark ? "Giao diện sáng" : "Giao diện tối";
+});
+
+const contactWidget = document.querySelector(".contact-widget");
+const contactToggle = contactWidget.querySelector(".contact-launcher");
+const contactOptions = contactWidget.querySelector(".contact-options");
+const contactForm = document.querySelector("#contact-form");
+
+function setContactMenuOpen(isOpen) {
+  contactToggle.setAttribute("aria-expanded", String(isOpen));
+  contactToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Đóng menu liên hệ" : "Mở menu liên hệ",
+  );
+  contactOptions.hidden = !isOpen;
+}
+
+contactWidget.addEventListener("mouseenter", () => {
+  setContactMenuOpen(true);
+});
+
+contactWidget.addEventListener("mouseleave", () => {
+  setContactMenuOpen(false);
+});
+
+contactToggle.addEventListener("click", () => {
+  setContactMenuOpen(contactToggle.getAttribute("aria-expanded") !== "true");
+});
+
+contactOptions.addEventListener("click", (event) => {
+  if (event.target.closest("a")) setContactMenuOpen(false);
+});
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name")).trim();
+    const phone = String(formData.get("phone")).trim();
+    const subject = String(formData.get("subject")).trim() || `Liên hệ từ ${name}`;
+    const message = String(formData.get("message")).trim();
+    const body = [`Họ tên: ${name}`, `Số điện thoại: ${phone}`, "", message].join("\n");
+
+    window.location.href = `mailto:yanwangyu580@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (!contactWidget.contains(event.target)) setContactMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && contactToggle.getAttribute("aria-expanded") === "true") {
+    setContactMenuOpen(false);
+    contactToggle.focus();
+  }
+});

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Liên hệ Pharmabrid." />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Liên hệ — Pharmabrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="index.html#home" aria-label="Pharmabrid, về trang chủ">
+          <picture class="brand-logo">
+            <img src="assets/pharmabrid-logo-transparent.png" alt="Pharmabrid — Connecting values, building trust" />
+          </picture>
+        </a>
+
+        <nav class="main-nav">
+          <a class="nav-link" href="index.html#home" aria-label="Tổng quan">
+            <span>Tổng quan</span>
+          </a>
+          <a class="nav-link" href="index.html#home" aria-label="Sản phẩm">
+            <span>Sản phẩm</span>
+          </a>
+          <a class="nav-link" href="index.html#home" aria-label="Thành phần">
+            <span>Thành phần</span>
+          </a>
+          <a class="nav-link" href="index.html#home" aria-label="Lưu ý an toàn">
+            <span>Lưu ý an toàn</span>
+          </a>
+          <a class="nav-link active" href="contact.html" aria-label="Liên hệ" aria-current="page">
+            <span>Liên hệ</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
+            <span class="theme-label">Giao diện tối</span>
+            <span class="toggle-track"><span></span></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content empty-main" id="contact" aria-label="Thông tin liên hệ">
+        <section class="contact-section" aria-labelledby="contact-title">
+          <div class="contact-details">
+            <h1 id="contact-title">Giữ liên lạc với chúng tôi.</h1>
+            <ul class="contact-details-list">
+              <li>
+                <span class="contact-detail-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+                <span>211 Nguyễn Đình Chính, Phú Nhuận, TP. Hồ Chí Minh</span>
+              </li>
+              <li>
+                <span class="contact-detail-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <a href="tel:0346474143">0346474143</a>
+              </li>
+              <li>
+                <span class="contact-detail-icon" aria-hidden="true"><i class="fa-regular fa-envelope"></i></span>
+                <a href="mailto:yanwangyu580@gmail.com">yanwangyu580@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <div class="contact-message">
+            <h2>Gửi tin nhắn.</h2>
+            <form class="contact-form" id="contact-form">
+              <label>
+                <span>Họ tên <strong>*</strong></span>
+                <input name="name" type="text" autocomplete="name" required />
+              </label>
+              <label>
+                <span>Số điện thoại <strong>*</strong></span>
+                <input name="phone" type="tel" autocomplete="tel" required />
+              </label>
+              <label class="contact-field-full">
+                <span>Tiêu đề</span>
+                <input name="subject" type="text" />
+              </label>
+              <label class="contact-field-full">
+                <span>Nội dung <strong>*</strong></span>
+                <textarea name="message" rows="5" required></textarea>
+              </label>
+              <button class="contact-submit" type="submit">Gửi tin nhắn</button>
+              <p class="contact-form-note">Nút gửi sẽ mở ứng dụng email mặc định trên thiết bị của bạn.</p>
+            </form>
+          </div>
+          <div class="contact-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.2426586290107!2d106.67055321225754!3d10.792717758845624!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175292b033938f3%3A0xfd8491fde32332ab!2zMjExIE5ndXnhu4VuIMSQw6xuaCBDaMOtbmgsIFBow7ogTmh14bqtbiwgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e0!3m2!1svi!2s!4v1796374703887!5m2!1svi!2s"
+              title="Bản đồ 211 Nguyễn Đình Chính, Phú Nhuận, TP. Hồ Chí Minh"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-columns">
+            <section class="footer-company" aria-label="Thông tin Pharmabrid">
+              <a class="footer-wordmark" href="index.html#home">
+                <strong>PHARMABRID</strong>
+                <span>CONNECTING VALUES, BUILDING TRUST</span>
+              </a>
+              <div class="footer-contact-list">
+                <a href="mailto:yanwangyu580@gmail.com">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span>yanwangyu580@gmail.com</span>
+                </a>
+                <span>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>TP. Hồ Chí Minh</span>
+                </span>
+              </div>
+            </section>
+            <nav class="footer-links" aria-label="Về Pharmabrid">
+              <h2>Về Pharmabrid</h2>
+              <a href="index.html#home">Về chúng tôi</a>
+              <a href="index.html#home">Sản phẩm</a>
+              <a href="contact.html">Liên hệ</a>
+            </nav>
+            <nav class="footer-links" aria-label="Thông tin Pharmabrid">
+              <h2>Thông tin Pharmabrid</h2>
+              <a href="index.html#home">Câu hỏi thường gặp</a>
+              <a href="index.html#home">Lưu ý an toàn</a>
+            </nav>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <nav class="contact-widget" aria-label="Liên hệ nhanh">
+      <div class="contact-options" id="contact-options" hidden>
+        <a class="contact-option" href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-option-icon messenger-icon" aria-hidden="true">
+            <i class="fa-brands fa-facebook-messenger"></i>
+          </span>
+          <span>Messenger</span>
+        </a>
+        <a class="contact-option" href="https://zalo.me/0346474143" target="_blank" rel="noopener nofollow">
+          <span class="contact-option-icon zalo-icon" aria-hidden="true">
+            <img class="zalo-menu-logo" src="https://vutruso.com/wp-content/uploads/2024/05/zalo-2.png" alt="" />
+          </span>
+          <span>Zalo</span>
+        </a>
+        <a class="contact-option" href="tel:0346474143">
+          <span class="contact-option-icon call-icon" aria-hidden="true">
+            <i class="fa-solid fa-phone"></i>
+          </span>
+          <span>Gọi Ngay</span>
+        </a>
+      </div>
+      <button class="contact-launcher" type="button" aria-expanded="false" aria-controls="contact-options" aria-label="Mở menu liên hệ">
+        <div class="animated_zalo infinite zoomIn_zalo cmoz-alo-circle" aria-hidden="true"></div>
+        <div class="animated_zalo infinite pulse_zalo cmoz-alo-circle-fill" aria-hidden="true"></div>
+        <i class="fa-solid fa-message launcher-chat" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </body>
+</html>
