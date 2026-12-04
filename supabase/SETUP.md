@@ -1,7 +1,9 @@
 # Supabase setup
 
 1. Create a Supabase project.
-2. In **SQL Editor**, run [`schema.sql`](./schema.sql).
+2. In **SQL Editor**, run [`schema.sql`](./schema.sql). It enables RLS for
+   `posts` and `admin_users` and installs the post and image-storage policies.
+   Run it again on an existing project to apply policy updates.
 3. In **Authentication → Users**, create the admin user with an email and password.
    Keep public sign-ups disabled; only accounts allowlisted in `admin_users` can
    manage posts.
@@ -20,6 +22,8 @@
 7. Deploy the site. Open `admin.html`, sign in with the admin account, and
    publish an article. Only published articles are visible on the public site.
 
-The publishable key is intended for browser use and is restricted by the SQL
-policies. Never put a Supabase `service_role` or secret key in this website,
-GitHub Pages, or a `VITE_` variable.
+The website's HTML and JavaScript are public. Admin UI checks are not an access
+control boundary; the RLS policies in `schema.sql` enforce who can read drafts
+or write posts and images. The publishable key is intended for browser use and
+is restricted by those policies. Never put a Supabase `service_role` or secret
+key in this website, GitHub Pages, or a `VITE_` variable.

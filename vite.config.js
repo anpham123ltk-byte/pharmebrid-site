@@ -3,21 +3,29 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 const rootDirectory = fileURLToPath(new URL(".", import.meta.url));
+const sourceDirectory = resolve(rootDirectory, "src");
+const publicDirectory = resolve(rootDirectory, "public");
+const isGitHubActions = process.env.GITHUB_ACTIONS === "true";
 const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
-const base =
-  process.env.GITHUB_ACTIONS === "true" && repositoryName
-    ? `/${repositoryName}/`
-    : "/";
+if (isGitHubActions && !repositoryName) {
+  throw new Error("GITHUB_REPOSITORY must be set when building for GitHub Pages.");
+}
+const base = isGitHubActions ? `/${repositoryName}/` : "/";
 
 export default defineConfig({
+  root: sourceDirectory,
+  envDir: rootDirectory,
+  publicDir: publicDirectory,
   base,
   build: {
+    outDir: resolve(rootDirectory, "dist"),
+    emptyOutDir: true,
     rollupOptions: {
       input: {
-        main: resolve(rootDirectory, "index.html"),
-        contact: resolve(rootDirectory, "contact.html"),
-        admin: resolve(rootDirectory, "admin.html"),
-        post: resolve(rootDirectory, "post.html"),
+        main: resolve(sourceDirectory, "index.html"),
+        contact: resolve(sourceDirectory, "contact.html"),
+        admin: resolve(sourceDirectory, "admin.html"),
+        post: resolve(sourceDirectory, "post.html"),
       },
     },
   },
