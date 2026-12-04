@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Đăng nhập để quản lý bài viết Pharmabrid." />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Quản trị bài viết — Pharmabrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="index.html" aria-label="Pharmabrid, về trang chủ">
+          <picture class="brand-logo">
+            <img src="assets/pharmabrid-logo-transparent.png" alt="Pharmabrid — Connecting values, building trust" />
+          </picture>
+        </a>
+        <nav class="main-nav" aria-label="Điều hướng trang">
+          <a class="nav-link" href="index.html#articles"><span>Bài viết</span></a>
+          <a class="nav-link" href="contact.html"><span>Liên hệ</span></a>
+          <a class="nav-link active" href="admin.html" aria-current="page"><span>Quản trị</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
+            <span class="theme-label">Giao diện tối</span>
+            <span class="toggle-track"><span></span></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content admin-main">
+        <header class="admin-heading">
+          <div>
+            <p class="admin-eyebrow">PHARMABRID · QUẢN TRỊ</p>
+            <h1>Quản lý bài viết</h1>
+            <p class="admin-intro">Soạn bài, lưu bản nháp hoặc xuất bản lên website.</p>
+          </div>
+          <a class="admin-view-site" href="index.html#articles">
+            Xem bài viết <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+
+        <section class="admin-panel admin-login-panel" id="admin-login" aria-labelledby="login-heading">
+          <div class="admin-panel-heading">
+            <div>
+              <p class="admin-section-kicker">KHU VỰC QUẢN TRỊ</p>
+              <h2 id="login-heading">Đăng nhập</h2>
+            </div>
+            <span class="admin-panel-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+          </div>
+          <form id="admin-login-form" class="admin-form">
+            <label for="admin-email">Email quản trị</label>
+            <input id="admin-email" name="email" type="email" autocomplete="username" required />
+            <label for="admin-password">Mật khẩu</label>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required />
+            <button class="admin-save" type="submit">Đăng nhập</button>
+            <p class="admin-save-status" id="login-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="admin-dashboard" hidden>
+          <div class="admin-dashboard-bar">
+            <p>Đang đăng nhập: <strong id="admin-user-email"></strong></p>
+            <button class="admin-reset" id="admin-logout" type="button">Đăng xuất</button>
+          </div>
+
+          <div class="admin-workspace">
+            <section class="admin-panel" aria-labelledby="editor-heading">
+              <div class="admin-panel-heading">
+                <div>
+                  <p class="admin-section-kicker">BIÊN TẬP</p>
+                  <h2 id="editor-heading">Bài viết mới</h2>
+                </div>
+                <span class="admin-panel-icon" aria-hidden="true"><i class="fa-regular fa-pen-to-square"></i></span>
+              </div>
+
+              <form id="post-form" class="admin-form">
+                <label for="post-title">Tiêu đề</label>
+                <input id="post-title" name="title" type="text" maxlength="140" required />
+
+                <label for="post-excerpt">Mô tả ngắn</label>
+                <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="300" required></textarea>
+
+                <label for="post-body">Nội dung bài viết</label>
+                <textarea id="post-body" name="body" rows="12" maxlength="20000" required></textarea>
+                <p class="admin-field-hint">Nội dung dạng văn bản; xuống dòng được giữ nguyên khi hiển thị.</p>
+
+                <label for="post-image">Ảnh bìa (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
+                <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+                <div class="admin-image-preview" id="image-preview-wrap" hidden>
+                  <img id="image-preview" alt="Xem trước ảnh bìa" />
+                  <label class="admin-remove-image">
+                    <input id="remove-image" type="checkbox" />
+                    Gỡ ảnh bìa hiện tại
+                  </label>
+                </div>
+
+                <div class="admin-form-actions">
+                  <button class="admin-reset" id="new-post" type="button">Bài viết mới</button>
+                  <button class="admin-reset" type="submit" name="publishState" value="draft">Lưu nháp</button>
+                  <button class="admin-save" type="submit" name="publishState" value="publish">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                    Xuất bản
+                  </button>
+                </div>
+                <p class="admin-save-status" id="post-form-status" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+
+            <section class="admin-panel" aria-labelledby="posts-heading">
+              <div class="admin-panel-heading">
+                <div>
+                  <p class="admin-section-kicker">NỘI DUNG WEBSITE</p>
+                  <h2 id="posts-heading">Bài viết của bạn</h2>
+                </div>
+                <span class="admin-list-count" id="posts-count">—</span>
+              </div>
+              <p class="admin-save-status" id="posts-list-status" role="status" aria-live="polite">Đang tải bài viết…</p>
+              <div class="admin-post-list" id="posts-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-columns">
+            <section class="footer-company" aria-label="Thông tin Pharmabrid">
+              <a class="footer-wordmark" href="index.html">
+                <strong>PHARMABRID</strong>
+                <span>CONNECTING VALUES, BUILDING TRUST</span>
+              </a>
+              <div class="footer-contact-list">
+                <a href="mailto:yanwangyu580@gmail.com">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span>yanwangyu580@gmail.com</span>
+                </a>
+                <span>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>TP. Hồ Chí Minh</span>
+                </span>
+              </div>
+            </section>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <nav class="contact-widget" aria-label="Liên hệ">
+      <div class="contact-options" id="contact-options" hidden>
+        <a class="contact-option" href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-option-icon messenger-icon" aria-hidden="true"><i class="fa-brands fa-facebook-messenger"></i></span>
+          <span>Messenger</span>
+        </a>
+        <a class="contact-option" href="https://zalo.me/0346474143" target="_blank" rel="noopener nofollow">
+          <span class="contact-option-icon zalo-icon" aria-hidden="true">
+            <img class="zalo-menu-logo" src="https://vutruso.com/wp-content/uploads/2024/05/zalo-2.png" alt="" />
+          </span>
+          <span>Zalo</span>
+        </a>
+        <a class="contact-option" href="tel:0346474143">
+          <span class="contact-option-icon call-icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+          <span>Gọi Ngay</span>
+        </a>
+      </div>
+      <button class="contact-launcher" type="button" aria-expanded="false" aria-controls="contact-options" aria-label="Mở menu liên hệ">
+        <div class="animated_zalo infinite zoomIn_zalo cmoz-alo-circle" aria-hidden="true"></div>
+        <div class="animated_zalo infinite pulse_zalo cmoz-alo-circle-fill" aria-hidden="true"></div>
+        <i class="fa-solid fa-message launcher-chat" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </body>
+</html>

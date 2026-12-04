@@ -16,6 +16,8 @@ export default defineConfig({
       input: {
         main: resolve(rootDirectory, "index.html"),
         contact: resolve(rootDirectory, "contact.html"),
+        admin: resolve(rootDirectory, "admin.html"),
+        post: resolve(rootDirectory, "post.html"),
       },
     },
   },

@@ -17,6 +17,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.js"></script>
+    <script type="module" src="articles.js"></script>
   </head>
   <body>
     <div class="page-shell">
@@ -27,22 +28,9 @@
           </picture>
         </a>
 
-        <nav class="main-nav">
-          <a class="nav-link active" href="#home" aria-label="Tổng quan">
-            <span>Tổng quan</span>
-          </a>
-          <a class="nav-link" href="#home" aria-label="Sản phẩm">
-            <span>Sản phẩm</span>
-          </a>
-          <a class="nav-link" href="#home" aria-label="Thành phần">
-            <span>Thành phần</span>
-          </a>
-          <a class="nav-link" href="#home" aria-label="Lưu ý an toàn">
-            <span>Lưu ý an toàn</span>
-          </a>
-          <a class="nav-link" href="contact.html" aria-label="Liên hệ">
-            <span>Liên hệ</span>
-          </a>
+        <nav class="main-nav" aria-label="Điều hướng trang">
+          <a class="nav-link active" href="#articles" aria-current="page"><span>Bài viết</span></a>
+          <a class="nav-link" href="contact.html"><span>Liên hệ</span></a>
         </nav>
 
         <div class="sidebar-bottom">
@@ -54,6 +42,15 @@
       </aside>
 
       <main class="main-content empty-main" id="home" aria-label="Nội dung trang">
+        <section class="articles-section" id="articles" aria-labelledby="articles-title">
+          <header class="articles-heading">
+            <p class="admin-eyebrow">PHARMABRID · CHIA SẺ KIẾN THỨC</p>
+            <h1 id="articles-title">Bài viết</h1>
+            <p>Thông tin và bài viết mới nhất từ Pharmabrid.</p>
+          </header>
+          <p class="article-status" id="articles-status" role="status">Đang tải bài viết…</p>
+          <div class="articles-grid" id="articles-list"></div>
+        </section>
         <footer class="site-footer">
           <div class="footer-columns">
             <section class="footer-company" aria-label="Thông tin Pharmabrid">
