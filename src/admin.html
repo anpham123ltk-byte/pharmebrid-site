@@ -87,16 +87,19 @@
                 <label for="post-title">Tiêu đề</label>
                 <input id="post-title" name="title" type="text" maxlength="140" required />
 
+                <label for="post-main-content">Nội dung dưới tiêu đề chính</label>
+                <textarea id="post-main-content" name="mainContent" rows="4" maxlength="20000" required></textarea>
+
                 <label for="post-excerpt">Mô tả ngắn</label>
                 <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="300" required></textarea>
 
-                <span class="admin-form-label" id="post-body-label">Nội dung bài viết</span>
+                <span class="admin-form-label" id="post-body-label">Các phần nội dung</span>
                 <div id="article-sections" class="article-editor-sections" aria-labelledby="post-body-label"></div>
                 <button class="article-editor-add" id="add-article-section" type="button">
                   <span aria-hidden="true">+</span>
                   Thêm tiêu đề và nội dung
                 </button>
-                <p class="admin-field-hint" id="post-body-hint">Mỗi phần có thể gồm một tiêu đề nhỏ và nhiều đoạn nội dung.</p>
+                <p class="admin-field-hint" id="post-body-hint">Mỗi phần có một tiêu đề riêng và nội dung tương ứng.</p>
 
                 <label for="post-image">Ảnh bìa (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
                 <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />

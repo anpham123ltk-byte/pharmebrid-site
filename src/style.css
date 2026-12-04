@@ -558,13 +558,13 @@ body.dark .call-icon { background: #52775a; }
 .admin-form input[type="file"] { width: 100%; color: var(--muted); font-size: 11px; }
 .admin-form textarea { min-height: 175px; padding: 11px 12px; line-height: 1.65; resize: vertical; }
 .admin-form input:focus, .admin-form textarea:focus { border-color: #7d9c80; box-shadow: 0 0 0 3px rgb(86 125 98 / 12%); }
-.article-editor-sections, .article-editor-paragraphs { display: grid; gap: 11px; }
+.article-editor-sections { display: grid; gap: 11px; }
 .article-editor-section { min-width: 0; margin: 0; padding: 14px; border: 1px solid var(--line); border-radius: 8px; }
 .article-editor-section legend { padding: 0 5px; color: var(--muted); font-size: 10px; font-weight: 700; }
-.article-editor-heading-row, .article-editor-paragraph-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 9px; }
-.admin-form .article-editor-title-field, .admin-form .article-editor-paragraph-field { display: grid; min-width: 0; gap: 7px; margin: 0; }
+.article-editor-heading-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 9px; }
+.admin-form .article-editor-title-field, .admin-form .article-editor-content-field { display: grid; min-width: 0; gap: 7px; margin: 0; }
 .admin-form .article-editor-title-field input { width: 100%; }
-.article-editor-paragraph-row textarea { min-height: 105px; }
+.article-editor-content-field textarea { min-height: 105px; }
 .article-editor-add, .article-editor-remove { display: inline-flex; min-height: 34px; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 10px; font-weight: 600; cursor: pointer; }
 .article-editor-add { justify-self: start; color: var(--green-dark); }
 .article-editor-add span { font-size: 16px; line-height: 1; }

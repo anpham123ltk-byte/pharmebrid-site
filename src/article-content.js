@@ -1,4 +1,4 @@
-const articleBodyFormat = "pharmebrid-article-v1";
+const articleBodyFormat = "pharmebrid-article-v2";
 
 export function parseArticleBody(body) {
   const text = typeof body === "string" ? body : "";
@@ -10,7 +10,32 @@ export function parseArticleBody(body) {
     return { format: "legacy", text };
   }
 
-  if (parsed?.format !== articleBodyFormat || !Array.isArray(parsed.sections)) {
+  if (parsed?.format === "pharmebrid-article-v1" && Array.isArray(parsed.sections)) {
+    const sections = [];
+    for (const section of parsed.sections) {
+      if (
+        !section
+        || typeof section.heading !== "string"
+        || !Array.isArray(section.paragraphs)
+        || section.paragraphs.some((paragraph) => typeof paragraph !== "string")
+      ) {
+        return { format: "legacy", text };
+      }
+
+      const paragraphs = section.paragraphs.length ? section.paragraphs : [""];
+      for (const content of paragraphs) {
+        sections.push({ heading: section.heading, content });
+      }
+    }
+
+    return { format: "structured", intro: "", sections };
+  }
+
+  if (
+    parsed?.format !== articleBodyFormat
+    || typeof parsed.intro !== "string"
+    || !Array.isArray(parsed.sections)
+  ) {
     return { format: "legacy", text };
   }
 
@@ -19,29 +44,29 @@ export function parseArticleBody(body) {
     if (
       !section
       || typeof section.heading !== "string"
-      || !Array.isArray(section.paragraphs)
-      || section.paragraphs.some((paragraph) => typeof paragraph !== "string")
+      || typeof section.content !== "string"
     ) {
       return { format: "legacy", text };
     }
 
     sections.push({
       heading: section.heading,
-      paragraphs: section.paragraphs,
+      content: section.content,
     });
   }
 
-  return { format: "structured", sections };
+  return { format: "structured", intro: parsed.intro, sections };
 }
 
-export function serializeArticleBody(sections) {
+export function serializeArticleBody(intro, sections) {
   return JSON.stringify({
     format: articleBodyFormat,
+    intro: intro.trim(),
     sections: sections
       .map((section) => ({
         heading: section.heading.trim(),
-        paragraphs: section.paragraphs.map((paragraph) => paragraph.trim()).filter(Boolean),
+        content: section.content.trim(),
       }))
-      .filter((section) => section.heading || section.paragraphs.length),
+      .filter((section) => section.heading || section.content),
   });
 }

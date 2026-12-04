@@ -16,6 +16,12 @@ function renderArticleBody(body) {
   }
 
   const content = document.createDocumentFragment();
+  if (parsedBody.intro.trim()) {
+    const introduction = document.createElement("p");
+    introduction.textContent = parsedBody.intro;
+    content.append(introduction);
+  }
+
   for (const section of parsedBody.sections) {
     if (section.heading.trim()) {
       const heading = document.createElement("h2");
@@ -23,11 +29,10 @@ function renderArticleBody(body) {
       content.append(heading);
     }
 
-    for (const paragraph of section.paragraphs) {
-      if (!paragraph.trim()) continue;
-      const paragraphElement = document.createElement("p");
-      paragraphElement.textContent = paragraph;
-      content.append(paragraphElement);
+    if (section.content.trim()) {
+      const paragraph = document.createElement("p");
+      paragraph.textContent = section.content;
+      content.append(paragraph);
     }
   }
   articleBody.replaceChildren(content);
