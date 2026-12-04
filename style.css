@@ -1,21 +1,5 @@
 @import "@fortawesome/fontawesome-free/css/all.min.css";
 
-@font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("./assets/fonts/dm-sans-variable.ttf") format("truetype");
-}
-
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("./assets/fonts/manrope-variable.ttf") format("truetype");
-}
-
 :root {
   color-scheme: light;
   --page: #f5f6f2;
