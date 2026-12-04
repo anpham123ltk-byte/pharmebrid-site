@@ -585,6 +585,8 @@ body.dark .call-icon { background: #52775a; }
 .admin-dashboard-bar p { margin: 0; color: var(--muted); font-size: 11px; }
 .admin-dashboard-bar strong { color: var(--text); }
 .admin-image-preview { display: grid; gap: 8px; }
+.admin-image-preview[hidden],
+.admin-form .admin-remove-image[hidden] { display: none; }
 .admin-image-preview img { width: min(100%, 340px); max-height: 200px; border-radius: 8px; object-fit: cover; }
 .admin-form .admin-remove-image { display: flex; align-items: center; gap: 7px; }
 .admin-form .admin-remove-image input { width: auto; }

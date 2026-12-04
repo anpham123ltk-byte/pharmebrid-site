@@ -19,6 +19,7 @@ const imageInput = document.querySelector("#post-image");
 const imagePreviewWrap = document.querySelector("#image-preview-wrap");
 const imagePreview = document.querySelector("#image-preview");
 const removeImageInput = document.querySelector("#remove-image");
+const removeImageWrap = document.querySelector("#remove-image-wrap");
 const newPostButton = document.querySelector("#new-post");
 const postsList = document.querySelector("#posts-list");
 const postsStatus = document.querySelector("#posts-list-status");
@@ -52,9 +53,16 @@ function renderImagePreview(url, alt = "Xem trước ảnh bìa") {
     URL.revokeObjectURL(previewObjectUrl);
     previewObjectUrl = null;
   }
-  imagePreview.src = url;
-  imagePreview.alt = alt;
   imagePreviewWrap.hidden = !url;
+  if (url) {
+    imagePreview.src = url;
+    imagePreview.alt = alt;
+    previewObjectUrl = url.startsWith("blob:")
+      ? url
+      : null;
+  } else {
+    imagePreview.removeAttribute("src");
+  }
 }
 
 function renderArticleSections(focusTarget) {
@@ -128,6 +136,8 @@ function resetEditor() {
   editingPost = null;
   formHeading.textContent = "Bài viết mới";
   removeImageInput.disabled = false;
+  removeImageInput.checked = false;
+  removeImageWrap.hidden = true;
   renderImagePreview("");
   setMessage(formStatus, "");
 }
@@ -263,18 +273,14 @@ logoutButton.addEventListener("click", async () => {
 imageInput.addEventListener("change", () => {
   const file = imageInput.files[0];
   if (!file) {
-    renderImagePreview(editingPost?.cover_image_path
-      ? supabase.storage.from(imageBucket).getPublicUrl(editingPost.cover_image_path).data.publicUrl
-      : "");
+    renderImagePreview("");
     return;
   }
 
   if (!allowedImageTypes.has(file.type) || file.size > maximumImageSize) {
     imageInput.value = "";
     setMessage(formStatus, "Ảnh phải là JPG, PNG hoặc WebP và không quá 5 MB.", true);
-    renderImagePreview(editingPost?.cover_image_path
-      ? supabase.storage.from(imageBucket).getPublicUrl(editingPost.cover_image_path).data.publicUrl
-      : "");
+    renderImagePreview("");
     return;
   }
 
@@ -283,12 +289,9 @@ imageInput.addEventListener("change", () => {
 });
 
 removeImageInput.addEventListener("change", () => {
-  if (removeImageInput.checked && !imageInput.files.length) {
+  if (removeImageInput.checked) {
+    imageInput.value = "";
     renderImagePreview("");
-  } else if (editingPost?.cover_image_path && !imageInput.files.length) {
-    renderImagePreview(
-      supabase.storage.from(imageBucket).getPublicUrl(editingPost.cover_image_path).data.publicUrl,
-    );
   }
 });
 
@@ -446,11 +449,8 @@ postsList.addEventListener("click", async (event) => {
     imageInput.value = "";
     removeImageInput.checked = false;
     formHeading.textContent = "Chỉnh sửa bài viết";
-    renderImagePreview(
-      post.cover_image_path
-        ? supabase.storage.from(imageBucket).getPublicUrl(post.cover_image_path).data.publicUrl
-        : "",
-    );
+    removeImageWrap.hidden = !post.cover_image_path;
+    renderImagePreview("");
     setMessage(formStatus, "");
     titleInput.focus();
     return;
