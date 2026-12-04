@@ -65,7 +65,16 @@
               </label>
               <label>
                 <span>Số điện thoại <strong>*</strong></span>
-                <input name="phone" type="tel" autocomplete="tel" required />
+                <input
+                  name="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  maxlength="11"
+                  pattern="[0-9]{10,11}"
+                  title="Vui lòng nhập 10 đến 11 chữ số."
+                  required
+                />
               </label>
               <label class="contact-field-full">
                 <span>Tiêu đề</span>
@@ -75,8 +84,7 @@
                 <span>Nội dung <strong>*</strong></span>
                 <textarea name="message" rows="5" required></textarea>
               </label>
-              <button class="contact-submit" type="submit">Gửi tin nhắn</button>
-              <p class="contact-form-note">Nút gửi sẽ mở ứng dụng email mặc định trên thiết bị của bạn.</p>
+              <button class="contact-submit" type="submit">Nhắn</button>
             </form>
           </div>
           <div class="contact-map">

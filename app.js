@@ -41,6 +41,11 @@ contactOptions.addEventListener("click", (event) => {
 });
 
 if (contactForm) {
+  const phoneInput = contactForm.elements.namedItem("phone");
+  phoneInput.addEventListener("input", () => {
+    phoneInput.value = phoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
+  });
+
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const formData = new FormData(contactForm);
