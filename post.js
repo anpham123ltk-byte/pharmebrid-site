@@ -35,7 +35,7 @@ async function loadArticle() {
       return;
     }
 
-    document.title = `${post.title} — Pharmabrid`;
+    document.title = `${post.title} — Pharmebrid`;
     document.querySelector('meta[name="description"]').content = post.excerpt;
     articleTitle.textContent = post.title;
     articleDate.textContent = new Date(post.published_at).toLocaleDateString("vi-VN", {
