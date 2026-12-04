@@ -2,6 +2,16 @@ import { supabase } from "./supabaseClient.js";
 
 const articlesList = document.querySelector("#articles-list");
 const articlesStatus = document.querySelector("#articles-status");
+const searchInput = document.querySelector("#site-search-input");
+
+function normalizeSearchText(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLocaleLowerCase("vi");
+}
 
 function createArticleCard(post) {
   const article = document.createElement("article");
@@ -61,8 +71,26 @@ async function loadPublishedArticles() {
       return;
     }
 
-    articlesList.replaceChildren(...data.map(createArticleCard));
-    articlesStatus.hidden = true;
+    const query = new URLSearchParams(window.location.search).get("q") || "";
+    if (searchInput) searchInput.value = query;
+
+    function renderArticles(searchQuery) {
+      const normalizedQuery = normalizeSearchText(searchQuery.trim());
+      const matchingArticles = data.filter((post) =>
+        normalizeSearchText(`${post.title} ${post.excerpt}`).includes(normalizedQuery),
+      );
+
+      articlesList.replaceChildren(...matchingArticles.map(createArticleCard));
+      articlesStatus.hidden = matchingArticles.length > 0;
+      if (matchingArticles.length === 0) {
+        articlesStatus.textContent = normalizedQuery
+          ? "Không tìm thấy bài viết phù hợp."
+          : "Chưa có bài viết nào được xuất bản.";
+      }
+    }
+
+    renderArticles(query);
+    searchInput?.addEventListener("input", () => renderArticles(searchInput.value));
   } catch (error) {
     console.error("Unable to load published articles:", error);
     articlesStatus.textContent = "Không tải được bài viết. Vui lòng thử lại sau.";
