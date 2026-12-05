@@ -7,6 +7,7 @@ const articleTitle = document.querySelector("#article-title");
 const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
 const articleImage = document.querySelector("#article-image");
+const articleBreadcrumbTitle = document.querySelector("#article-breadcrumb-title");
 
 function renderArticleBody(body) {
   const parsedBody = parseArticleBody(body);
@@ -69,6 +70,7 @@ async function loadArticle() {
     document.title = `${post.title} — Pharmebrid`;
     document.querySelector('meta[name="description"]').content = post.excerpt;
     articleTitle.textContent = post.title;
+    articleBreadcrumbTitle.textContent = post.title;
     articleDate.textContent = new Date(post.published_at).toLocaleDateString("vi-VN", {
       year: "numeric",
       month: "long",

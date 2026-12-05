@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Giới thiệu về Pharmebrid." />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Giới thiệu — Pharmebrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="%BASE_URL%theme.js"></script>
+    <link rel="stylesheet" href="../style.css" />
+    <script type="module" src="../app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="../" aria-label="Pharmebrid, về trang chủ">
+          <picture class="brand-logo">
+            <img src="/assets/pharmebrid-logo-transparent.png" alt="Pharmebrid — Connecting values, building trust" />
+          </picture>
+        </a>
+        <nav class="main-nav" aria-label="Điều hướng trang">
+          <a class="nav-link" href="../#bai-viet"><span>Bài viết</span></a>
+          <a class="nav-link active" href="./" aria-current="page"><span>Giới thiệu</span></a>
+          <a class="nav-link" href="../lien-he/"><span>Liên hệ</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <form class="site-search" action="%BASE_URL%" method="get" role="search" aria-label="Tìm bài viết">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" name="q" placeholder="Tìm bài viết..." aria-label="Tìm bài viết" />
+          </form>
+          <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
+            <span class="theme-label">Giao diện tối</span>
+            <span class="toggle-track"><span></span></span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content about-page" aria-label="Giới thiệu Pharmebrid">
+        <nav class="about-breadcrumb" aria-label="Đường dẫn">
+          <a href="../">Trang chủ</a>
+          <span aria-hidden="true">•</span>
+          <strong>Giới thiệu</strong>
+        </nav>
+
+        <section class="about-section" aria-labelledby="about-title">
+          <h1 id="about-title">Giới thiệu</h1>
+          <div class="about-tabs" role="tablist" aria-label="Nội dung giới thiệu">
+            <button class="about-tab active" type="button" role="tab" aria-selected="true" aria-controls="mission-panel" data-about-tab="mission">Tầm nhìn sứ mệnh</button>
+            <button class="about-tab" type="button" role="tab" aria-selected="false" aria-controls="values-panel" data-about-tab="values">Giá trị cốt lõi</button>
+          </div>
+
+          <div class="about-panel" id="mission-panel" role="tabpanel" data-about-panel="mission">
+            <h2>Tầm nhìn sứ mệnh</h2>
+            <p>Pharmebrid kết nối giá trị, xây dựng niềm tin và hướng tới những giải pháp chăm sóc sức khỏe an toàn, hiệu quả.</p>
+          </div>
+          <div class="about-panel" id="values-panel" role="tabpanel" data-about-panel="values" hidden>
+            <h2>Giá trị cốt lõi</h2>
+            <p>Minh bạch, trách nhiệm và sự tận tâm là nền tảng trong mọi hoạt động của Pharmebrid.</p>
+          </div>
+        </section>
+
+        <a class="article-back-link about-back-link" href="../#bai-viet">← Tất cả bài viết</a>
+
+        <footer class="site-footer">
+          <div class="footer-columns">
+            <section class="footer-company" aria-label="Thông tin Pharmebrid">
+              <a class="footer-wordmark" href="../">
+                <strong>PHARMEBRID</strong>
+                <span>CONNECTING VALUES, BUILDING TRUST</span>
+              </a>
+              <div class="footer-contact-list">
+                <a href="mailto:yanwangyu580@gmail.com"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>yanwangyu580@gmail.com</span></a>
+                <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>TP. Hồ Chí Minh</span></span>
+              </div>
+            </section>
+            <nav class="footer-links" aria-label="Về Pharmebrid">
+              <h2>Về Pharmebrid</h2>
+              <a href="./">Về chúng tôi</a>
+              <a href="../">Sản phẩm</a>
+              <a href="../lien-he/">Liên hệ</a>
+            </nav>
+            <nav class="footer-links" aria-label="Thông tin Pharmebrid">
+              <h2>Thông tin Pharmebrid</h2>
+              <a href="../">Câu hỏi thường gặp</a>
+              <a href="../">Lưu ý an toàn</a>
+            </nav>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <nav class="contact-widget" aria-label="Liên hệ">
+      <div class="contact-options" id="contact-options" hidden>
+        <a class="contact-option" href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer"><span class="contact-option-icon messenger-icon"><i class="fa-brands fa-facebook-messenger"></i></span><span>Messenger</span></a>
+        <a class="contact-option" href="https://zalo.me/0346474143" target="_blank" rel="noopener nofollow"><span class="contact-option-icon zalo-icon"><img class="zalo-menu-logo" src="/assets/zalo-icon.webp" alt="" /></span><span>Zalo</span></a>
+        <a class="contact-option" href="tel:0346474143"><span class="contact-option-icon call-icon"><i class="fa-solid fa-phone"></i></span><span>Gọi Ngay</span></a>
+      </div>
+      <button class="contact-launcher" type="button" aria-expanded="false" aria-controls="contact-options" aria-label="Mở menu liên hệ">
+        <div class="animated_zalo infinite zoomIn_zalo cmoz-alo-circle" aria-hidden="true"></div>
+        <div class="animated_zalo infinite pulse_zalo cmoz-alo-circle-fill" aria-hidden="true"></div>
+        <i class="fa-solid fa-message launcher-chat" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </body>
+</html>
