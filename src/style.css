@@ -50,7 +50,11 @@ button { font: inherit; }
 .sidebar-bottom { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .site-search { position: relative; flex: 1 1 180px; min-width: 130px; max-width: 270px; }
 .site-search i { position: absolute; top: 50%; left: 12px; color: var(--muted); font-size: 12px; pointer-events: none; transform: translateY(-50%); }
-.site-search input { width: 100%; height: 36px; padding: 0 12px 0 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--text); font: inherit; font-size: 11px; outline: none; }
+.site-search input[type="search"] { width: 100%; height: 36px; padding: 0 12px 0 34px; border: 1px solid var(--line); border-radius: 8px; appearance: none; -webkit-appearance: none; background: var(--page); color: var(--text); font: inherit; font-size: 11px; outline: none; }
+.site-search input[type="search"]::-webkit-search-decoration,
+.site-search input[type="search"]::-webkit-search-cancel-button,
+.site-search input[type="search"]::-webkit-search-results-button,
+.site-search input[type="search"]::-webkit-search-results-decoration { display: none; }
 .site-search input::placeholder { color: var(--muted); }
 .site-search input:focus { border-color: #7d9c80; box-shadow: 0 0 0 3px rgb(86 125 98 / 12%); }
 .theme-toggle { display: flex; width: auto; align-items: center; gap: 9px; padding: 10px 7px; border: 0; background: none; color: #717b74; font-size: 11px; text-align: left; cursor: pointer; }
