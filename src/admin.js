@@ -5,7 +5,6 @@ const loginPanel = document.querySelector("#admin-login");
 const loginForm = document.querySelector("#admin-login-form");
 const loginStatus = document.querySelector("#login-status");
 const dashboard = document.querySelector("#admin-dashboard");
-const adminEmail = document.querySelector("#admin-user-email");
 const logoutButton = document.querySelector("#admin-logout");
 const postForm = document.querySelector("#post-form");
 const formHeading = document.querySelector("#editor-heading");
@@ -224,7 +223,6 @@ async function enterDashboard(user) {
 
     loginPanel.hidden = true;
     dashboard.hidden = false;
-    adminEmail.textContent = user.email || "Tài khoản quản trị";
     resetEditor();
     await loadPosts();
   } catch (error) {
