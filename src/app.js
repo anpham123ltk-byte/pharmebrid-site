@@ -21,6 +21,42 @@ themeToggle.addEventListener("click", () => {
   }
 });
 
+const sidebar = document.querySelector(".sidebar");
+const mobileMenuToggle = sidebar.querySelector(".mobile-menu-toggle");
+const mobileMenuPanel = sidebar.querySelector(".mobile-menu-panel");
+const mobileMenuClose = sidebar.querySelector(".mobile-menu-close");
+const mobileMenuBackdrop = sidebar.querySelector(".mobile-menu-backdrop");
+const mobileMenuViewport = window.matchMedia("(max-width: 600px)");
+
+function setMobileMenuOpen(isOpen, restoreFocus = false) {
+  const shouldOpen = isOpen && mobileMenuViewport.matches;
+  sidebar.dataset.menuOpen = String(shouldOpen);
+  mobileMenuToggle.setAttribute("aria-expanded", String(shouldOpen));
+  mobileMenuToggle.setAttribute("aria-label", shouldOpen ? "Đóng menu" : "Mở menu");
+  mobileMenuPanel.inert = mobileMenuViewport.matches && !shouldOpen;
+  mobileMenuBackdrop.hidden = !shouldOpen;
+  document.body.classList.toggle("mobile-menu-open", shouldOpen);
+
+  if (shouldOpen) mobileMenuClose.focus();
+  else if (restoreFocus) mobileMenuToggle.focus();
+}
+
+mobileMenuPanel.inert = mobileMenuViewport.matches;
+mobileMenuToggle.addEventListener("click", () => {
+  setMobileMenuOpen(mobileMenuToggle.getAttribute("aria-expanded") !== "true");
+});
+mobileMenuClose.addEventListener("click", () => setMobileMenuOpen(false, true));
+mobileMenuBackdrop.addEventListener("click", () => setMobileMenuOpen(false, true));
+mobileMenuPanel.querySelector(".main-nav").addEventListener("click", (event) => {
+  if (event.target.closest("a")) setMobileMenuOpen(false);
+});
+mobileMenuViewport.addEventListener("change", () => setMobileMenuOpen(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && mobileMenuToggle.getAttribute("aria-expanded") === "true") {
+    setMobileMenuOpen(false, true);
+  }
+});
+
 const contactWidget = document.querySelector(".contact-widget");
 const contactToggle = contactWidget.querySelector(".contact-launcher");
 const contactOptions = contactWidget.querySelector(".contact-options");

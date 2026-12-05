@@ -25,19 +25,29 @@
             <img src="/assets/pharmebrid-logo-transparent.png" alt="Pharmebrid — Connecting values, building trust" />
           </picture>
         </a>
-        <nav class="main-nav" aria-label="Điều hướng trang">
-          <a class="nav-link" href="./#bai-viet"><span>Bài viết</span></a>
-          <a class="nav-link" href="./lien-he/"><span>Liên hệ</span></a>
-        </nav>
-        <div class="sidebar-bottom">
-          <form class="site-search" action="%BASE_URL%" method="get" role="search" aria-label="Tìm bài viết">
-            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            <input type="search" name="q" placeholder="Tìm bài viết..." aria-label="Tìm bài viết" />
-          </form>
-          <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
-            <span class="theme-label">Giao diện tối</span>
-            <span class="toggle-track"><span></span></span>
-          </button>
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="mobile-menu-backdrop" type="button" aria-label="Đóng menu" hidden></button>
+        <div class="mobile-menu-panel" id="mobile-menu-panel">
+          <div class="mobile-menu-heading">
+            <h2>Menu</h2>
+            <button class="mobile-menu-close" type="button" aria-label="Đóng menu">×</button>
+          </div>
+          <nav class="main-nav" aria-label="Điều hướng trang">
+            <a class="nav-link" href="./#bai-viet"><span>Bài viết</span></a>
+            <a class="nav-link" href="./lien-he/"><span>Liên hệ</span></a>
+          </nav>
+          <div class="sidebar-bottom">
+            <form class="site-search" action="%BASE_URL%" method="get" role="search" aria-label="Tìm bài viết">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" name="q" placeholder="Tìm bài viết..." aria-label="Tìm bài viết" />
+            </form>
+            <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
+              <span class="theme-label">Giao diện tối</span>
+              <span class="toggle-track"><span></span></span>
+            </button>
+          </div>
         </div>
       </aside>
 
