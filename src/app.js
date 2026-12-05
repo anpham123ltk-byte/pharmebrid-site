@@ -80,37 +80,3 @@ document.addEventListener("keydown", (event) => {
     contactToggle.focus();
   }
 });
-
-const aboutTabs = document.querySelectorAll("[data-about-tab]");
-const aboutPanels = document.querySelectorAll("[data-about-panel]");
-
-if (aboutTabs.length) {
-  function activateAboutTab(tabName) {
-    aboutTabs.forEach((tab) => {
-      const isActive = tab.dataset.aboutTab === tabName;
-      tab.classList.toggle("active", isActive);
-      tab.setAttribute("aria-selected", String(isActive));
-      tab.tabIndex = isActive ? 0 : -1;
-    });
-
-    aboutPanels.forEach((panel) => {
-      panel.hidden = panel.dataset.aboutPanel !== tabName;
-    });
-  }
-
-  aboutTabs.forEach((tab) => {
-    tab.addEventListener("click", () => activateAboutTab(tab.dataset.aboutTab));
-    tab.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-      event.preventDefault();
-      const tabs = Array.from(aboutTabs);
-      const currentIndex = tabs.indexOf(tab);
-      const direction = event.key === "ArrowRight" ? 1 : -1;
-      const nextTab = tabs[(currentIndex + direction + tabs.length) % tabs.length];
-      activateAboutTab(nextTab.dataset.aboutTab);
-      nextTab.focus();
-    });
-  });
-
-  activateAboutTab(location.hash === "#gia-tri-cot-loi" ? "values" : "mission");
-}

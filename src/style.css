@@ -311,7 +311,6 @@ h1, h2, h3, p { margin-top: 0; }
 @media (max-width: 1120px) {
   .sidebar { padding-right: 24px; padding-left: 24px; }
   .main-content { padding-right: 24px; padding-left: 24px; }
-  .article-breadcrumb { padding-right: 24px; padding-left: 24px; }
   .content-grid { grid-template-columns: minmax(0, 1fr) 225px; gap: 16px; }
   .hero-copy { padding-left: 30px; }
   .hero-copy h1 { font-size: 42px; }
@@ -342,7 +341,6 @@ h1, h2, h3, p { margin-top: 0; }
   .contact-details h1, .contact-message h2 { margin-bottom: 25px; }
 }
 @media (max-width: 600px) {
-  .article-breadcrumb { flex-wrap: wrap; gap: 7px; padding-right: 14px; padding-left: 14px; font-size: 11px; }
   .sidebar { min-height: 0; flex-wrap: wrap; padding: 8px 12px 6px; }
   .brand { flex: 0 0 170px; width: 170px; height: auto; overflow: visible; }
   .brand-logo { width: 100%; flex: 0 0 100%; }
@@ -520,21 +518,6 @@ h1, h2, h3, p { margin-top: 0; }
 .call-icon { background: var(--green-dark); }
 :root.dark body .call-icon { background: #52775a; }
 .articles-section { padding-top: 43px; }
-.about-page { padding-top: 55px; }
-.about-breadcrumb { display: flex; align-items: center; gap: 10px; margin-bottom: 34px; color: #9a5d73; font-size: 16px; }
-.about-breadcrumb a { color: #9a5d73; }
-.about-breadcrumb a:hover { text-decoration: underline; }
-.about-breadcrumb span { color: #b67a8f; }
-.about-breadcrumb strong { color: #123e9a; }
-.about-section h1 { margin: 0 0 34px; color: #111827; font-family: Manrope, sans-serif; font-size: clamp(34px, 4vw, 44px); line-height: 1.15; }
-.about-tabs { display: flex; align-items: center; gap: 22px; margin-bottom: 24px; }
-.about-tab { min-width: 354px; min-height: 50px; padding: 0 28px; border: 0; border-radius: 999px; background: transparent; color: #1354ba; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 600; cursor: pointer; }
-.about-tab.active { background: #123f91; color: #fff; box-shadow: 0 5px 16px rgb(18 63 145 / 12%); }
-.about-tab:focus-visible { outline: 3px solid #91b4f4; outline-offset: 3px; }
-.about-panel { max-width: 820px; min-height: 150px; color: var(--text); line-height: 1.8; }
-.about-panel h2 { margin: 0 0 12px; font-family: Manrope, sans-serif; font-size: 24px; }
-.about-panel p { color: var(--muted); font-size: 15px; }
-.about-back-link { display: inline-flex; margin: 35px 0 30px; }
 .articles-heading { margin-bottom: 25px; }
 .articles-heading h1 { margin: 0 0 9px; font-family: Manrope, sans-serif; font-size: clamp(30px, 4vw, 44px); letter-spacing: -1.5px; }
 .articles-heading > p:last-child { margin: 0; color: var(--muted); font-size: 13px; }
@@ -553,7 +536,7 @@ h1, h2, h3, p { margin-top: 0; }
 .article-back-link { color: var(--green-dark); font-size: 11px; font-weight: 700; }
 .article-back-link:hover { text-decoration: underline; }
 .article-page { padding-top: 35px; padding-bottom: 55px; }
-.article-breadcrumb { display: flex; min-height: 36px; align-items: center; gap: 10px; margin: -35px calc(50% - 50vw) 30px; padding: 7px max(24px, calc((100vw - 1560px) / 2 + 37px)); background: #edf0f2; color: #1552a5; font-size: 13px; }
+.article-breadcrumb { display: flex; width: fit-content; max-width: 100%; min-height: 32px; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-soft); color: #1552a5; font-size: 11px; }
 .article-breadcrumb a { color: #1552a5; }
 .article-breadcrumb a:hover { text-decoration: underline; }
 .article-breadcrumb > span[aria-hidden="true"] { color: #738399; }
@@ -644,13 +627,6 @@ h1, h2, h3, p { margin-top: 0; }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 600px) {
-  .about-page { padding-top: 30px; }
-  .about-breadcrumb { margin-bottom: 24px; font-size: 13px; }
-  .about-section h1 { margin-bottom: 22px; font-size: 32px; }
-  .about-tabs { align-items: stretch; flex-direction: column; gap: 8px; }
-  .about-tab { width: 100%; min-width: 0; min-height: 48px; font-size: 15px; }
-  .about-panel { min-height: 120px; }
-  .about-back-link { margin: 20px 0 24px; }
   .contact-options { width: min(235px, calc(100vw - 36px)); }
   .contact-widget::before { width: min(235px, calc(100vw - 36px)); }
   .admin-main { padding-top: 26px; padding-bottom: 45px; }
