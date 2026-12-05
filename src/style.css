@@ -536,11 +536,10 @@ h1, h2, h3, p { margin-top: 0; }
 .article-back-link { color: var(--green-dark); font-size: 11px; font-weight: 700; }
 .article-back-link:hover { text-decoration: underline; }
 .article-page { padding-top: 35px; padding-bottom: 55px; }
-.article-breadcrumb { display: flex; width: fit-content; max-width: 100%; min-height: 32px; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-soft); color: #1552a5; font-size: 11px; }
-.article-breadcrumb a { color: #1552a5; }
+.article-breadcrumb { display: flex; width: fit-content; max-width: 100%; min-height: 32px; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--page); color: var(--text); font-size: 11px; }
+.article-breadcrumb a { color: var(--text); }
 .article-breadcrumb a:hover { text-decoration: underline; }
-.article-breadcrumb > span[aria-hidden="true"] { color: #738399; }
-.article-breadcrumb [aria-current="page"] { color: #182433; }
+.article-breadcrumb > span[aria-hidden="true"] { color: var(--muted); }
 .article-back-link { display: inline-block; margin-bottom: 25px; }
 .article-detail { width: min(100%, 850px); margin: 0 auto; }
 .article-detail h1 { margin: 0 0 25px; font-family: Manrope, sans-serif; font-size: clamp(30px, 5vw, 48px); line-height: 1.2; overflow-wrap: anywhere; }
