@@ -3,8 +3,9 @@
 1. Create a Supabase project.
 2. In **SQL Editor**, run [`schema.sql`](./schema.sql). It enables RLS for
    `posts` and `admin_users` and installs the post and image-storage policies.
-   Run it again on an existing project to add the content type field; existing
-   posts default to articles.
+   For an existing project, run [`add-content-type.sql`](./add-content-type.sql)
+   to add the content type field; existing posts default to articles. You can
+   also rerun `schema.sql`.
 3. In **Authentication → Users**, create the admin user with an email and password.
    Keep public sign-ups disabled; only accounts allowlisted in `admin_users` can
    manage posts.

@@ -38,6 +38,12 @@ function setMessage(element, message, isError = false) {
   element.classList.toggle("is-error", isError);
 }
 
+function isMissingContentTypeColumn(error) {
+  const message = String(error?.message || "").toLowerCase();
+  return message.includes("content_type")
+    && (message.includes("does not exist") || message.includes("not found") || message.includes("schema cache"));
+}
+
 function slugify(value) {
   return value
     .toLowerCase()
@@ -164,7 +170,10 @@ async function loadPosts() {
     renderPosts();
   } catch (error) {
     console.error("Unable to load admin content:", error);
-    setMessage(postsStatus, `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`, true);
+    const message = isMissingContentTypeColumn(error)
+      ? "Cơ sở dữ liệu chưa có cột content_type. Hãy chạy supabase/add-content-type.sql trong Supabase SQL Editor rồi tải lại trang."
+      : `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`;
+    setMessage(postsStatus, message, true);
   }
 }
 
