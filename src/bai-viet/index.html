@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Thông tin và bài viết mới nhất từ Pharmebrid." />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Bài viết — Pharmebrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="%BASE_URL%theme.js"></script>
+    <link rel="stylesheet" href="../style.css" />
+    <script type="module" src="../app.js"></script>
+    <script type="module" src="../articles.js"></script>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co;">
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="../" aria-label="Pharmebrid, về trang chủ">
+          <picture class="brand-logo">
+            <img src="%BASE_URL%assets/pharmebrid-logo-transparent.png" alt="Pharmebrid — Connecting values, building trust" />
+          </picture>
+        </a>
+
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="mobile-menu-backdrop" type="button" aria-label="Đóng menu" hidden></button>
+        <div class="mobile-menu-panel" id="mobile-menu-panel">
+          <div class="mobile-menu-heading">
+            <h2>Menu</h2>
+            <button class="mobile-menu-close" type="button" aria-label="Đóng menu">×</button>
+          </div>
+          <nav class="main-nav" aria-label="Điều hướng trang">
+            <a class="nav-link" href="../#gioi-thieu"><span>Trang chủ</span></a>
+            <a class="nav-link active" href="./" aria-current="page"><span>Bài viết</span></a>
+            <a class="nav-link" href="../lien-he/"><span>Liên hệ</span></a>
+          </nav>
+          <div class="sidebar-bottom">
+            <form class="site-search" action="./" method="get" role="search" aria-label="Tìm bài viết">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input id="site-search-input" type="search" name="q" placeholder="Tìm bài viết..." aria-label="Tìm bài viết" />
+            </form>
+            <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
+              <span class="theme-label">Giao diện tối</span>
+              <span class="toggle-track"><span></span></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content empty-main" id="bai-viet" aria-label="Bài viết Pharmebrid">
+        <section class="articles-section" aria-labelledby="articles-title">
+          <header class="articles-heading">
+            <h1 id="articles-title">Bài viết</h1>
+            <p>Thông tin và bài viết mới nhất từ Pharmebrid.</p>
+          </header>
+          <p class="article-status" id="articles-status" role="status">Đang tải bài viết…</p>
+          <div class="articles-grid" id="articles-list"></div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-columns">
+            <section class="footer-company" aria-label="Thông tin Pharmebrid">
+              <a class="footer-wordmark" href="../">
+                <strong>PHARMEBRID</strong>
+                <span>CONNECTING VALUES, BUILDING TRUST</span>
+              </a>
+              <div class="footer-contact-list">
+                <a href="mailto:Pharmebrid.info@gmail.com">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span>Pharmebrid.info@gmail.com</span>
+                </a>
+                <span>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>TP. Hồ Chí Minh</span>
+                </span>
+              </div>
+            </section>
+            <nav class="footer-links" aria-label="Điều hướng">
+              <h2>Điều hướng</h2>
+              <a href="../#gioi-thieu">Trang chủ</a>
+              <a href="../lien-he/">Liên hệ</a>
+            </nav>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <nav class="contact-widget" aria-label="Liên hệ">
+      <div class="contact-options" id="contact-options" hidden>
+        <a class="contact-option" href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-option-icon messenger-icon" aria-hidden="true">
+            <i class="fa-brands fa-facebook-messenger"></i>
+          </span>
+          <span>Messenger</span>
+        </a>
+        <a class="contact-option" href="https://zalo.me/0346474143" target="_blank" rel="noopener nofollow">
+          <span class="contact-option-icon zalo-icon" aria-hidden="true">
+            <img class="zalo-menu-logo" src="%BASE_URL%assets/zalo-icon.webp" alt="" />
+          </span>
+          <span>Zalo</span>
+        </a>
+        <a class="contact-option" href="tel:0346474143">
+          <span class="contact-option-icon call-icon" aria-hidden="true">
+            <i class="fa-solid fa-phone"></i>
+          </span>
+          <span>Gọi Ngay</span>
+        </a>
+      </div>
+      <button class="contact-launcher" type="button" aria-expanded="false" aria-controls="contact-options" aria-label="Mở menu liên hệ">
+        <div class="animated_zalo infinite zoomIn_zalo cmoz-alo-circle" aria-hidden="true"></div>
+        <div class="animated_zalo infinite pulse_zalo cmoz-alo-circle-fill" aria-hidden="true"></div>
+        <i class="fa-solid fa-message launcher-chat" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </body>
+</html>
