@@ -323,8 +323,9 @@ h1, h2, h3, p { margin-top: 0; }
   --about-eyebrow-text: var(--brand-teal);
   --about-placeholder-bg: rgb(0 103 91 / 4%);
   --about-placeholder-border: rgb(46 196 182 / 45%);
-  padding: 46px 0 38px;
-  border-bottom: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 46px 0 12px;
+  border-top: 1px solid var(--line);
 }
 .about-header {
   display: flex;
