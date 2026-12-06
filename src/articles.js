@@ -17,7 +17,7 @@ function createArticleCard(post) {
   const article = document.createElement("article");
   article.className = "article-card";
   const link = document.createElement("a");
-  link.href = `post.html?slug=${encodeURIComponent(post.slug)}`;
+  link.href = `${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(post.slug)}`;
   link.className = "article-card-link";
   link.setAttribute("aria-label", `Đọc bài viết: ${post.title}`);
 
