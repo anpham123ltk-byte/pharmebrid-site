@@ -321,8 +321,6 @@ h1, h2, h3, p { margin-top: 0; }
   --about-eyebrow-bg: rgb(46 196 182 / 14%);
   --about-eyebrow-border: rgb(46 196 182 / 40%);
   --about-eyebrow-text: var(--brand-teal);
-  --about-placeholder-bg: rgb(0 103 91 / 4%);
-  --about-placeholder-border: rgb(46 196 182 / 45%);
   margin-top: 40px;
   padding: 46px 0 12px;
   border-top: 1px solid var(--line);
@@ -455,15 +453,16 @@ h1, h2, h3, p { margin-top: 0; }
   font-weight: 700;
   letter-spacing: -.3px;
 }
-.about-vm-placeholder {
+.about-vm-description {
   margin: 0;
-  padding: 13px 15px;
-  border: 1px dashed var(--about-placeholder-border);
-  border-radius: 10px;
-  background: var(--about-placeholder-bg);
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--text);
+  font-size: 14px;
   line-height: 1.7;
+}
+.about-vm-description[lang="en"] {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
 }
 .about-values {
   display: grid;
@@ -581,6 +580,7 @@ h1, h2, h3, p { margin-top: 0; }
   font-size: 13px;
   line-height: 1.65;
 }
+.about-value-desc + .about-value-desc { margin-top: 8px; }
 :root.dark body .about-section {
   --about-heading: #6ee7dc;
   --about-accent-text: #7cc4ff;
