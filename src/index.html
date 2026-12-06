@@ -40,6 +40,7 @@
             <button class="mobile-menu-close" type="button" aria-label="Đóng menu">×</button>
           </div>
           <nav class="main-nav" aria-label="Điều hướng trang">
+            <a class="nav-link" href="#ve-chung-toi"><span>Về chúng tôi</span></a>
             <a class="nav-link active" href="#bai-viet" aria-current="page"><span>Bài viết</span></a>
             <a class="nav-link" href="./lien-he/"><span>Liên hệ</span></a>
           </nav>
@@ -57,6 +58,119 @@
       </aside>
 
       <main class="main-content empty-main" id="home" aria-label="Nội dung trang">
+        <!-- Đặt Hero banner phía trên section này nếu bổ sung sau -->
+        <section class="about-section" id="ve-chung-toi" aria-labelledby="about-title">
+          <div class="about-header">
+            <div class="about-heading-group">
+              <span class="about-eyebrow">Về chúng tôi • About Us</span>
+              <h2 id="about-title">Pharmebrid</h2>
+            </div>
+            <div class="about-slogan" role="note" aria-label="Slogan Pharmebrid">
+              <span class="about-slogan-label">Slogan</span>
+              <p class="about-slogan-text">“Connecting Values, Building Trust”</p>
+            </div>
+          </div>
+
+          <div class="about-vm-grid">
+            <article class="about-vm-card is-vision" aria-labelledby="about-vision-title">
+              <div class="about-vm-top">
+                <span class="about-vm-icon" aria-hidden="true">
+                  <i class="fa-solid fa-eye"></i>
+                </span>
+                <div>
+                  <span class="about-vm-en">Vision</span>
+                  <h3 id="about-vision-title">Tầm nhìn</h3>
+                </div>
+              </div>
+              <!-- Chỉnh sửa nội dung Tầm nhìn tại đây -->
+              <p class="about-vm-placeholder">
+                [Placeholder Tầm nhìn: Nhập định hướng dài hạn và vị thế mà Pharmebrid hướng tới trong tương lai.]
+              </p>
+            </article>
+
+            <article class="about-vm-card is-mission" aria-labelledby="about-mission-title">
+              <div class="about-vm-top">
+                <span class="about-vm-icon" aria-hidden="true">
+                  <i class="fa-solid fa-bullseye"></i>
+                </span>
+                <div>
+                  <span class="about-vm-en">Mission</span>
+                  <h3 id="about-mission-title">Sứ mệnh</h3>
+                </div>
+              </div>
+              <!-- Chỉnh sửa nội dung Sứ mệnh tại đây -->
+              <p class="about-vm-placeholder">
+                [Placeholder Sứ mệnh: Nhập cam kết, giải pháp và giá trị cốt lõi mà Pharmebrid mang lại cho đối tác và cộng đồng.]
+              </p>
+            </article>
+          </div>
+
+          <div class="about-values">
+            <div class="about-values-header">
+              <div>
+                <span class="about-values-kicker">Core Values — TRIP</span>
+                <h3>Giá trị cốt lõi</h3>
+              </div>
+              <div class="about-trip-badges" aria-hidden="true">
+                <span>T</span>
+                <span>R</span>
+                <span>I</span>
+                <span>P</span>
+              </div>
+            </div>
+
+            <div class="about-values-grid">
+              <article class="about-value-card" data-value="T">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">T</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-globe"></i>
+                  </span>
+                </div>
+                <h4>Think Big</h4>
+                <p class="about-value-vi">Nghĩ lớn</p>
+                <p class="about-value-desc">Hướng tới toàn cầu, hành động với khát vọng lớn.</p>
+              </article>
+
+              <article class="about-value-card" data-value="R">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">R</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-book-open"></i>
+                  </span>
+                </div>
+                <h4>Relentless Learning</h4>
+                <p class="about-value-vi">Học hỏi không ngừng</p>
+                <p class="about-value-desc">Liên tục cải tiến thông qua kiến thức và dữ liệu thực tế.</p>
+              </article>
+
+              <article class="about-value-card" data-value="I">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">I</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </span>
+                </div>
+                <h4>Integrity</h4>
+                <p class="about-value-vi">Chính trực</p>
+                <p class="about-value-desc">Minh bạch, đạo đức và tuân thủ trong mọi hành động.</p>
+              </article>
+
+              <article class="about-value-card" data-value="P">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">P</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-award"></i>
+                  </span>
+                </div>
+                <h4>Professionalism</h4>
+                <p class="about-value-vi">Chuyên nghiệp</p>
+                <p class="about-value-desc">Mang lại sự xuất sắc với kỷ luật và sự tận tâm.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <section class="articles-section" id="bai-viet" aria-labelledby="articles-title">
           <header class="articles-heading">
             <h1 id="articles-title">Bài viết</h1>
@@ -85,6 +199,7 @@
             </section>
             <nav class="footer-links" aria-label="Về Pharmebrid">
               <h2>Về Pharmebrid</h2>
+              <a href="#ve-chung-toi">Về chúng tôi</a>
               <a href="./lien-he/">Liên hệ</a>
             </nav>
           </div>
