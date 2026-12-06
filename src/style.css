@@ -348,7 +348,7 @@ h1, h2, h3, p { margin-top: 0; }
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-.about-heading-group h2 {
+.about-heading-group h1, .about-heading-group h2 {
   margin: 0;
   color: var(--about-heading);
   font-family: Manrope, sans-serif;
@@ -445,7 +445,7 @@ h1, h2, h3, p { margin-top: 0; }
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-.about-vm-top h3 {
+.about-vm-top h2, .about-vm-top h3 {
   margin: 0;
   color: var(--text);
   font-family: Manrope, sans-serif;
@@ -483,7 +483,7 @@ h1, h2, h3, p { margin-top: 0; }
   letter-spacing: 1.1px;
   text-transform: uppercase;
 }
-.about-values-header h3 {
+.about-values-header h2, .about-values-header h3 {
   margin: 0;
   color: var(--text);
   font-family: Manrope, sans-serif;
@@ -560,7 +560,7 @@ h1, h2, h3, p { margin-top: 0; }
   color: var(--about-eyebrow-text);
   font-size: 15px;
 }
-.about-value-card h4 {
+.about-value-card h3, .about-value-card h4 {
   margin: 0 0 4px;
   color: var(--text);
   font-family: Manrope, sans-serif;

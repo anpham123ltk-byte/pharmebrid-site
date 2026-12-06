@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tầm nhìn, sứ mệnh và giá trị cốt lõi của Pharmebrid." />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Giới thiệu — Pharmebrid</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="%BASE_URL%theme.js"></script>
+    <link rel="stylesheet" href="../style.css" />
+    <script type="module" src="../app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="sidebar" aria-label="Điều hướng chính">
+        <a class="brand" href="../" aria-label="Pharmebrid, về trang chủ">
+          <picture class="brand-logo">
+            <img src="%BASE_URL%assets/pharmebrid-logo-transparent.png" alt="Pharmebrid — Connecting values, building trust" />
+          </picture>
+        </a>
+
+        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="mobile-menu-backdrop" type="button" aria-label="Đóng menu" hidden></button>
+        <div class="mobile-menu-panel" id="mobile-menu-panel">
+          <div class="mobile-menu-heading">
+            <h2>Menu</h2>
+            <button class="mobile-menu-close" type="button" aria-label="Đóng menu">×</button>
+          </div>
+          <nav class="main-nav" aria-label="Điều hướng trang">
+            <a class="nav-link" href="../#bai-viet"><span>Bài viết</span></a>
+            <a class="nav-link active" href="./" aria-current="page"><span>Giới thiệu</span></a>
+            <a class="nav-link" href="../lien-he/"><span>Liên hệ</span></a>
+          </nav>
+          <div class="sidebar-bottom">
+            <form class="site-search" action="%BASE_URL%" method="get" role="search" aria-label="Tìm bài viết">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input type="search" name="q" placeholder="Tìm bài viết..." aria-label="Tìm bài viết" />
+            </form>
+            <button class="theme-toggle" type="button" aria-label="Chuyển sang giao diện tối">
+              <span class="theme-label">Giao diện tối</span>
+              <span class="toggle-track"><span></span></span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content empty-main" id="gioi-thieu" aria-label="Giới thiệu về Pharmebrid">
+        <section class="about-section" aria-labelledby="about-title">
+          <div class="about-header">
+            <div class="about-heading-group">
+              <span class="about-eyebrow">Giới thiệu</span>
+              <h1 id="about-title">Pharmebrid</h1>
+            </div>
+            <div class="about-slogan" role="note" aria-label="Slogan Pharmebrid">
+              <span class="about-slogan-label">Slogan</span>
+              <p class="about-slogan-text">“Connecting Values, Building Trust”</p>
+            </div>
+          </div>
+
+          <div class="about-vm-grid">
+            <article class="about-vm-card is-vision" aria-labelledby="about-vision-title">
+              <div class="about-vm-top">
+                <span class="about-vm-icon" aria-hidden="true">
+                  <i class="fa-solid fa-eye"></i>
+                </span>
+                <div>
+                  <span class="about-vm-en">Vision</span>
+                  <h2 id="about-vision-title">Tầm nhìn</h2>
+                </div>
+              </div>
+              <p class="about-vm-description" lang="vi">
+                Trở thành công ty chuyển giao công nghệ phát triển thị trường đáng tin cậy và đứng đầu thị trường trong 10 năm tới.
+              </p>
+              <p class="about-vm-description" lang="en">
+                To become a trusted technology transfer and market-development company and the market leader within the next 10 years.
+              </p>
+            </article>
+
+            <article class="about-vm-card is-mission" aria-labelledby="about-mission-title">
+              <div class="about-vm-top">
+                <span class="about-vm-icon" aria-hidden="true">
+                  <i class="fa-solid fa-bullseye"></i>
+                </span>
+                <div>
+                  <span class="about-vm-en">Mission</span>
+                  <h2 id="about-mission-title">Sứ mệnh</h2>
+                </div>
+              </div>
+              <p class="about-vm-description" lang="vi">
+                Cầu nối đáng tin cậy mang công nghệ đỉnh cao về Việt Nam và mang tinh hoa Việt Nam ra thế giới.
+              </p>
+              <p class="about-vm-description" lang="en">
+                A trusted bridge connecting cutting-edge tech to Vietnam and Vietnam’s excellence to the world.
+              </p>
+            </article>
+          </div>
+
+          <div class="about-values">
+            <div class="about-values-header">
+              <div>
+                <span class="about-values-kicker">Core Values — TRIP</span>
+                <h2>Giá trị cốt lõi</h2>
+              </div>
+              <div class="about-trip-badges" aria-hidden="true">
+                <span>T</span>
+                <span>R</span>
+                <span>I</span>
+                <span>P</span>
+              </div>
+            </div>
+
+            <div class="about-values-grid">
+              <article class="about-value-card" data-value="T">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">T</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-globe"></i>
+                  </span>
+                </div>
+                <h3>Think Big</h3>
+                <p class="about-value-vi">Nghĩ lớn</p>
+                <p class="about-value-desc" lang="en">Aim global, act with bold ambition.</p>
+                <p class="about-value-desc" lang="vi">Hướng tới toàn cầu, hành động với khát vọng lớn.</p>
+              </article>
+
+              <article class="about-value-card" data-value="R">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">R</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-book-open"></i>
+                  </span>
+                </div>
+                <h3>Relentless Learning</h3>
+                <p class="about-value-vi">Học hỏi không ngừng</p>
+                <p class="about-value-desc" lang="en">Continuously improve through knowledge and evidence.</p>
+                <p class="about-value-desc" lang="vi">Liên tục cải tiến thông qua kiến thức và dữ liệu thực tế.</p>
+              </article>
+
+              <article class="about-value-card" data-value="I">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">I</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-shield-halved"></i>
+                  </span>
+                </div>
+                <h3>Integrity</h3>
+                <p class="about-value-vi">Chính trực</p>
+                <p class="about-value-desc" lang="en">Transparent, ethical, and compliant in every action.</p>
+                <p class="about-value-desc" lang="vi">Minh bạch, đạo đức và tuân thủ trong mọi hành động.</p>
+              </article>
+
+              <article class="about-value-card" data-value="P">
+                <div class="about-value-head">
+                  <span class="about-value-letter" aria-hidden="true">P</span>
+                  <span class="about-value-icon" aria-hidden="true">
+                    <i class="fa-solid fa-award"></i>
+                  </span>
+                </div>
+                <h3>Professionalism</h3>
+                <p class="about-value-vi">Chuyên nghiệp</p>
+                <p class="about-value-desc" lang="en">Deliver excellence with discipline and care.</p>
+                <p class="about-value-desc" lang="vi">Mang lại sự xuất sắc với kỷ luật và sự tận tâm.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <div class="footer-columns">
+            <section class="footer-company" aria-label="Thông tin Pharmebrid">
+              <a class="footer-wordmark" href="../">
+                <strong>PHARMEBRID</strong>
+                <span>CONNECTING VALUES, BUILDING TRUST</span>
+              </a>
+              <div class="footer-contact-list">
+                <a href="mailto:yanwangyu580@gmail.com">
+                  <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                  <span>yanwangyu580@gmail.com</span>
+                </a>
+                <span>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>TP. Hồ Chí Minh</span>
+                </span>
+              </div>
+            </section>
+            <nav class="footer-links" aria-label="Khám phá">
+              <h2>Khám phá</h2>
+              <a href="../#bai-viet">Bài viết</a>
+              <a href="../lien-he/">Liên hệ</a>
+            </nav>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <nav class="contact-widget" aria-label="Liên hệ nhanh">
+      <div class="contact-options" id="contact-options" hidden>
+        <a class="contact-option" href="https://www.messenger.com/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-option-icon messenger-icon" aria-hidden="true">
+            <i class="fa-brands fa-facebook-messenger"></i>
+          </span>
+          <span>Messenger</span>
+        </a>
+        <a class="contact-option" href="https://zalo.me/0346474143" target="_blank" rel="noopener nofollow">
+          <span class="contact-option-icon zalo-icon" aria-hidden="true">
+            <img class="zalo-menu-logo" src="%BASE_URL%assets/zalo-icon.webp" alt="" />
+          </span>
+          <span>Zalo</span>
+        </a>
+        <a class="contact-option" href="tel:0346474143">
+          <span class="contact-option-icon call-icon" aria-hidden="true">
+            <i class="fa-solid fa-phone"></i>
+          </span>
+          <span>Gọi Ngay</span>
+        </a>
+      </div>
+      <button class="contact-launcher" type="button" aria-expanded="false" aria-controls="contact-options" aria-label="Mở menu liên hệ">
+        <div class="animated_zalo infinite zoomIn_zalo cmoz-alo-circle" aria-hidden="true"></div>
+        <div class="animated_zalo infinite pulse_zalo cmoz-alo-circle-fill" aria-hidden="true"></div>
+        <i class="fa-solid fa-message launcher-chat" aria-hidden="true"></i>
+      </button>
+    </nav>
+  </body>
+</html>
