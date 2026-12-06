@@ -317,9 +317,6 @@ h1, h2, h3, p { margin-top: 0; }
   --about-card-border: var(--line);
   --about-heading: var(--brand-teal);
   --about-accent-text: var(--brand-teal);
-  --about-eyebrow-bg: rgb(46 196 182 / 14%);
-  --about-eyebrow-border: rgb(46 196 182 / 40%);
-  --about-eyebrow-text: var(--brand-teal);
   margin-top: 40px;
   padding: 46px 0 12px;
   border-top: 1px solid var(--line);
@@ -333,20 +330,6 @@ h1, h2, h3, p { margin-top: 0; }
   margin-bottom: 28px;
 }
 .about-heading-group { min-width: 0; }
-.about-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  margin-bottom: 10px;
-  padding: 5px 12px;
-  border: 1px solid var(--about-eyebrow-border);
-  border-radius: 999px;
-  background: var(--about-eyebrow-bg);
-  color: var(--about-eyebrow-text);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
 .about-heading-group h1, .about-heading-group h2 {
   margin: 0;
   color: var(--about-heading);
@@ -359,7 +342,6 @@ h1, h2, h3, p { margin-top: 0; }
 .about-vm-block {
   padding: 24px;
   border: 1px solid var(--about-card-border);
-  border-top: 4px solid var(--brand-mint);
   border-radius: 14px;
   background: var(--about-card-bg);
   box-shadow: var(--shadow);
@@ -417,9 +399,6 @@ h1, h2, h3, p { margin-top: 0; }
 :root.dark body .about-section {
   --about-heading: #6ee7dc;
   --about-accent-text: #6ee7dc;
-  --about-eyebrow-bg: rgb(46 196 182 / 14%);
-  --about-eyebrow-border: rgb(46 196 182 / 35%);
-  --about-eyebrow-text: #6ee7dc;
 }
 @media (max-width: 850px) {
   .about-section { padding: 36px 0 32px; }
