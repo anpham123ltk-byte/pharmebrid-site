@@ -102,7 +102,7 @@ if (contactForm) {
     const message = String(formData.get("message")).trim();
     const body = [`Họ tên: ${name}`, `Số điện thoại: ${phone}`, "", message].join("\n");
 
-    window.location.href = `mailto:yanwangyu580@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:Pharmebrid.info@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
 

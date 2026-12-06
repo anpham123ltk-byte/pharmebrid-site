@@ -40,7 +40,8 @@
             <button class="mobile-menu-close" type="button" aria-label="Đóng menu">×</button>
           </div>
           <nav class="main-nav" aria-label="Điều hướng trang">
-            <a class="nav-link active" href="#bai-viet" aria-current="page"><span>Bài viết</span></a>
+            <a class="nav-link active" href="#gioi-thieu" aria-current="page"><span>Trang chủ</span></a>
+            <a class="nav-link" href="./gioi-thieu/"><span>Giới thiệu</span></a>
             <a class="nav-link" href="./lien-he/"><span>Liên hệ</span></a>
           </nav>
           <div class="sidebar-bottom">
@@ -57,14 +58,47 @@
       </aside>
 
       <main class="main-content empty-main" id="home" aria-label="Nội dung trang">
-        <section class="articles-section" id="bai-viet" aria-labelledby="articles-title">
-          <header class="articles-heading">
-            <h1 id="articles-title">Bài viết</h1>
-            <p>Thông tin và bài viết mới nhất từ Pharmebrid.</p>
-          </header>
-          <p class="article-status" id="articles-status" role="status">Đang tải bài viết…</p>
-          <div class="articles-grid" id="articles-list"></div>
-        </section>
+        <div class="home-layout">
+          <section class="home-introduction" id="gioi-thieu" aria-labelledby="home-introduction-title">
+            <h1 id="home-introduction-title">Pharmebrid</h1>
+            <p class="home-introduction-lead">
+              Cầu nối đáng tin cậy mang công nghệ đỉnh cao về Việt Nam và mang tinh hoa Việt Nam ra thế giới.
+            </p>
+
+            <div class="home-introduction-block">
+              <h2>Tầm nhìn</h2>
+              <p>
+                Trở thành công ty chuyển giao công nghệ phát triển thị trường đáng tin cậy và đứng đầu thị trường trong 10 năm tới.
+              </p>
+            </div>
+
+            <div class="home-introduction-block">
+              <h2>Sứ mệnh</h2>
+              <p>
+                Cầu nối đáng tin cậy mang công nghệ đỉnh cao về Việt Nam và mang tinh hoa Việt Nam ra thế giới.
+              </p>
+            </div>
+
+            <div class="home-introduction-block">
+              <h2>Giá trị cốt lõi</h2>
+              <ul>
+                <li><strong>Nghĩ lớn</strong></li>
+                <li><strong>Học hỏi không ngừng</strong></li>
+                <li><strong>Chính trực</strong></li>
+                <li><strong>Chuyên nghiệp</strong></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="articles-section" id="bai-viet" aria-labelledby="articles-title">
+            <header class="articles-heading">
+              <h2 id="articles-title">Bài viết</h2>
+              <p>Thông tin và bài viết mới nhất từ Pharmebrid.</p>
+            </header>
+            <p class="article-status" id="articles-status" role="status">Đang tải bài viết…</p>
+            <div class="articles-grid" id="articles-list"></div>
+          </section>
+        </div>
 
         <footer class="site-footer">
           <div class="footer-columns">
@@ -74,9 +108,9 @@
                 <span>CONNECTING VALUES, BUILDING TRUST</span>
               </a>
               <div class="footer-contact-list">
-                <a href="mailto:yanwangyu580@gmail.com">
+                <a href="mailto:Pharmebrid.info@gmail.com">
                   <i class="fa-regular fa-envelope" aria-hidden="true"></i>
-                  <span>yanwangyu580@gmail.com</span>
+                  <span>Pharmebrid.info@gmail.com</span>
                 </a>
                 <span>
                   <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
