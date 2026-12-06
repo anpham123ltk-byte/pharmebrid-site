@@ -25,7 +25,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
-.page-shell { min-height: 100vh; }
+.page-shell { min-height: 100vh; overflow-x: clip; }
 
 .sidebar {
   position: sticky;
@@ -312,12 +312,11 @@ h1, h2, h3, p { margin-top: 0; }
 :root.dark body .call-icon { background: #52775a; }
 .about-section {
   --brand-teal: #00675b;
-  --brand-blue: #0057b8;
   --brand-mint: #2ec4b6;
   --about-card-bg: var(--surface);
   --about-card-border: var(--line);
   --about-heading: var(--brand-teal);
-  --about-accent-text: var(--brand-blue);
+  --about-accent-text: var(--brand-teal);
   --about-eyebrow-bg: rgb(46 196 182 / 14%);
   --about-eyebrow-border: rgb(46 196 182 / 40%);
   --about-eyebrow-text: var(--brand-teal);
@@ -357,133 +356,44 @@ h1, h2, h3, p { margin-top: 0; }
   letter-spacing: -1.2px;
   line-height: 1.15;
 }
-.about-slogan {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 15px 22px;
-  border-left: 4px solid var(--brand-mint);
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--brand-teal) 0%, var(--brand-blue) 100%);
-  color: #fff;
-  box-shadow: 0 10px 26px rgb(0 87 184 / 16%);
-}
-.about-slogan-label {
-  color: #b7f5ee;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-.about-slogan-text {
-  margin: 0;
-  font-family: Manrope, sans-serif;
-  font-size: clamp(16px, 2vw, 20px);
-  font-weight: 700;
-  letter-spacing: -.3px;
-  line-height: 1.35;
-}
-.about-vm-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 30px;
-}
-.about-vm-card {
-  position: relative;
-  overflow: hidden;
+.about-vm-block {
   padding: 24px;
   border: 1px solid var(--about-card-border);
+  border-top: 4px solid var(--brand-mint);
   border-radius: 14px;
   background: var(--about-card-bg);
   box-shadow: var(--shadow);
 }
-.about-vm-card::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 4px;
-  content: "";
+.about-vm-item + .about-vm-item {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--about-card-border);
 }
-.about-vm-card.is-vision::before {
-  background: linear-gradient(90deg, var(--brand-teal), var(--brand-mint));
-}
-.about-vm-card.is-mission::before {
-  background: linear-gradient(90deg, var(--brand-blue), var(--brand-mint));
-}
-.about-vm-top {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.about-vm-icon {
-  display: grid;
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
-  place-items: center;
-  border-radius: 12px;
-  font-size: 18px;
-}
-.about-vm-card.is-vision .about-vm-icon {
-  background: rgb(0 103 91 / 11%);
-  color: var(--brand-teal);
-}
-.about-vm-card.is-mission .about-vm-icon {
-  background: rgb(0 87 184 / 11%);
-  color: var(--brand-blue);
-}
-.about-vm-en {
-  display: block;
-  margin-bottom: 2px;
-  color: var(--about-accent-text);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.about-vm-top h2, .about-vm-top h3 {
+.about-vm-item h2 {
   margin: 0;
-  color: var(--text);
+  color: var(--about-accent-text);
   font-family: Manrope, sans-serif;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -.3px;
 }
-.about-vm-description {
-  margin: 0;
+.about-vm-item p {
+  margin: 8px 0 0;
   color: var(--text);
   font-size: 14px;
   line-height: 1.7;
 }
-.about-vm-description[lang="en"] {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 12px;
-}
 .about-values {
   display: grid;
-  gap: 18px;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--about-card-border);
 }
 .about-values-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  margin: 0;
 }
-.about-values-kicker {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--about-accent-text);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-  text-transform: uppercase;
-}
-.about-values-header h2, .about-values-header h3 {
+.about-values-header h2 {
   margin: 0;
   color: var(--text);
   font-family: Manrope, sans-serif;
@@ -491,133 +401,34 @@ h1, h2, h3, p { margin-top: 0; }
   font-weight: 700;
   letter-spacing: -.5px;
 }
-.about-trip-badges {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.about-trip-badges span {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 9px;
-  background: rgb(46 196 182 / 14%);
-  color: var(--about-eyebrow-text);
-  font-family: Manrope, sans-serif;
-  font-size: 13px;
-  font-weight: 800;
-}
-.about-values-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.about-value-card {
-  display: flex;
-  flex-direction: column;
-  padding: 20px;
-  border: 1px solid var(--about-card-border);
-  border-top: 3px solid var(--brand-teal);
-  border-radius: 14px;
-  background: var(--about-card-bg);
-  box-shadow: var(--shadow);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-}
-.about-value-card[data-value="R"] { border-top-color: var(--brand-blue); }
-.about-value-card[data-value="I"] { border-top-color: var(--brand-mint); }
-.about-value-card[data-value="P"] { border-top-color: var(--brand-blue); }
-.about-value-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--brand-mint);
-}
-.about-value-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.about-value-letter {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--brand-teal), var(--brand-blue));
-  color: #fff;
-  font-family: Manrope, sans-serif;
-  font-size: 15px;
-  font-weight: 800;
-}
-.about-value-icon {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 50%;
-  background: rgb(46 196 182 / 14%);
-  color: var(--about-eyebrow-text);
-  font-size: 15px;
-}
-.about-value-card h3, .about-value-card h4 {
-  margin: 0 0 4px;
-  color: var(--text);
-  font-family: Manrope, sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-.about-value-vi {
-  margin: 0 0 10px;
-  color: var(--about-accent-text);
-  font-size: 12px;
-  font-weight: 600;
-}
-.about-value-desc {
+.about-values-list {
   margin: 0;
-  color: var(--muted);
-  font-size: 13px;
+  padding: 0 0 0 24px;
+  list-style: disc;
+}
+.about-values-list li {
+  padding: 12px 0;
+  color: var(--text);
+  font-size: 14px;
   line-height: 1.65;
 }
-.about-value-desc + .about-value-desc { margin-top: 8px; }
+.about-values-list li + li { border-top: 1px solid var(--about-card-border); }
+.about-values-list strong { color: var(--about-accent-text); }
 :root.dark body .about-section {
   --about-heading: #6ee7dc;
-  --about-accent-text: #7cc4ff;
+  --about-accent-text: #6ee7dc;
   --about-eyebrow-bg: rgb(46 196 182 / 14%);
   --about-eyebrow-border: rgb(46 196 182 / 35%);
   --about-eyebrow-text: #6ee7dc;
-  --about-placeholder-bg: rgb(46 196 182 / 6%);
-  --about-placeholder-border: rgb(46 196 182 / 32%);
-}
-:root.dark body .about-slogan {
-  box-shadow: 0 12px 28px rgb(0 0 0 / 28%);
-}
-:root.dark body .about-vm-card.is-vision .about-vm-icon {
-  background: rgb(46 196 182 / 16%);
-  color: #6ee7dc;
-}
-:root.dark body .about-vm-card.is-mission .about-vm-icon {
-  background: rgb(0 87 184 / 28%);
-  color: #8ccaff;
-}
-:root.dark body .about-value-card:hover {
-  border-color: var(--brand-mint);
-}
-@media (max-width: 1050px) {
-  .about-values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 850px) {
   .about-section { padding: 36px 0 32px; }
   .about-header { align-items: flex-start; flex-direction: column; }
-  .about-slogan { width: 100%; }
-  .about-vm-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
   .about-section { padding: 28px 0 26px; }
-  .about-vm-card, .about-value-card { padding: 18px; }
-  .about-trip-badges { display: none; }
-  .about-values-grid { grid-template-columns: 1fr; gap: 14px; }
+  .about-vm-block { padding: 18px; }
+  .about-values-list { padding-left: 22px; }
 }
 .articles-section { padding-top: 43px; }
 .articles-heading { margin-bottom: 25px; }
