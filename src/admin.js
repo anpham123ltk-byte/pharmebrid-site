@@ -1,5 +1,10 @@
 import { supabase } from "./supabaseClient.js";
-import { parseArticleBody, serializeArticleBody } from "./article-content.js";
+import {
+  isMissingContentTypeColumn,
+  parseArticleBody,
+  resolvePostContentType,
+  serializeArticleBody,
+} from "./article-content.js";
 
 const loginPanel = document.querySelector("#admin-login");
 const loginForm = document.querySelector("#admin-login-form");
@@ -32,16 +37,11 @@ let posts = [];
 let editingPost = null;
 let previewObjectUrl = null;
 let articleSections = [];
+let hasContentTypeColumn = true;
 
 function setMessage(element, message, isError = false) {
   element.textContent = message;
   element.classList.toggle("is-error", isError);
-}
-
-function isMissingContentTypeColumn(error) {
-  const message = String(error?.message || "").toLowerCase();
-  return message.includes("content_type")
-    && (message.includes("does not exist") || message.includes("not found") || message.includes("schema cache"));
 }
 
 function slugify(value) {
@@ -156,24 +156,30 @@ function showLogin(message = "", isError = false) {
 
 async function loadPosts() {
   setMessage(postsStatus, "Đang tải nội dung…");
+  const baseColumns = "id, title, slug, excerpt, body, cover_image_path, is_published, published_at, created_at";
   try {
-    const { data, error } = await supabase
+    let result = await supabase
       .from("posts")
-      .select("id, content_type, title, slug, excerpt, body, cover_image_path, is_published, published_at, created_at")
+      .select(hasContentTypeColumn ? `content_type, ${baseColumns}` : baseColumns)
       .order("created_at", { ascending: false });
 
-    if (error) throw error;
-    posts = data;
+    if (result.error && hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
+      hasContentTypeColumn = false;
+      result = await supabase
+        .from("posts")
+        .select(baseColumns)
+        .order("created_at", { ascending: false });
+    }
+
+    if (result.error) throw result.error;
+    posts = result.data;
     postsCount.textContent = String(posts.length);
     postsStatus.textContent = posts.length ? "" : "Chưa có nội dung. Hãy tạo nội dung đầu tiên.";
     postsStatus.classList.remove("is-error");
     renderPosts();
   } catch (error) {
     console.error("Unable to load admin content:", error);
-    const message = isMissingContentTypeColumn(error)
-      ? "Cơ sở dữ liệu chưa có cột content_type. Hãy chạy supabase/add-content-type.sql trong Supabase SQL Editor rồi tải lại trang."
-      : `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`;
-    setMessage(postsStatus, message, true);
+    setMessage(postsStatus, `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`, true);
   }
 }
 
@@ -186,7 +192,7 @@ function createPostRow(post) {
   const heading = document.createElement("h3");
   heading.textContent = post.title;
   const metadata = document.createElement("p");
-  const contentLabel = post.content_type === "product" ? "Sản phẩm" : "Bài viết";
+  const contentLabel = resolvePostContentType(post) === "product" ? "Sản phẩm" : "Bài viết";
   metadata.textContent = `${contentLabel} · ${post.is_published ? "Đã xuất bản" : "Bản nháp"} · ${new Date(post.created_at).toLocaleDateString("vi-VN")}`;
   metadata.className = post.is_published ? "admin-post-state is-published" : "admin-post-state";
   details.append(heading, metadata);
@@ -333,7 +339,7 @@ postForm.addEventListener("submit", async (event) => {
     (total, section) => total + section.heading.trim().length + section.content.trim().length,
     mainContent.length,
   );
-  const body = serializeArticleBody(mainContent, articleSections);
+  const body = serializeArticleBody(mainContent, articleSections, contentType);
   const imageFile = imageInput.files[0];
   if (!title || !excerpt) {
     setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
@@ -389,7 +395,7 @@ postForm.addEventListener("submit", async (event) => {
     }
 
     const payload = {
-      content_type: contentType,
+      ...(hasContentTypeColumn ? { content_type: contentType } : {}),
       title,
       slug: slugify(title),
       excerpt,
@@ -402,9 +408,16 @@ postForm.addEventListener("submit", async (event) => {
       updated_at: new Date().toISOString(),
     };
 
-    const result = editingPost
-      ? await supabase.from("posts").update(payload).eq("id", editingPost.id).select("id").single()
-      : await supabase.from("posts").insert(payload).select("id").single();
+    const savePost = (postPayload) => (editingPost
+      ? supabase.from("posts").update(postPayload).eq("id", editingPost.id).select("id").single()
+      : supabase.from("posts").insert(postPayload).select("id").single());
+
+    let result = await savePost(payload);
+    if (result.error && hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
+      hasContentTypeColumn = false;
+      const { content_type: _omitted, ...fallbackPayload } = payload;
+      result = await savePost(fallbackPayload);
+    }
     if (result.error) throw result.error;
 
     let cleanupWarning = "";
@@ -453,7 +466,7 @@ postsList.addEventListener("click", async (event) => {
 
   if (button.dataset.action === "edit") {
     editingPost = post;
-    contentTypeInput.value = post.content_type || "article";
+    contentTypeInput.value = resolvePostContentType(post);
     titleInput.value = post.title;
     const parsedBody = parseArticleBody(post.body);
     mainContentInput.value = parsedBody.format === "structured" ? parsedBody.intro : parsedBody.text;

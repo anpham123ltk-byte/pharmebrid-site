@@ -1,5 +1,5 @@
 import { supabase } from "./supabaseClient.js";
-import { parseArticleBody } from "./article-content.js";
+import { isMissingContentTypeColumn, parseArticleBody, resolvePostContentType } from "./article-content.js";
 
 const statusMessage = document.querySelector("#article-status");
 const articleContent = document.querySelector("#article-content");
@@ -55,20 +55,34 @@ async function loadArticle() {
   }
 
   try {
-    const { data: post, error } = await supabase
+    let post;
+    const { data: typedPost, error } = await supabase
       .from("posts")
       .select("title, excerpt, body, cover_image_path, published_at, content_type")
       .eq("slug", slug)
       .eq("is_published", true)
       .maybeSingle();
 
-    if (error) throw error;
+    if (error) {
+      if (!isMissingContentTypeColumn(error)) throw error;
+      const fallback = await supabase
+        .from("posts")
+        .select("title, excerpt, body, cover_image_path, published_at")
+        .eq("slug", slug)
+        .eq("is_published", true)
+        .maybeSingle();
+      if (fallback.error) throw fallback.error;
+      post = fallback.data;
+    } else {
+      post = typedPost;
+    }
+
     if (!post) {
       statusMessage.textContent = "Nội dung không tồn tại hoặc chưa được xuất bản.";
       return;
     }
 
-    const isProduct = post.content_type === "product";
+    const isProduct = resolvePostContentType(post) === "product";
     const sectionLabel = isProduct ? "Sản phẩm" : "Bài viết";
     document.title = `${post.title} — Pharmebrid`;
     document.querySelector('meta[name="description"]').content = post.excerpt;

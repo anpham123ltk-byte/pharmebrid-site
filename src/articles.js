@@ -1,4 +1,5 @@
 import { supabase } from "./supabaseClient.js";
+import { isMissingContentTypeColumn, resolvePostContentType } from "./article-content.js";
 
 const articlesList = document.querySelector("#articles-list");
 const articlesStatus = document.querySelector("#articles-status");
@@ -64,14 +65,27 @@ async function loadPublishedArticles() {
   }
 
   try {
-    const { data, error } = await supabase
+    let data;
+    const { data: typedData, error } = await supabase
       .from("posts")
       .select("title, slug, excerpt, cover_image_path, published_at")
       .eq("content_type", contentType)
       .eq("is_published", true)
       .order("published_at", { ascending: false });
 
-    if (error) throw error;
+    if (error) {
+      if (!isMissingContentTypeColumn(error)) throw error;
+      const fallback = await supabase
+        .from("posts")
+        .select("title, slug, excerpt, body, cover_image_path, published_at")
+        .eq("is_published", true)
+        .order("published_at", { ascending: false });
+      if (fallback.error) throw fallback.error;
+      data = fallback.data.filter((post) => resolvePostContentType(post) === contentType);
+    } else {
+      data = typedData;
+    }
+
     if (data.length === 0) {
       articlesStatus.textContent = `Chưa có ${contentLabel} nào được xuất bản.`;
       return;
