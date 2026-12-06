@@ -9,6 +9,7 @@ const logoutButton = document.querySelector("#admin-logout");
 const postForm = document.querySelector("#post-form");
 const formHeading = document.querySelector("#editor-heading");
 const formStatus = document.querySelector("#post-form-status");
+const contentTypeInput = document.querySelector("#post-type");
 const titleInput = document.querySelector("#post-title");
 const mainContentInput = document.querySelector("#post-main-content");
 const excerptInput = document.querySelector("#post-excerpt");
@@ -47,7 +48,7 @@ function slugify(value) {
     .replace(/^-|-$/g, "");
 }
 
-function renderImagePreview(url, alt = "Xem trước ảnh bìa") {
+function renderImagePreview(url, alt = "Xem trước ảnh") {
   if (previewObjectUrl) {
     URL.revokeObjectURL(previewObjectUrl);
     previewObjectUrl = null;
@@ -133,7 +134,7 @@ function resetEditor() {
   articleSections = [];
   renderArticleSections();
   editingPost = null;
-  formHeading.textContent = "Bài viết mới";
+  formHeading.textContent = "Nội dung mới";
   removeImageInput.disabled = false;
   removeImageInput.checked = false;
   removeImageWrap.hidden = true;
@@ -148,22 +149,22 @@ function showLogin(message = "", isError = false) {
 }
 
 async function loadPosts() {
-  setMessage(postsStatus, "Đang tải bài viết…");
+  setMessage(postsStatus, "Đang tải nội dung…");
   try {
     const { data, error } = await supabase
       .from("posts")
-      .select("id, title, slug, excerpt, body, cover_image_path, is_published, published_at, created_at")
+      .select("id, content_type, title, slug, excerpt, body, cover_image_path, is_published, published_at, created_at")
       .order("created_at", { ascending: false });
 
     if (error) throw error;
     posts = data;
     postsCount.textContent = String(posts.length);
-    postsStatus.textContent = posts.length ? "" : "Chưa có bài viết. Hãy tạo bài đầu tiên.";
+    postsStatus.textContent = posts.length ? "" : "Chưa có nội dung. Hãy tạo nội dung đầu tiên.";
     postsStatus.classList.remove("is-error");
     renderPosts();
   } catch (error) {
-    console.error("Unable to load admin posts:", error);
-    setMessage(postsStatus, `Không tải được bài viết: ${error.message || "Lỗi kết nối."}`, true);
+    console.error("Unable to load admin content:", error);
+    setMessage(postsStatus, `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`, true);
   }
 }
 
@@ -176,7 +177,8 @@ function createPostRow(post) {
   const heading = document.createElement("h3");
   heading.textContent = post.title;
   const metadata = document.createElement("p");
-  metadata.textContent = `${post.is_published ? "Đã xuất bản" : "Bản nháp"} · ${new Date(post.created_at).toLocaleDateString("vi-VN")}`;
+  const contentLabel = post.content_type === "product" ? "Sản phẩm" : "Bài viết";
+  metadata.textContent = `${contentLabel} · ${post.is_published ? "Đã xuất bản" : "Bản nháp"} · ${new Date(post.created_at).toLocaleDateString("vi-VN")}`;
   metadata.className = post.is_published ? "admin-post-state is-published" : "admin-post-state";
   details.append(heading, metadata);
 
@@ -184,7 +186,7 @@ function createPostRow(post) {
   actions.className = "admin-post-actions";
   actions.append(
     createPostAction("Sửa", "edit", post.id),
-    createPostAction(post.is_published ? "Gỡ bài" : "Xuất bản", "toggle", post.id),
+    createPostAction(post.is_published ? "Gỡ khỏi web" : "Xuất bản", "toggle", post.id),
     createPostAction("Xóa", "delete", post.id, true),
   );
   row.append(details, actions);
@@ -306,6 +308,12 @@ postForm.addEventListener("submit", async (event) => {
 
   const submitter = event.submitter;
   const shouldPublish = submitter?.value === "publish";
+  const contentType = contentTypeInput.value;
+  if (!["article", "product"].includes(contentType)) {
+    setMessage(formStatus, "Vui lòng chọn nơi đăng nội dung.", true);
+    contentTypeInput.focus();
+    return;
+  }
   const title = titleInput.value.trim();
   const mainContent = mainContentInput.value.trim();
   const excerpt = excerptInput.value.trim();
@@ -319,7 +327,7 @@ postForm.addEventListener("submit", async (event) => {
   const body = serializeArticleBody(mainContent, articleSections);
   const imageFile = imageInput.files[0];
   if (!title || !excerpt) {
-    setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn của bài viết.", true);
+    setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
     return;
   }
   if (!mainContent) {
@@ -332,7 +340,7 @@ postForm.addEventListener("submit", async (event) => {
     return;
   }
   if (bodyLength > 20000) {
-    setMessage(formStatus, "Nội dung bài viết không được vượt quá 20.000 ký tự.", true);
+    setMessage(formStatus, "Nội dung không được vượt quá 20.000 ký tự.", true);
     return;
   }
   if (!slugify(title)) {
@@ -346,7 +354,7 @@ postForm.addEventListener("submit", async (event) => {
 
   const buttons = [...postForm.querySelectorAll('button[type="submit"]')];
   buttons.forEach((button) => { button.disabled = true; });
-  setMessage(formStatus, imageFile ? "Đang tải ảnh và lưu bài…" : "Đang lưu bài…");
+  setMessage(formStatus, imageFile ? "Đang tải ảnh và lưu nội dung…" : "Đang lưu nội dung…");
 
   const previousImagePath = editingPost?.cover_image_path || null;
   let coverImagePath = removeImageInput.checked ? null : previousImagePath;
@@ -372,6 +380,7 @@ postForm.addEventListener("submit", async (event) => {
     }
 
     const payload = {
+      content_type: contentType,
       title,
       slug: slugify(title),
       excerpt,
@@ -396,14 +405,16 @@ postForm.addEventListener("submit", async (event) => {
         .remove([previousImagePath]);
       if (cleanupError) {
         console.error("Post saved, but old cover image cleanup failed:", cleanupError);
-        cleanupWarning = " Bài đã lưu nhưng không xóa được ảnh cũ.";
+        cleanupWarning = " Nội dung đã lưu nhưng không xóa được ảnh cũ.";
       }
     }
 
     resetEditor();
     setMessage(
       formStatus,
-      `${shouldPublish ? "Đã xuất bản bài viết." : "Đã lưu bản nháp."}${cleanupWarning}`,
+      `${shouldPublish
+        ? `Đã xuất bản ${contentType === "product" ? "sản phẩm." : "bài viết."}`
+        : `Đã lưu ${contentType === "product" ? "sản phẩm" : "bài viết"} vào bản nháp.`}${cleanupWarning}`,
     );
     await loadPosts();
   } catch (error) {
@@ -417,8 +428,8 @@ postForm.addEventListener("submit", async (event) => {
         cleanupWarning = " Không xóa được ảnh vừa tải lên.";
       }
     }
-    console.error("Unable to save article:", error);
-    setMessage(formStatus, `Lưu bài thất bại: ${error.message || "Lỗi không xác định."}${cleanupWarning}`, true);
+    console.error("Unable to save content:", error);
+    setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}${cleanupWarning}`, true);
   } finally {
     buttons.forEach((button) => { button.disabled = false; });
   }
@@ -433,6 +444,7 @@ postsList.addEventListener("click", async (event) => {
 
   if (button.dataset.action === "edit") {
     editingPost = post;
+    contentTypeInput.value = post.content_type || "article";
     titleInput.value = post.title;
     const parsedBody = parseArticleBody(post.body);
     mainContentInput.value = parsedBody.format === "structured" ? parsedBody.intro : parsedBody.text;
@@ -446,7 +458,7 @@ postsList.addEventListener("click", async (event) => {
     renderArticleSections();
     imageInput.value = "";
     removeImageInput.checked = false;
-    formHeading.textContent = "Chỉnh sửa bài viết";
+    formHeading.textContent = "Chỉnh sửa nội dung";
     removeImageWrap.hidden = !post.cover_image_path;
     renderImagePreview("");
     setMessage(formStatus, "");
@@ -455,7 +467,7 @@ postsList.addEventListener("click", async (event) => {
   }
 
   if (button.dataset.action === "delete") {
-    if (!window.confirm(`Xóa bài viết "${post.title}"?`)) return;
+    if (!window.confirm(`Xóa nội dung "${post.title}"?`)) return;
     button.disabled = true;
     let data;
     try {
@@ -468,13 +480,13 @@ postsList.addEventListener("click", async (event) => {
       if (result.error) throw result.error;
       data = result.data;
     } catch (error) {
-      console.error("Unable to delete article:", error);
-      setMessage(postsStatus, `Xóa bài thất bại: ${error.message || "Lỗi kết nối."}`, true);
+      console.error("Unable to delete content:", error);
+      setMessage(postsStatus, `Xóa nội dung thất bại: ${error.message || "Lỗi kết nối."}`, true);
       button.disabled = false;
       return;
     }
     if (!data) {
-      setMessage(postsStatus, "Không tìm thấy bài viết cần xóa.", true);
+      setMessage(postsStatus, "Không tìm thấy nội dung cần xóa.", true);
       button.disabled = false;
       return;
     }
@@ -488,11 +500,11 @@ postsList.addEventListener("click", async (event) => {
         if (cleanupError) throw cleanupError;
       } catch (cleanupError) {
         console.error("Post deleted, but cover image cleanup failed:", cleanupError);
-        cleanupWarning = " Bài đã xóa nhưng ảnh bìa chưa xóa được.";
+        cleanupWarning = " Nội dung đã xóa nhưng ảnh bìa chưa xóa được.";
       }
     }
     await loadPosts();
-    if (cleanupWarning) setMessage(postsStatus, `Đã xóa bài viết.${cleanupWarning}`, true);
+    if (cleanupWarning) setMessage(postsStatus, `Đã xóa nội dung.${cleanupWarning}`, true);
     return;
   }
 
@@ -513,8 +525,8 @@ postsList.addEventListener("click", async (event) => {
       if (error) throw error;
       await loadPosts();
     } catch (error) {
-      console.error("Unable to change article publication state:", error);
-      setMessage(postsStatus, `Không cập nhật được bài viết: ${error.message || "Lỗi kết nối."}`, true);
+      console.error("Unable to change content publication state:", error);
+      setMessage(postsStatus, `Không cập nhật được nội dung: ${error.message || "Lỗi kết nối."}`, true);
       button.disabled = false;
     }
   }
@@ -522,8 +534,8 @@ postsList.addEventListener("click", async (event) => {
 
 async function initializeAdmin() {
   if (!supabase) {
-    console.error("Supabase is not configured; article publishing is unavailable.");
-    showLogin("Chưa cấu hình Supabase. Hãy thêm URL và publishable key trước khi đăng bài.", true);
+    console.error("Supabase is not configured; content publishing is unavailable.");
+    showLogin("Chưa cấu hình Supabase. Hãy thêm URL và publishable key trước khi đăng nội dung.", true);
     loginForm.querySelectorAll("input, button").forEach((control) => { control.disabled = true; });
     return;
   }

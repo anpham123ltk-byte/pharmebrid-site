@@ -5,6 +5,7 @@ create table if not exists public.admin_users (
 
 create table if not exists public.posts (
   id uuid primary key default gen_random_uuid(),
+  content_type text not null default 'article',
   title text not null,
   slug text not null unique,
   excerpt text not null default '',
@@ -16,6 +17,16 @@ create table if not exists public.posts (
   updated_at timestamptz not null default now(),
   constraint published_posts_have_date check (not is_published or published_at is not null)
 );
+
+alter table public.posts
+add column if not exists content_type text not null default 'article';
+
+alter table public.posts
+drop constraint if exists posts_content_type_check;
+
+alter table public.posts
+add constraint posts_content_type_check
+check (content_type in ('article', 'product'));
 
 create or replace function public.is_admin()
 returns boolean

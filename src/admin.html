@@ -37,6 +37,7 @@
           <nav class="main-nav" aria-label="Điều hướng trang">
             <a class="nav-link" href="./"><span>Trang chủ</span></a>
             <a class="nav-link" href="./bai-viet/"><span>Bài viết</span></a>
+            <a class="nav-link" href="./san-pham/"><span>Sản phẩm</span></a>
             <a class="nav-link" href="./lien-he/"><span>Liên hệ</span></a>
           </nav>
           <div class="sidebar-bottom">
@@ -81,12 +82,18 @@
               <div class="admin-panel-heading">
                 <div>
                   <p class="admin-section-kicker">BIÊN TẬP</p>
-                  <h2 id="editor-heading">Bài viết mới</h2>
+                  <h2 id="editor-heading">Nội dung mới</h2>
                 </div>
                 <span class="admin-panel-icon" aria-hidden="true"><i class="fa-regular fa-pen-to-square"></i></span>
               </div>
 
               <form id="post-form" class="admin-form">
+                <label for="post-type">Đăng lên</label>
+                <select id="post-type" name="contentType">
+                  <option value="article">Web Bài viết</option>
+                  <option value="product">Web Sản phẩm</option>
+                </select>
+
                 <label for="post-title">Tiêu đề</label>
                 <input id="post-title" name="title" type="text" maxlength="140" required />
 
@@ -104,18 +111,18 @@
                 </button>
                 <p class="admin-field-hint" id="post-body-hint">Mỗi phần có một tiêu đề riêng và nội dung tương ứng.</p>
 
-                <label for="post-image">Ảnh bìa (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
+                <label for="post-image">Ảnh đại diện (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
                 <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
                 <div class="admin-image-preview" id="image-preview-wrap" hidden>
-                  <img id="image-preview" alt="Xem trước ảnh bìa" />
+                  <img id="image-preview" alt="Xem trước ảnh" />
                 </div>
                 <label class="admin-remove-image" id="remove-image-wrap" hidden>
                   <input id="remove-image" type="checkbox" />
-                  Gỡ ảnh bìa hiện tại
+                  Gỡ ảnh hiện tại
                 </label>
 
                 <div class="admin-form-actions">
-                  <button class="admin-reset" id="new-post" type="button">Bài viết mới</button>
+                  <button class="admin-reset" id="new-post" type="button">Nội dung mới</button>
                   <button class="admin-reset" type="submit" name="publishState" value="draft">Lưu nháp</button>
                   <button class="admin-save" type="submit" name="publishState" value="publish">
                     <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
@@ -130,11 +137,11 @@
               <div class="admin-panel-heading">
                 <div>
                   <p class="admin-section-kicker">NỘI DUNG WEBSITE</p>
-                  <h2 id="posts-heading">Bài viết của bạn</h2>
+                  <h2 id="posts-heading">Nội dung đã đăng</h2>
                 </div>
                 <span class="admin-list-count" id="posts-count">—</span>
               </div>
-              <p class="admin-save-status" id="posts-list-status" role="status" aria-live="polite">Đang tải bài viết…</p>
+              <p class="admin-save-status" id="posts-list-status" role="status" aria-live="polite">Đang tải nội dung…</p>
               <div class="admin-post-list" id="posts-list"></div>
             </section>
           </div>

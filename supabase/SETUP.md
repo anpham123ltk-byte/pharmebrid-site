@@ -3,7 +3,8 @@
 1. Create a Supabase project.
 2. In **SQL Editor**, run [`schema.sql`](./schema.sql). It enables RLS for
    `posts` and `admin_users` and installs the post and image-storage policies.
-   Run it again on an existing project to apply policy updates.
+   Run it again on an existing project to add the content type field; existing
+   posts default to articles.
 3. In **Authentication → Users**, create the admin user with an email and password.
    Keep public sign-ups disabled; only accounts allowlisted in `admin_users` can
    manage posts.
@@ -19,8 +20,9 @@
    [`.env.example`](../.env.example).
 6. For GitHub Pages, add repository **Actions secrets** named
    `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
-7. Deploy the site. Open `admin.html`, sign in with the admin account, and
-   publish an article. Only published articles are visible on the public site.
+7. Deploy the site. Open `admin.html`, sign in with the admin account, choose
+   whether to publish an article or product, and publish it. Only published
+   content appears on its public page.
 
 The website's HTML and JavaScript are public. Admin UI checks are not an access
 control boundary; the RLS policies in `schema.sql` enforce who can read drafts

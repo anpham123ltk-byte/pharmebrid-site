@@ -3,6 +3,8 @@ import { supabase } from "./supabaseClient.js";
 const articlesList = document.querySelector("#articles-list");
 const articlesStatus = document.querySelector("#articles-status");
 const searchInput = document.querySelector("#site-search-input");
+const contentType = document.querySelector("main[data-content-type]")?.dataset.contentType || "article";
+const contentLabel = contentType === "product" ? "sản phẩm" : "bài viết";
 
 function normalizeSearchText(value) {
   return value
@@ -13,13 +15,16 @@ function normalizeSearchText(value) {
     .toLocaleLowerCase("vi");
 }
 
-function createArticleCard(post) {
+function createContentCard(post) {
   const article = document.createElement("article");
   article.className = "article-card";
   const link = document.createElement("a");
   link.href = `${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(post.slug)}`;
   link.className = "article-card-link";
-  link.setAttribute("aria-label", `Đọc bài viết: ${post.title}`);
+  link.setAttribute(
+    "aria-label",
+    `${contentType === "product" ? "Xem sản phẩm" : "Đọc bài viết"}: ${post.title}`,
+  );
 
   if (post.cover_image_path) {
     const image = document.createElement("img");
@@ -52,8 +57,8 @@ function createArticleCard(post) {
 
 async function loadPublishedArticles() {
   if (!supabase) {
-    console.error("Supabase is not configured; published articles cannot be loaded.");
-    articlesStatus.textContent = "Dịch vụ bài viết chưa được cấu hình.";
+    console.error("Supabase is not configured; published content cannot be loaded.");
+    articlesStatus.textContent = "Dịch vụ nội dung chưa được cấu hình.";
     articlesStatus.classList.add("is-error");
     return;
   }
@@ -62,12 +67,13 @@ async function loadPublishedArticles() {
     const { data, error } = await supabase
       .from("posts")
       .select("title, slug, excerpt, cover_image_path, published_at")
+      .eq("content_type", contentType)
       .eq("is_published", true)
       .order("published_at", { ascending: false });
 
     if (error) throw error;
     if (data.length === 0) {
-      articlesStatus.textContent = "Chưa có bài viết nào được xuất bản.";
+      articlesStatus.textContent = `Chưa có ${contentLabel} nào được xuất bản.`;
       return;
     }
 
@@ -80,20 +86,20 @@ async function loadPublishedArticles() {
         normalizeSearchText(`${post.title} ${post.excerpt}`).includes(normalizedQuery),
       );
 
-      articlesList.replaceChildren(...matchingArticles.map(createArticleCard));
+      articlesList.replaceChildren(...matchingArticles.map(createContentCard));
       articlesStatus.hidden = matchingArticles.length > 0;
       if (matchingArticles.length === 0) {
         articlesStatus.textContent = normalizedQuery
-          ? "Không tìm thấy bài viết phù hợp."
-          : "Chưa có bài viết nào được xuất bản.";
+          ? `Không tìm thấy ${contentLabel} phù hợp.`
+          : `Chưa có ${contentLabel} nào được xuất bản.`;
       }
     }
 
     renderArticles(query);
     searchInput?.addEventListener("input", () => renderArticles(searchInput.value));
   } catch (error) {
-    console.error("Unable to load published articles:", error);
-    articlesStatus.textContent = "Không tải được bài viết. Vui lòng thử lại sau.";
+    console.error("Unable to load published content:", error);
+    articlesStatus.textContent = `Không tải được ${contentLabel}. Vui lòng thử lại sau.`;
     articlesStatus.classList.add("is-error");
   }
 }

@@ -8,6 +8,7 @@ const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
 const articleImage = document.querySelector("#article-image");
 const articleBreadcrumbTitle = document.querySelector("#article-breadcrumb-title");
+const articleBreadcrumbSectionLink = document.querySelector("#article-breadcrumb-section-link");
 
 function renderArticleBody(body) {
   const parsedBody = parseArticleBody(body);
@@ -42,13 +43,13 @@ function renderArticleBody(body) {
 async function loadArticle() {
   const slug = new URLSearchParams(window.location.search).get("slug");
   if (!slug) {
-    statusMessage.textContent = "Không tìm thấy bài viết.";
+    statusMessage.textContent = "Không tìm thấy nội dung.";
     return;
   }
 
   if (!supabase) {
-    console.error("Supabase is not configured; article details cannot be loaded.");
-    statusMessage.textContent = "Dịch vụ bài viết chưa được cấu hình.";
+    console.error("Supabase is not configured; content details cannot be loaded.");
+    statusMessage.textContent = "Dịch vụ nội dung chưa được cấu hình.";
     statusMessage.classList.add("is-error");
     return;
   }
@@ -56,19 +57,23 @@ async function loadArticle() {
   try {
     const { data: post, error } = await supabase
       .from("posts")
-      .select("title, excerpt, body, cover_image_path, published_at")
+      .select("title, excerpt, body, cover_image_path, published_at, content_type")
       .eq("slug", slug)
       .eq("is_published", true)
       .maybeSingle();
 
     if (error) throw error;
     if (!post) {
-      statusMessage.textContent = "Bài viết không tồn tại hoặc chưa được xuất bản.";
+      statusMessage.textContent = "Nội dung không tồn tại hoặc chưa được xuất bản.";
       return;
     }
 
+    const isProduct = post.content_type === "product";
+    const sectionLabel = isProduct ? "Sản phẩm" : "Bài viết";
     document.title = `${post.title} — Pharmebrid`;
     document.querySelector('meta[name="description"]').content = post.excerpt;
+    articleBreadcrumbSectionLink.href = `${import.meta.env.BASE_URL}${isProduct ? "san-pham/" : "bai-viet/"}`;
+    articleBreadcrumbSectionLink.textContent = sectionLabel;
     articleTitle.textContent = post.title;
     articleBreadcrumbTitle.textContent = post.title;
     articleDate.textContent = new Date(post.published_at).toLocaleDateString("vi-VN", {
@@ -87,8 +92,8 @@ async function loadArticle() {
     statusMessage.hidden = true;
     articleContent.hidden = false;
   } catch (error) {
-    console.error("Unable to load article:", error);
-    statusMessage.textContent = "Không tải được bài viết. Vui lòng thử lại sau.";
+    console.error("Unable to load content:", error);
+    statusMessage.textContent = "Không tải được nội dung. Vui lòng thử lại sau.";
     statusMessage.classList.add("is-error");
   }
 }

@@ -25,6 +25,7 @@ export default defineConfig({
         main: resolve(sourceDirectory, "index.html"),
         about: resolve(sourceDirectory, "gioi-thieu", "index.html"),
         articles: resolve(sourceDirectory, "bai-viet", "index.html"),
+        products: resolve(sourceDirectory, "san-pham", "index.html"),
         contact: resolve(sourceDirectory, "contact.html"),
         contactPage: resolve(sourceDirectory, "lien-he", "index.html"),
         admin: resolve(sourceDirectory, "admin.html"),
