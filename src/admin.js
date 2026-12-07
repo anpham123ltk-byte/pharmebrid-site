@@ -40,7 +40,6 @@ let hasContentTypeColumn = true;
 const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
 
 const gmailButton = document.querySelector("#admin-gmail-btn");
-const pendingDelete = new Map();
 
 function setMessage(element, message, isError = false) {
   if (!element) return;
@@ -512,8 +511,9 @@ if (postsList) {
     }
 
     const action = button.dataset.action;
-    const postId = button.dataset.id;
-    console.log("[admin] click event:", action, postId);
+    const postIdRaw = button.dataset.id;
+    const postId = postIdRaw !== null && !isNaN(postIdRaw) ? Number(postIdRaw) : postIdRaw;
+    console.log("[admin] click event:", action, "postId=", postId, "(raw=", postIdRaw, ")");
 
     const post = posts.find((item) => item.id === postId);
     if (!post) {
@@ -522,8 +522,8 @@ if (postsList) {
     }
 
     if (action === "edit") {
+      button.textContent = "Dang xu ly...";
       console.log("[admin] sua bai:", postId, post.title);
-      alert("Chuan su a bai: " + post.title);
       editingPost = post;
       if (contentTypeInput) contentTypeInput.value = resolvePostContentType(post);
       if (titleInput) titleInput.value = post.title;
@@ -544,73 +544,36 @@ if (postsList) {
       renderImagePreview("");
       setMessage(formStatus, "");
       if (titleInput) titleInput.focus();
+      button.textContent = "Sua";
       return;
     }
 
     if (action === "delete") {
+      button.textContent = "Dang xu ly...";
       console.log("[admin] xoa bai:", postId, post.title);
-      const alreadyPending = pendingDelete.get(postId) === true;
-      if (!alreadyPending) {
-        pendingDelete.set(postId, true);
-        button.textContent = "Xac nhan xoa?";
-        button.classList.add("is-destructive-confirm");
-        setTimeout(() => {
-          pendingDelete.delete(postId);
-          button.textContent = "Xoa";
-          button.classList.remove("is-destructive-confirm");
-        }, 3000);
-        setMessage(postsStatus, "Bam 'Xac nhan xoa?' lai de xoa bai: " + post.title, false);
-        return;
-      }
-      pendingDelete.delete(postId);
-      button.textContent = "Xoa";
-      button.classList.remove("is-destructive-confirm");
-      button.disabled = true;
-      let data;
       try {
-        const result = await supabase
+        const { error } = await supabase
           .from("posts")
           .delete()
-          .eq("id", postId)
-          .select("id")
-          .maybeSingle();
-        console.log("[admin] delete result:", result);
-        if (result.error) throw result.error;
-        data = result.data;
+          .eq("id", postId);
+        console.log("[admin] delete result:", { error });
+        if (error) throw error;
+        await loadPosts();
+        setMessage(postsStatus, "Da xoa noi dung.", false);
+        alert("Da xoa noi dung: " + post.title);
       } catch (error) {
         console.error("Unable to delete content:", error);
-        alert("Xoa noi dung that bai: " + (error.message || "Loi ket noi."));
-        setMessage(postsStatus, `Xoa noi dung that bai: ${error.message || "Loi ket noi."}`, true);
-        button.disabled = false;
-        return;
+        alert(error.message || "Loi ket noi.");
+        setMessage(postsStatus, "Xoa noi dung that bai: " + (error.message || "Loi ket noi."), true);
+      } finally {
+        button.textContent = "Xoa";
       }
-      if (!data) {
-        setMessage(postsStatus, "Khong tim thay noi dung can xoa.", true);
-        button.disabled = false;
-        return;
-      }
-
-      let cleanupWarning = "";
-      if (post.cover_image_path) {
-        try {
-          const { error: cleanupError } = await supabase.storage
-            .from(imageBucket)
-            .remove([post.cover_image_path]);
-          if (cleanupError) throw cleanupError;
-        } catch (cleanupError) {
-          console.error("Post deleted, but cover image cleanup failed:", cleanupError);
-          cleanupWarning = " Noi dung da xoa nhung anh bia chua xoa duoc.";
-        }
-      }
-      await loadPosts();
-      setMessage(postsStatus, `Da xoa noi dung.${cleanupWarning}`, false);
-      alert("Da xoa noi dung: " + post.title);
       return;
     }
 
     if (action === "unpublish") {
+      button.textContent = "Dang xu ly...";
       console.log("[admin] toggle bai:", postId, post.title, "-> publish:", !post.is_published);
-      button.disabled = true;
       const publish = !post.is_published;
       try {
         const { error } = await supabase
@@ -620,9 +583,7 @@ if (postsList) {
             published_at: publish ? post.published_at || new Date().toISOString() : null,
             updated_at: new Date().toISOString(),
           })
-          .eq("id", postId)
-          .select("id")
-          .single();
+          .eq("id", postId);
         console.log("[admin] toggle result:", { error });
         if (error) throw error;
         await loadPosts();
@@ -630,9 +591,10 @@ if (postsList) {
         alert(publish ? "Da xuat ban bai: " + post.title : "Da goá bai khoi web: " + post.title);
       } catch (error) {
         console.error("Unable to change content publication state:", error);
-        alert("Khong cap nhat duoc noi dung: " + (error.message || "Loi ket noi."));
-        setMessage(postsStatus, `Khong cap nhat duoc noi dung: ${error.message || "Loi ket noi."}`, true);
-        button.disabled = false;
+        alert(error.message || "Loi ket noi.");
+        setMessage(postsStatus, "Khong cap nhat duoc noi dung: " + (error.message || "Loi ket noi."), true);
+      } finally {
+        button.textContent = post.is_published ? "Gua khoi web" : "Xuat ban";
       }
     }
   });
