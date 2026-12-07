@@ -395,6 +395,19 @@ if (postForm) {
     let coverImagePath = removeImageInput?.checked ? null : previousImagePath;
     let newlyUploadedPath = null;
 
+    // Chuẩn bị slug và kiểm tra trùng khi tạo mới
+    let finalSlug = slugify(title);
+    if (!editingPost) {
+      const { data: existing } = await supabase
+        .from("posts")
+        .select("slug")
+        .eq("slug", finalSlug)
+        .maybeSingle();
+      if (existing) {
+        finalSlug = `${finalSlug}-${Date.now().toString().slice(-6)}`;
+      }
+    }
+
     try {
       if (imageFile) {
         const extensionByType = {
@@ -417,7 +430,7 @@ if (postForm) {
       const payload = {
         ...(hasContentTypeColumn ? { content_type: contentType } : {}),
         title,
-        slug: slugify(title),
+        slug: finalSlug,
         excerpt,
         body,
         cover_image_path: coverImagePath,
@@ -433,12 +446,21 @@ if (postForm) {
         : supabase.from("posts").insert(postPayload).select("id").single());
 
       let result = await savePost(payload);
-      if (result.error && hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
-        hasContentTypeColumn = false;
-        const { content_type: _omitted, ...fallbackPayload } = payload;
-        result = await savePost(fallbackPayload);
+      if (result.error) {
+        if (result.code === "23505" || String(result.message).includes("duplicate key")) {
+          const randomSuffix = Date.now().toString().slice(-6);
+          const retryPayload = { ...payload, slug: `${finalSlug}-${randomSuffix}` };
+          result = await savePost(retryPayload);
+          if (result.error) throw result.error;
+        } else if (hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
+          hasContentTypeColumn = false;
+          const { content_type: _omitted, ...fallbackPayload } = payload;
+          result = await savePost(fallbackPayload);
+          if (result.error) throw result.error;
+        } else {
+          throw result.error;
+        }
       }
-      if (result.error) throw result.error;
 
       let cleanupWarning = "";
       if (previousImagePath && previousImagePath !== coverImagePath) {
@@ -471,7 +493,10 @@ if (postForm) {
         }
       }
       console.error("Unable to save content:", error);
-      setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}${cleanupWarning}`, true);
+      const friendlyMessage = error.code === "23505" || String(error.message).includes("duplicate key")
+        ? "Tiêu đề này đã tồn tại. Vui lòng đổi tiêu đề khác rồi lưu lại."
+        : `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}`;
+      setMessage(formStatus, `${friendlyMessage}${cleanupWarning}`, true);
     } finally {
       buttons.forEach((button) => { button.disabled = false; });
     }
