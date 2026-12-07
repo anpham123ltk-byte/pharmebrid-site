@@ -39,6 +39,8 @@ let articleSections = [];
 let hasContentTypeColumn = true;
 const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
 
+const gmailButton = document.querySelector("#admin-gmail-btn");
+
 function setMessage(element, message, isError = false) {
   element.textContent = message;
   element.classList.toggle("is-error", isError);
@@ -254,6 +256,24 @@ async function enterDashboard(user) {
     showLogin(`Không thể xác thực quyền quản trị: ${error.message || "Lỗi kết nối."}`, true);
   }
 }
+
+gmailButton.addEventListener("click", async () => {
+  if (!supabase) return;
+  gmailButton.disabled = true;
+  setMessage(loginStatus, "Đang đăng nhập…");
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin + window.location.pathname,
+      },
+    });
+    if (error) throw error;
+  } catch (error) {
+    console.error("Admin sign-in failed:", error);
+    gmailButton.disabled = false;
+  }
+});
 
 logoutButton.addEventListener("click", async () => {
   try {
