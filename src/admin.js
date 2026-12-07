@@ -42,6 +42,7 @@ const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
 const gmailButton = document.querySelector("#admin-gmail-btn");
 
 function setMessage(element, message, isError = false) {
+  if (!element) return;
   element.textContent = message;
   element.classList.toggle("is-error", isError);
 }
@@ -57,6 +58,7 @@ function slugify(value) {
 }
 
 function renderImagePreview(url, alt = "Xem trước ảnh") {
+  if (!imagePreviewWrap || !imagePreview) return;
   if (previewObjectUrl) {
     URL.revokeObjectURL(previewObjectUrl);
     previewObjectUrl = null;
@@ -72,6 +74,7 @@ function renderImagePreview(url, alt = "Xem trước ảnh") {
 }
 
 function renderArticleSections(focusTarget) {
+  if (!articleSectionsContainer) return;
   const sectionElements = articleSections.map((section, sectionIndex) => {
     const fieldset = document.createElement("fieldset");
     fieldset.className = "article-editor-section";
@@ -136,21 +139,21 @@ function renderArticleSections(focusTarget) {
 renderArticleSections();
 
 function resetEditor() {
-  postForm.reset();
+  if (postForm) postForm.reset();
   articleSections = [];
   renderArticleSections();
   editingPost = null;
-  formHeading.textContent = "Nội dung mới";
-  removeImageInput.disabled = false;
-  removeImageInput.checked = false;
-  removeImageWrap.hidden = true;
+  if (formHeading) formHeading.textContent = "Nội dung mới";
+  if (removeImageInput) removeImageInput.disabled = false;
+  if (removeImageInput) removeImageInput.checked = false;
+  if (removeImageWrap) removeImageWrap.hidden = true;
   renderImagePreview("");
   setMessage(formStatus, "");
 }
 
 function showLogin(message = "", isError = false) {
-  loginPanel.hidden = false;
-  dashboard.hidden = true;
+  if (loginPanel) loginPanel.hidden = false;
+  if (dashboard) dashboard.hidden = true;
   setMessage(loginStatus, message, isError);
 }
 
@@ -172,10 +175,10 @@ async function loadPosts() {
     }
 
     if (result.error) throw result.error;
-    posts = result.data;
-    postsCount.textContent = String(posts.length);
-    postsStatus.textContent = posts.length ? "" : "Chưa có nội dung. Hãy tạo nội dung đầu tiên.";
-    postsStatus.classList.remove("is-error");
+    posts = result.data || [];
+    if (postsCount) postsCount.textContent = String(posts.length);
+    setMessage(postsStatus, posts.length ? "" : "Chưa có nội dung. Hãy tạo nội dung đầu tiên.", false);
+    if (postsStatus) postsStatus.classList.remove("is-error");
     renderPosts();
   } catch (error) {
     console.error("Unable to load admin content:", error);
@@ -219,6 +222,7 @@ function createPostAction(label, action, postId, isDestructive = false) {
 }
 
 function renderPosts() {
+  if (!postsList) return;
   postsList.replaceChildren(...posts.map(createPostRow));
 }
 
@@ -226,7 +230,7 @@ async function enterDashboard(user) {
   if (user.email !== ALLOWED_EMAIL) {
     const { error: signOutError } = await supabase.auth.signOut();
     if (signOutError) console.error("Unable to clear unauthorized session:", signOutError);
-    showLogin();
+    showLogin("Tài khoản này chưa được cấp quyền quản trị.", true);
     return;
   }
 
@@ -245,8 +249,8 @@ async function enterDashboard(user) {
       return;
     }
 
-    loginPanel.hidden = true;
-    dashboard.hidden = false;
+    if (loginPanel) loginPanel.hidden = true;
+    if (dashboard) dashboard.hidden = false;
     resetEditor();
     await loadPosts();
   } catch (error) {
@@ -257,304 +261,322 @@ async function enterDashboard(user) {
   }
 }
 
-gmailButton.addEventListener("click", async () => {
-  if (!supabase) return;
-  gmailButton.disabled = true;
-  setMessage(loginStatus, "Đang đăng nhập…");
-  try {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin + window.location.pathname,
-      },
-    });
-    if (error) throw error;
-  } catch (error) {
-    console.error("Admin sign-in failed:", error);
-    gmailButton.disabled = false;
-  }
-});
-
-logoutButton.addEventListener("click", async () => {
-  try {
-    const { error } = await supabase.auth.signOut();
-    if (error) throw error;
-    resetEditor();
-    showLogin("Bạn đã đăng xuất.");
-  } catch (error) {
-    console.error("Admin sign-out failed:", error);
-    setMessage(formStatus, `Đăng xuất thất bại: ${error.message || "Lỗi kết nối."}`, true);
-  }
-});
-
-imageInput.addEventListener("change", () => {
-  const file = imageInput.files[0];
-  if (!file) {
-    renderImagePreview("");
-    return;
-  }
-
-  if (!allowedImageTypes.has(file.type) || file.size > maximumImageSize) {
-    imageInput.value = "";
-    setMessage(formStatus, "Ảnh phải là JPG, PNG hoặc WebP và không quá 5 MB.", true);
-    renderImagePreview("");
-    return;
-  }
-
-  renderImagePreview(URL.createObjectURL(file), file.name);
-  removeImageInput.checked = false;
-});
-
-removeImageInput.addEventListener("change", () => {
-  if (removeImageInput.checked) {
-    imageInput.value = "";
-    renderImagePreview("");
-  }
-});
-
-newPostButton.addEventListener("click", resetEditor);
-
-addArticleSectionButton.addEventListener("click", () => {
-  articleSections.push({ heading: "", content: "" });
-  renderArticleSections({ kind: "heading", sectionIndex: articleSections.length - 1 });
-});
-
-postForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!supabase) return;
-
-  const submitter = event.submitter;
-  const shouldPublish = submitter?.value === "publish";
-  const contentType = contentTypeInput.value;
-  if (!["article", "product"].includes(contentType)) {
-    setMessage(formStatus, "Vui lòng chọn nơi đăng nội dung.", true);
-    contentTypeInput.focus();
-    return;
-  }
-  const title = titleInput.value.trim();
-  const mainContent = mainContentInput.value.trim();
-  const excerpt = excerptInput.value.trim();
-  const hasIncompleteSection = articleSections.some((section) =>
-    Boolean(section.heading.trim()) !== Boolean(section.content.trim()),
-  );
-  const bodyLength = articleSections.reduce(
-    (total, section) => total + section.heading.trim().length + section.content.trim().length,
-    mainContent.length,
-  );
-  const body = serializeArticleBody(mainContent, articleSections, contentType);
-  const imageFile = imageInput.files[0];
-  if (!title || !excerpt) {
-    setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
-    return;
-  }
-  if (!mainContent) {
-    setMessage(formStatus, "Vui lòng nhập nội dung dưới tiêu đề chính.", true);
-    mainContentInput.focus();
-    return;
-  }
-  if (hasIncompleteSection) {
-    setMessage(formStatus, "Mỗi phần cần có cả tiêu đề và nội dung.", true);
-    return;
-  }
-  if (bodyLength > 20000) {
-    setMessage(formStatus, "Nội dung không được vượt quá 20.000 ký tự.", true);
-    return;
-  }
-  if (!slugify(title)) {
-    setMessage(formStatus, "Tiêu đề cần có ít nhất một ký tự chữ hoặc số.", true);
-    return;
-  }
-  if (imageFile && (!allowedImageTypes.has(imageFile.type) || imageFile.size > maximumImageSize)) {
-    setMessage(formStatus, "Ảnh phải là JPG, PNG hoặc WebP và không quá 5 MB.", true);
-    return;
-  }
-
-  const buttons = [...postForm.querySelectorAll('button[type="submit"]')];
-  buttons.forEach((button) => { button.disabled = true; });
-  setMessage(formStatus, imageFile ? "Đang tải ảnh và lưu nội dung…" : "Đang lưu nội dung…");
-
-  const previousImagePath = editingPost?.cover_image_path || null;
-  let coverImagePath = removeImageInput.checked ? null : previousImagePath;
-  let newlyUploadedPath = null;
-
-  try {
-    if (imageFile) {
-      const extensionByType = {
-        "image/jpeg": "jpg",
-        "image/png": "png",
-        "image/webp": "webp",
-      };
-      newlyUploadedPath = `articles/${crypto.randomUUID()}.${extensionByType[imageFile.type]}`;
-      const { error: uploadError } = await supabase.storage
-        .from(imageBucket)
-        .upload(newlyUploadedPath, imageFile, {
-          cacheControl: "31536000",
-          contentType: imageFile.type,
-          upsert: false,
-        });
-      if (uploadError) throw uploadError;
-      coverImagePath = newlyUploadedPath;
-    }
-
-    const payload = {
-      ...(hasContentTypeColumn ? { content_type: contentType } : {}),
-      title,
-      slug: slugify(title),
-      excerpt,
-      body,
-      cover_image_path: coverImagePath,
-      is_published: shouldPublish,
-      published_at: shouldPublish
-        ? editingPost?.published_at || new Date().toISOString()
-        : null,
-      updated_at: new Date().toISOString(),
-    };
-
-    const savePost = (postPayload) => (editingPost
-      ? supabase.from("posts").update(postPayload).eq("id", editingPost.id).select("id").single()
-      : supabase.from("posts").insert(postPayload).select("id").single());
-
-    let result = await savePost(payload);
-    if (result.error && hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
-      hasContentTypeColumn = false;
-      const { content_type: _omitted, ...fallbackPayload } = payload;
-      result = await savePost(fallbackPayload);
-    }
-    if (result.error) throw result.error;
-
-    let cleanupWarning = "";
-    if (previousImagePath && previousImagePath !== coverImagePath) {
-      const { error: cleanupError } = await supabase.storage
-        .from(imageBucket)
-        .remove([previousImagePath]);
-      if (cleanupError) {
-        console.error("Post saved, but old cover image cleanup failed:", cleanupError);
-        cleanupWarning = " Nội dung đã lưu nhưng không xóa được ảnh cũ.";
-      }
-    }
-
-    resetEditor();
-    setMessage(
-      formStatus,
-      `${shouldPublish
-        ? `Đã xuất bản ${contentType === "product" ? "sản phẩm." : "bài viết."}`
-        : `Đã lưu ${contentType === "product" ? "sản phẩm" : "bài viết"} vào bản nháp.`}${cleanupWarning}`,
-    );
-    await loadPosts();
-  } catch (error) {
-    let cleanupWarning = "";
-    if (newlyUploadedPath) {
-      const { error: cleanupError } = await supabase.storage
-        .from(imageBucket)
-        .remove([newlyUploadedPath]);
-      if (cleanupError) {
-        console.error("Failed to clean up uploaded image after saving failed:", cleanupError);
-        cleanupWarning = " Không xóa được ảnh vừa tải lên.";
-      }
-    }
-    console.error("Unable to save content:", error);
-    setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}${cleanupWarning}`, true);
-  } finally {
-    buttons.forEach((button) => { button.disabled = false; });
-  }
-});
-
-postsList.addEventListener("click", async (event) => {
-  const button = event.target.closest("button[data-action]");
-  if (!button || !supabase) return;
-
-  const post = posts.find((item) => item.id === button.dataset.postId);
-  if (!post) return;
-
-  if (button.dataset.action === "edit") {
-    editingPost = post;
-    contentTypeInput.value = resolvePostContentType(post);
-    titleInput.value = post.title;
-    const parsedBody = parseArticleBody(post.body);
-    mainContentInput.value = parsedBody.format === "structured" ? parsedBody.intro : parsedBody.text;
-    excerptInput.value = post.excerpt;
-    articleSections = parsedBody.format === "structured"
-      ? parsedBody.sections.map((section) => ({
-        heading: section.heading,
-        content: section.content,
-      }))
-      : [];
-    renderArticleSections();
-    imageInput.value = "";
-    removeImageInput.checked = false;
-    formHeading.textContent = "Chỉnh sửa nội dung";
-    removeImageWrap.hidden = !post.cover_image_path;
-    renderImagePreview("");
-    setMessage(formStatus, "");
-    titleInput.focus();
-    return;
-  }
-
-  if (button.dataset.action === "delete") {
-    if (!window.confirm(`Xóa nội dung "${post.title}"?`)) return;
-    button.disabled = true;
-    let data;
+if (gmailButton) {
+  gmailButton.addEventListener("click", async () => {
+    if (!supabase) return;
+    gmailButton.disabled = true;
+    setMessage(loginStatus, "Đang đăng nhập…");
     try {
-      const result = await supabase
-        .from("posts")
-        .delete()
-        .eq("id", post.id)
-        .select("id")
-        .maybeSingle();
-      if (result.error) throw result.error;
-      data = result.data;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+        },
+      });
+      if (error) throw error;
     } catch (error) {
-      console.error("Unable to delete content:", error);
-      setMessage(postsStatus, `Xóa nội dung thất bại: ${error.message || "Lỗi kết nối."}`, true);
-      button.disabled = false;
-      return;
+      console.error("Admin sign-in failed:", error);
+      setMessage(loginStatus, `Đăng nhập thất bại: ${error.message || "Lỗi kết nối."}`, true);
+      gmailButton.disabled = false;
     }
-    if (!data) {
-      setMessage(postsStatus, "Không tìm thấy nội dung cần xóa.", true);
-      button.disabled = false;
+  });
+}
+
+if (logoutButton) {
+  logoutButton.addEventListener("click", async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      resetEditor();
+      showLogin("Bạn đã đăng xuất.");
+    } catch (error) {
+      console.error("Admin sign-out failed:", error);
+      setMessage(formStatus, `Đăng xuất thất bại: ${error.message || "Lỗi kết nối."}`, true);
+    }
+  });
+}
+
+if (imageInput) {
+  imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    if (!file) {
+      renderImagePreview("");
       return;
     }
 
-    let cleanupWarning = "";
-    if (post.cover_image_path) {
-      try {
+    if (!allowedImageTypes.has(file.type) || file.size > maximumImageSize) {
+      imageInput.value = "";
+      setMessage(formStatus, "Ảnh phải là JPG, PNG hoặc WebP và không quá 5 MB.", true);
+      renderImagePreview("");
+      return;
+    }
+
+    renderImagePreview(URL.createObjectURL(file), file.name);
+    removeImageInput.checked = false;
+  });
+}
+
+if (removeImageInput) {
+  removeImageInput.addEventListener("change", () => {
+    if (removeImageInput.checked) {
+      imageInput.value = "";
+      renderImagePreview("");
+    }
+  });
+}
+
+if (newPostButton) {
+  newPostButton.addEventListener("click", resetEditor);
+}
+
+if (addArticleSectionButton) {
+  addArticleSectionButton.addEventListener("click", () => {
+    articleSections.push({ heading: "", content: "" });
+    renderArticleSections({ kind: "heading", sectionIndex: articleSections.length - 1 });
+  });
+}
+
+if (postForm) {
+  postForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!supabase) return;
+
+    const submitter = event.submitter;
+    const shouldPublish = submitter?.value === "publish";
+    const contentType = contentTypeInput?.value;
+    if (!["article", "product"].includes(contentType)) {
+      setMessage(formStatus, "Vui lòng chọn nơi đăng nội dung.", true);
+      contentTypeInput?.focus();
+      return;
+    }
+    const title = titleInput?.value.trim() || "";
+    const mainContent = mainContentInput?.value.trim() || "";
+    const excerpt = excerptInput?.value.trim() || "";
+    const hasIncompleteSection = articleSections.some((section) =>
+      Boolean(section.heading.trim()) !== Boolean(section.content.trim()),
+    );
+    const bodyLength = articleSections.reduce(
+      (total, section) => total + section.heading.trim().length + section.content.trim().length,
+      mainContent.length,
+    );
+    const body = serializeArticleBody(mainContent, articleSections, contentType);
+    const imageFile = imageInput?.files[0];
+    if (!title || !excerpt) {
+      setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
+      return;
+    }
+    if (!mainContent) {
+      setMessage(formStatus, "Vui lòng nhập nội dung dưới tiêu đề chính.", true);
+      mainContentInput?.focus();
+      return;
+    }
+    if (hasIncompleteSection) {
+      setMessage(formStatus, "Mỗi phần cần có cả tiêu đề và nội dung.", true);
+      return;
+    }
+    if (bodyLength > 20000) {
+      setMessage(formStatus, "Nội dung không được vượt quá 20.000 ký tự.", true);
+      return;
+    }
+    if (!slugify(title)) {
+      setMessage(formStatus, "Tiêu đề cần có ít nhất một ký tự chữ hoặc số.", true);
+      return;
+    }
+    if (imageFile && (!allowedImageTypes.has(imageFile.type) || imageFile.size > maximumImageSize)) {
+      setMessage(formStatus, "Ảnh phải là JPG, PNG hoặc WebP và không quá 5 MB.", true);
+      return;
+    }
+
+    const buttons = [...postForm.querySelectorAll('button[type="submit"]')];
+    buttons.forEach((button) => { button.disabled = true; });
+    setMessage(formStatus, imageFile ? "Đang tải ảnh và lưu nội dung…" : "Đang lưu nội dung…");
+
+    const previousImagePath = editingPost?.cover_image_path || null;
+    let coverImagePath = removeImageInput?.checked ? null : previousImagePath;
+    let newlyUploadedPath = null;
+
+    try {
+      if (imageFile) {
+        const extensionByType = {
+          "image/jpeg": "jpg",
+          "image/png": "png",
+          "image/webp": "webp",
+        };
+        newlyUploadedPath = `articles/${crypto.randomUUID()}.${extensionByType[imageFile.type]}`;
+        const { error: uploadError } = await supabase.storage
+          .from(imageBucket)
+          .upload(newlyUploadedPath, imageFile, {
+            cacheControl: "31536000",
+            contentType: imageFile.type,
+            upsert: false,
+          });
+        if (uploadError) throw uploadError;
+        coverImagePath = newlyUploadedPath;
+      }
+
+      const payload = {
+        ...(hasContentTypeColumn ? { content_type: contentType } : {}),
+        title,
+        slug: slugify(title),
+        excerpt,
+        body,
+        cover_image_path: coverImagePath,
+        is_published: shouldPublish,
+        published_at: shouldPublish
+          ? editingPost?.published_at || new Date().toISOString()
+          : null,
+        updated_at: new Date().toISOString(),
+      };
+
+      const savePost = (postPayload) => (editingPost
+        ? supabase.from("posts").update(postPayload).eq("id", editingPost.id).select("id").single()
+        : supabase.from("posts").insert(postPayload).select("id").single());
+
+      let result = await savePost(payload);
+      if (result.error && hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
+        hasContentTypeColumn = false;
+        const { content_type: _omitted, ...fallbackPayload } = payload;
+        result = await savePost(fallbackPayload);
+      }
+      if (result.error) throw result.error;
+
+      let cleanupWarning = "";
+      if (previousImagePath && previousImagePath !== coverImagePath) {
         const { error: cleanupError } = await supabase.storage
           .from(imageBucket)
-          .remove([post.cover_image_path]);
-        if (cleanupError) throw cleanupError;
-      } catch (cleanupError) {
-        console.error("Post deleted, but cover image cleanup failed:", cleanupError);
-        cleanupWarning = " Nội dung đã xóa nhưng ảnh bìa chưa xóa được.";
+          .remove([previousImagePath]);
+        if (cleanupError) {
+          console.error("Post saved, but old cover image cleanup failed:", cleanupError);
+          cleanupWarning = " Nội dung đã lưu nhưng không xóa được ảnh cũ.";
+        }
       }
-    }
-    await loadPosts();
-    if (cleanupWarning) setMessage(postsStatus, `Đã xóa nội dung.${cleanupWarning}`, true);
-    return;
-  }
 
-  if (button.dataset.action === "toggle") {
-    button.disabled = true;
-    const publish = !post.is_published;
-    try {
-      const { error } = await supabase
-        .from("posts")
-        .update({
-          is_published: publish,
-          published_at: publish ? post.published_at || new Date().toISOString() : null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", post.id)
-        .select("id")
-        .single();
-      if (error) throw error;
+      resetEditor();
+      setMessage(
+        formStatus,
+        `${shouldPublish
+          ? `Đã xuất bản ${contentType === "product" ? "sản phẩm." : "bài viết."}`
+          : `Đã lưu ${contentType === "product" ? "sản phẩm" : "bài viết"} vào bản nháp.`}${cleanupWarning}`,
+      );
       await loadPosts();
     } catch (error) {
-      console.error("Unable to change content publication state:", error);
-      setMessage(postsStatus, `Không cập nhật được nội dung: ${error.message || "Lỗi kết nối."}`, true);
-      button.disabled = false;
+      let cleanupWarning = "";
+      if (newlyUploadedPath) {
+        const { error: cleanupError } = await supabase.storage
+          .from(imageBucket)
+          .remove([newlyUploadedPath]);
+        if (cleanupError) {
+          console.error("Failed to clean up uploaded image after saving failed:", cleanupError);
+          cleanupWarning = " Không xóa được ảnh vừa tải lên.";
+        }
+      }
+      console.error("Unable to save content:", error);
+      setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}${cleanupWarning}`, true);
+    } finally {
+      buttons.forEach((button) => { button.disabled = false; });
     }
-  }
-});
+  });
+}
+
+if (postsList) {
+  postsList.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button || !supabase) return;
+
+    const post = posts.find((item) => item.id === button.dataset.postId);
+    if (!post) return;
+
+    if (button.dataset.action === "edit") {
+      editingPost = post;
+      if (contentTypeInput) contentTypeInput.value = resolvePostContentType(post);
+      if (titleInput) titleInput.value = post.title;
+      const parsedBody = parseArticleBody(post.body);
+      if (mainContentInput) mainContentInput.value = parsedBody.format === "structured" ? parsedBody.intro : parsedBody.text;
+      if (excerptInput) excerptInput.value = post.excerpt;
+      articleSections = parsedBody.format === "structured"
+        ? parsedBody.sections.map((section) => ({
+          heading: section.heading,
+          content: section.content,
+        }))
+        : [];
+      renderArticleSections();
+      if (imageInput) imageInput.value = "";
+      if (removeImageInput) removeImageInput.checked = false;
+      if (formHeading) formHeading.textContent = "Chỉnh sửa nội dung";
+      if (removeImageWrap) removeImageWrap.hidden = !post.cover_image_path;
+      renderImagePreview("");
+      setMessage(formStatus, "");
+      if (titleInput) titleInput.focus();
+      return;
+    }
+
+    if (button.dataset.action === "delete") {
+      if (!window.confirm(`Xóa nội dung "${post.title}"?`)) return;
+      button.disabled = true;
+      let data;
+      try {
+        const result = await supabase
+          .from("posts")
+          .delete()
+          .eq("id", post.id)
+          .select("id")
+          .maybeSingle();
+        if (result.error) throw result.error;
+        data = result.data;
+      } catch (error) {
+        console.error("Unable to delete content:", error);
+        setMessage(postsStatus, `Xóa nội dung thất bại: ${error.message || "Lỗi kết nối."}`, true);
+        button.disabled = false;
+        return;
+      }
+      if (!data) {
+        setMessage(postsStatus, "Không tìm thấy nội dung cần xóa.", true);
+        button.disabled = false;
+        return;
+      }
+
+      let cleanupWarning = "";
+      if (post.cover_image_path) {
+        try {
+          const { error: cleanupError } = await supabase.storage
+            .from(imageBucket)
+            .remove([post.cover_image_path]);
+          if (cleanupError) throw cleanupError;
+        } catch (cleanupError) {
+          console.error("Post deleted, but cover image cleanup failed:", cleanupError);
+          cleanupWarning = " Nội dung đã xóa nhưng ảnh bìa chưa xóa được.";
+        }
+      }
+      await loadPosts();
+      setMessage(postsStatus, `Đã xóa nội dung.${cleanupWarning}`, false);
+      return;
+    }
+
+    if (button.dataset.action === "toggle") {
+      button.disabled = true;
+      const publish = !post.is_published;
+      try {
+        const { error } = await supabase
+          .from("posts")
+          .update({
+            is_published: publish,
+            published_at: publish ? post.published_at || new Date().toISOString() : null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("id", post.id)
+          .select("id")
+          .single();
+        if (error) throw error;
+        await loadPosts();
+        setMessage(postsStatus, publish ? "Đã xuất bản nội dung." : "Đã gỡ nội dung khỏi web.", false);
+      } catch (error) {
+        console.error("Unable to change content publication state:", error);
+        setMessage(postsStatus, `Không cập nhật được nội dung: ${error.message || "Lỗi kết nối."}`, true);
+        button.disabled = false;
+      }
+    }
+  });
+}
 
 async function initializeAdmin() {
   if (!supabase) {
