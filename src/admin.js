@@ -481,12 +481,21 @@ if (postForm) {
 if (postsList) {
   postsList.addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-action]");
-    if (!button || !supabase) return;
+    console.log("[admin] click event:", button ? button.dataset.action : null, button ? button.dataset.postId : null);
+    if (!button || !supabase) {
+      console.warn("[admin] nut khong duoc tim thay hoac supabase chua khoi tao");
+      return;
+    }
 
     const post = posts.find((item) => item.id === button.dataset.postId);
-    if (!post) return;
+    if (!post) {
+      console.warn("[admin] khong tim thay post trong danh sach:", button.dataset.postId);
+      return;
+    }
 
     if (button.dataset.action === "edit") {
+      console.log("[admin] sua bai:", post.id, post.title);
+      alert("Chuan bi sua bai: " + post.title);
       editingPost = post;
       if (contentTypeInput) contentTypeInput.value = resolvePostContentType(post);
       if (titleInput) titleInput.value = post.title;
@@ -502,7 +511,7 @@ if (postsList) {
       renderArticleSections();
       if (imageInput) imageInput.value = "";
       if (removeImageInput) removeImageInput.checked = false;
-      if (formHeading) formHeading.textContent = "Chỉnh sửa nội dung";
+      if (formHeading) formHeading.textContent = "Chinh sua noi dung";
       if (removeImageWrap) removeImageWrap.hidden = !post.cover_image_path;
       renderImagePreview("");
       setMessage(formStatus, "");
@@ -511,7 +520,8 @@ if (postsList) {
     }
 
     if (button.dataset.action === "delete") {
-      if (!window.confirm(`Xóa nội dung "${post.title}"?`)) return;
+      console.log("[admin] xoa bai:", post.id, post.title);
+      if (!window.confirm(`Xoa noi dung "${post.title}"?`)) return;
       button.disabled = true;
       let data;
       try {
@@ -521,16 +531,18 @@ if (postsList) {
           .eq("id", post.id)
           .select("id")
           .maybeSingle();
+        console.log("[admin] delete result:", result);
         if (result.error) throw result.error;
         data = result.data;
       } catch (error) {
         console.error("Unable to delete content:", error);
-        setMessage(postsStatus, `Xóa nội dung thất bại: ${error.message || "Lỗi kết nối."}`, true);
+        alert("Xoa noi dung that bai: " + (error.message || "Loi ket noi."));
+        setMessage(postsStatus, `Xoa noi dung that bai: ${error.message || "Loi ket noi."}`, true);
         button.disabled = false;
         return;
       }
       if (!data) {
-        setMessage(postsStatus, "Không tìm thấy nội dung cần xóa.", true);
+        setMessage(postsStatus, "Khong tim thay noi dung can xoa.", true);
         button.disabled = false;
         return;
       }
@@ -544,15 +556,17 @@ if (postsList) {
           if (cleanupError) throw cleanupError;
         } catch (cleanupError) {
           console.error("Post deleted, but cover image cleanup failed:", cleanupError);
-          cleanupWarning = " Nội dung đã xóa nhưng ảnh bìa chưa xóa được.";
+          cleanupWarning = " Noi dung da xoa nhung anh bia chua xoa duoc.";
         }
       }
       await loadPosts();
-      setMessage(postsStatus, `Đã xóa nội dung.${cleanupWarning}`, false);
+      setMessage(postsStatus, `Da xoa noi dung.${cleanupWarning}`, false);
+      alert("Da xoa noi dung: " + post.title);
       return;
     }
 
     if (button.dataset.action === "toggle") {
+      console.log("[admin] toggle bai:", post.id, post.title, "-> publish:", !post.is_published);
       button.disabled = true;
       const publish = !post.is_published;
       try {
@@ -566,12 +580,15 @@ if (postsList) {
           .eq("id", post.id)
           .select("id")
           .single();
+        console.log("[admin] toggle result:", { error });
         if (error) throw error;
         await loadPosts();
-        setMessage(postsStatus, publish ? "Đã xuất bản nội dung." : "Đã gỡ nội dung khỏi web.", false);
+        setMessage(postsStatus, publish ? "Da xuat ban noi dung." : "Da góa noi dung khoi web.", false);
+        alert(publish ? "Da xuat ban bai: " + post.title : "Da góa bai khoi web: " + post.title);
       } catch (error) {
         console.error("Unable to change content publication state:", error);
-        setMessage(postsStatus, `Không cập nhật được nội dung: ${error.message || "Lỗi kết nối."}`, true);
+        alert("Khong cap nhat duoc noi dung: " + (error.message || "Loi ket noi."));
+        setMessage(postsStatus, `Khong cap nhat duoc noi dung: ${error.message || "Loi ket noi."}`, true);
         button.disabled = false;
       }
     }
