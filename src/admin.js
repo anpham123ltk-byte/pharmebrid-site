@@ -226,7 +226,7 @@ async function enterDashboard(user) {
   if (user.email !== ALLOWED_EMAIL) {
     const { error: signOutError } = await supabase.auth.signOut();
     if (signOutError) console.error("Unable to clear unauthorized session:", signOutError);
-    showLogin("Tài khoản này chưa được cấp quyền quản trị.", true);
+    showLogin();
     return;
   }
 
@@ -271,7 +271,6 @@ gmailButton.addEventListener("click", async () => {
     if (error) throw error;
   } catch (error) {
     console.error("Admin sign-in failed:", error);
-    setMessage(loginStatus, `Đăng nhập thất bại: ${error.message || "Lỗi kết nối."}`, true);
     gmailButton.disabled = false;
   }
 });
