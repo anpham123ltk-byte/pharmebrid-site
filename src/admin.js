@@ -40,6 +40,7 @@ let hasContentTypeColumn = true;
 const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
 
 const gmailButton = document.querySelector("#admin-gmail-btn");
+const pendingDelete = new Map();
 
 function setMessage(element, message, isError = false) {
   if (!element) return;
@@ -204,7 +205,7 @@ function createPostRow(post) {
   actions.className = "admin-post-actions";
   actions.append(
     createPostAction("Sửa", "edit", post.id),
-    createPostAction(post.is_published ? "Gỡ khỏi web" : "Xuất bản", "toggle", post.id),
+    createPostAction(post.is_published ? "Gỡ khỏi web" : "Xuất bản", "unpublish", post.id),
     createPostAction("Xóa", "delete", post.id, true),
   );
   row.append(details, actions);
@@ -216,7 +217,7 @@ function createPostAction(label, action, postId, isDestructive = false) {
   button.type = "button";
   button.className = isDestructive ? "admin-post-action is-destructive" : "admin-post-action";
   button.dataset.action = action;
-  button.dataset.postId = postId;
+  button.dataset.id = String(postId);
   button.textContent = label;
   return button;
 }
@@ -395,7 +396,6 @@ if (postForm) {
     let coverImagePath = removeImageInput?.checked ? null : previousImagePath;
     let newlyUploadedPath = null;
 
-    // Chuẩn bị slug và kiểm tra trùng khi tạo mới
     let finalSlug = slugify(title);
     if (!editingPost) {
       const { data: existing } = await supabase
@@ -506,21 +506,24 @@ if (postForm) {
 if (postsList) {
   postsList.addEventListener("click", async (event) => {
     const button = event.target.closest("button[data-action]");
-    console.log("[admin] click event:", button ? button.dataset.action : null, button ? button.dataset.postId : null);
     if (!button || !supabase) {
       console.warn("[admin] nut khong duoc tim thay hoac supabase chua khoi tao");
       return;
     }
 
-    const post = posts.find((item) => item.id === button.dataset.postId);
+    const action = button.dataset.action;
+    const postId = button.dataset.id;
+    console.log("[admin] click event:", action, postId);
+
+    const post = posts.find((item) => item.id === postId);
     if (!post) {
-      console.warn("[admin] khong tim thay post trong danh sach:", button.dataset.postId);
+      console.warn("[admin] khong tim thay post trong danh sach:", postId);
       return;
     }
 
-    if (button.dataset.action === "edit") {
-      console.log("[admin] sua bai:", post.id, post.title);
-      alert("Chuan bi sua bai: " + post.title);
+    if (action === "edit") {
+      console.log("[admin] sua bai:", postId, post.title);
+      alert("Chuan su a bai: " + post.title);
       editingPost = post;
       if (contentTypeInput) contentTypeInput.value = resolvePostContentType(post);
       if (titleInput) titleInput.value = post.title;
@@ -544,16 +547,31 @@ if (postsList) {
       return;
     }
 
-    if (button.dataset.action === "delete") {
-      console.log("[admin] xoa bai:", post.id, post.title);
-      if (!window.confirm(`Xoa noi dung "${post.title}"?`)) return;
+    if (action === "delete") {
+      console.log("[admin] xoa bai:", postId, post.title);
+      const alreadyPending = pendingDelete.get(postId) === true;
+      if (!alreadyPending) {
+        pendingDelete.set(postId, true);
+        button.textContent = "Xac nhan xoa?";
+        button.classList.add("is-destructive-confirm");
+        setTimeout(() => {
+          pendingDelete.delete(postId);
+          button.textContent = "Xoa";
+          button.classList.remove("is-destructive-confirm");
+        }, 3000);
+        setMessage(postsStatus, "Bam 'Xac nhan xoa?' lai de xoa bai: " + post.title, false);
+        return;
+      }
+      pendingDelete.delete(postId);
+      button.textContent = "Xoa";
+      button.classList.remove("is-destructive-confirm");
       button.disabled = true;
       let data;
       try {
         const result = await supabase
           .from("posts")
           .delete()
-          .eq("id", post.id)
+          .eq("id", postId)
           .select("id")
           .maybeSingle();
         console.log("[admin] delete result:", result);
@@ -590,8 +608,8 @@ if (postsList) {
       return;
     }
 
-    if (button.dataset.action === "toggle") {
-      console.log("[admin] toggle bai:", post.id, post.title, "-> publish:", !post.is_published);
+    if (action === "unpublish") {
+      console.log("[admin] toggle bai:", postId, post.title, "-> publish:", !post.is_published);
       button.disabled = true;
       const publish = !post.is_published;
       try {
@@ -602,14 +620,14 @@ if (postsList) {
             published_at: publish ? post.published_at || new Date().toISOString() : null,
             updated_at: new Date().toISOString(),
           })
-          .eq("id", post.id)
+          .eq("id", postId)
           .select("id")
           .single();
         console.log("[admin] toggle result:", { error });
         if (error) throw error;
         await loadPosts();
-        setMessage(postsStatus, publish ? "Da xuat ban noi dung." : "Da góa noi dung khoi web.", false);
-        alert(publish ? "Da xuat ban bai: " + post.title : "Da góa bai khoi web: " + post.title);
+        setMessage(postsStatus, publish ? "Da xuat ban noi dung." : "Da goá noi dung khoi web.", false);
+        alert(publish ? "Da xuat ban bai: " + post.title : "Da goá bai khoi web: " + post.title);
       } catch (error) {
         console.error("Unable to change content publication state:", error);
         alert("Khong cap nhat duoc noi dung: " + (error.message || "Loi ket noi."));
