@@ -14,7 +14,7 @@
   --shadow: 0 10px 32px rgb(15 118 110 / 8%);
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 body {
   margin: 0;
