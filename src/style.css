@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--text);
-  font-family: "DM Sans", sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
 }
@@ -330,7 +330,7 @@ h1, h2, h3, p { margin-top: 0; }
 .about-heading-group h1, .about-heading-group h2 {
   margin: 0;
   color: var(--about-heading);
-  font-family: Manrope, sans-serif;
+  font-family: "Lora", serif;
   font-size: clamp(28px, 3.6vw, 40px);
   font-weight: 800;
   letter-spacing: -1.2px;
@@ -351,7 +351,7 @@ h1, h2, h3, p { margin-top: 0; }
 .about-vm-item h2 {
   margin: 0;
   color: var(--about-accent-text);
-  font-family: Manrope, sans-serif;
+  font-family: "Lora", serif;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -.3px;
@@ -375,7 +375,7 @@ h1, h2, h3, p { margin-top: 0; }
 .about-values-header h2 {
   margin: 0;
   color: var(--text);
-  font-family: Manrope, sans-serif;
+  font-family: "Lora", serif;
   font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 700;
   letter-spacing: -.5px;
@@ -413,7 +413,7 @@ h1, h2, h3, p { margin-top: 0; }
 .home-introduction h1 {
   margin: 0 0 12px;
   color: var(--green-dark);
-  font-family: Manrope, sans-serif;
+  font-family: "Lora", serif;
   font-size: clamp(28px, 3vw, 40px);
   letter-spacing: -1.2px;
 }
@@ -430,7 +430,7 @@ h1, h2, h3, p { margin-top: 0; }
 .home-introduction-block h2 {
   margin: 0 0 7px;
   color: var(--green-dark);
-  font-family: Manrope, sans-serif;
+  font-family: "Lora", serif;
   font-size: 17px;
 }
 .home-introduction-block p {
@@ -454,7 +454,7 @@ h1, h2, h3, p { margin-top: 0; }
 }
 .articles-heading h2 {
   margin: 0 0 9px;
-  font-family: Manrope, sans-serif;
+  font-family: "Lora", serif;
   font-size: clamp(30px, 4vw, 44px);
   letter-spacing: -1.5px;
 }
