@@ -82,14 +82,28 @@ async function loadArticle() {
       return;
     }
 
-    const isProduct = resolvePostContentType(post) === "product";
-    const sectionLabel = isProduct ? "Sản phẩm" : "Bài viết";
-    document.title = `${post.title} — Pharmebrid`;
-    document.querySelector('meta[name="description"]').content = post.excerpt;
-    articleBreadcrumbSectionLink.href = `${import.meta.env.BASE_URL}${isProduct ? "san-pham/" : "bai-viet/"}`;
-    articleBreadcrumbSectionLink.textContent = sectionLabel;
-    articleTitle.textContent = post.title;
-    articleBreadcrumbTitle.textContent = post.title;
+const contentType = resolvePostContentType(post);
+const isProduct = contentType === "product";
+const isRecruitment = contentType === "recruitment";
+const sectionLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
+const sectionPath = isProduct ? "san-pham/" : isRecruitment ? "tuyen-dung/" : "bai-viet/";
+document.title = `${post.title} — Pharmebrid`;
+document.querySelector('meta[name="description"]').content = post.excerpt;
+articleBreadcrumbSectionLink.href = `${import.meta.env.BASE_URL}${sectionPath}`;
+articleBreadcrumbSectionLink.textContent = sectionLabel;
+articleTitle.textContent = post.title;
+articleBreadcrumbTitle.textContent = post.title;
+
+const navMap = { product: "Sản phẩm", recruitment: "Tuyển dụng", article: "Bài viết" };
+const activeLabel = navMap[contentType] || "Bài viết";
+document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
+  link.classList.remove("active");
+  link.removeAttribute("aria-current");
+  if (link.textContent.trim() === activeLabel) {
+    link.classList.add("active");
+    link.setAttribute("aria-current", "page");
+  }
+});
     articleDate.textContent = new Date(post.published_at).toLocaleDateString("vi-VN", {
       year: "numeric",
       month: "long",
