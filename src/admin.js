@@ -459,7 +459,6 @@ if (postForm) {
     );
     const body = serializeArticleBody(mainContent, articleSections, contentType);
     const imageFile = imageInput?.files[0];
-    const compressedImageFile = imageFile ? await compressImage(imageFile) : null;
     if (!title || !excerpt) {
       setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
       return;
@@ -507,14 +506,14 @@ if (postForm) {
     }
 
     try {
-      if (compressedImageFile) {
-        const extensionByType = { "image/webp": "webp" };
-        newlyUploadedPath = `articles/${crypto.randomUUID()}.webp`;
+      if (imageFile) {
+        const ext = imageFile.name.split(".").pop() || "jpg";
+        newlyUploadedPath = `articles/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const { error: uploadError } = await supabase.storage
           .from(imageBucket)
-          .upload(newlyUploadedPath, compressedImageFile, {
+          .upload(newlyUploadedPath, imageFile, {
             cacheControl: "31536000",
-            contentType: "image/webp",
+            contentType: imageFile.type || "image/jpeg",
             upsert: false,
           });
         if (uploadError) throw uploadError;
@@ -526,9 +525,9 @@ if (postForm) {
       const extraFiles = extraImagesInput?.files ? [...extraImagesInput.files] : [];
       if (extraFiles.length) {
         for (const f of extraFiles) {
-          const compressed = await compressImage(f);
-          const path = `articles/${crypto.randomUUID()}.webp`;
-          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, compressed, { cacheControl: "31536000", contentType: "image/webp", upsert: false });
+          const ext = f.name.split(".").pop() || "jpg";
+          const path = `articles/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, f, { cacheControl: "31536000", contentType: f.type || "image/jpeg", upsert: false });
           if (upErr) throw upErr;
           extraImagePaths = extraImagePaths.concat(path);
         }
@@ -604,7 +603,7 @@ if (postForm) {
       const friendlyMessage = error.code === "23505" || String(error.message).includes("duplicate key")
         ? "Tiêu đề này đã tồn tại. Vui lòng đổi tiêu đề khác rồi lưu lại."
         : `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}`;
-      setMessage(formStatus, `${friendlyMessage}${cleanupWarning}`, true);
+       setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}`, true);
     } finally {
       buttons.forEach((button) => { button.disabled = false; });
     }
