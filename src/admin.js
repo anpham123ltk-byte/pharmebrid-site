@@ -28,11 +28,15 @@ const newPostButton = document.querySelector("#new-post");
 const postsList = document.querySelector("#posts-list");
 const postsStatus = document.querySelector("#posts-list-status");
 const postsCount = document.querySelector("#posts-count");
+const messagesList = document.querySelector("#contact-messages-list");
+const messagesStatus = document.querySelector("#messages-list-status");
+const messagesCount = document.querySelector("#messages-count");
 const imageBucket = "article-images";
 const maximumImageSize = 5 * 1024 * 1024;
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 let posts = [];
+let contactMessages = [];
 let editingPost = null;
 let previewObjectUrl = null;
 let articleSections = [];
@@ -186,6 +190,61 @@ async function loadPosts() {
   }
 }
 
+async function loadContactMessages() {
+  if (messagesStatus) setMessage(messagesStatus, "Đang tải tin nhắn…");
+  try {
+    const result = await supabase
+      .from("contact_messages")
+      .select("*")
+      .order("created_at", { ascending: false });
+    if (result.error) throw result.error;
+    contactMessages = result.data || [];
+    if (messagesCount) messagesCount.textContent = String(contactMessages.length);
+    if (messagesStatus) setMessage(messagesStatus, contactMessages.length ? "" : "Chưa có tin nhắn liên hệ nào.");
+    renderContactMessages();
+  } catch (error) {
+    console.error("Unable to load contact messages:", error);
+    if (messagesStatus) setMessage(messagesStatus, `Không tải được tin nhắn: ${error.message || "Lỗi kết nối."}`, true);
+  }
+}
+
+function renderContactMessages() {
+  if (!messagesList) return;
+  messagesList.replaceChildren(...contactMessages.map(createContactMessageRow));
+}
+
+function createContactMessageRow(msg) {
+  const row = document.createElement("article");
+  row.className = "admin-post-row";
+  const details = document.createElement("div");
+  details.className = "admin-post-details";
+  const heading = document.createElement("h3");
+  heading.textContent = msg.full_name || "";
+  const phone = document.createElement("p");
+  const phoneLink = document.createElement("a");
+  phoneLink.href = `tel:${msg.phone}`;
+  phoneLink.textContent = msg.phone || "";
+  phone.append(phoneLink);
+  const subject = document.createElement("p");
+  subject.textContent = msg.subject || "";
+  const message = document.createElement("p");
+  message.textContent = msg.message || "";
+  const date = document.createElement("p");
+  date.textContent = msg.created_at ? new Date(msg.created_at).toLocaleString("vi-VN") : "";
+  details.append(heading, phone, subject, message, date);
+  const actions = document.createElement("div");
+  actions.className = "admin-post-actions";
+  const delBtn = document.createElement("button");
+  delBtn.type = "button";
+  delBtn.className = "admin-post-action is-destructive";
+  delBtn.dataset.action = "delete-message";
+  delBtn.dataset.id = String(msg.id);
+  delBtn.textContent = "Xóa";
+  actions.append(delBtn);
+  row.append(details, actions);
+  return row;
+}
+
 function createPostRow(post) {
   const row = document.createElement("article");
   row.className = "admin-post-row";
@@ -253,6 +312,7 @@ async function enterDashboard(user) {
     if (dashboard) dashboard.hidden = false;
     resetEditor();
     await loadPosts();
+    await loadContactMessages();
   } catch (error) {
     console.error("Unable to verify admin permission:", error);
     const { error: signOutError } = await supabase.auth.signOut();
@@ -596,6 +656,26 @@ if (postsList) {
       } finally {
         button.textContent = post.is_published ? "Gua khoi web" : "Xuat ban";
       }
+    }
+  });
+}
+
+if (messagesList) {
+  messagesList.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-action='delete-message']");
+    if (!button || !supabase) return;
+    const id = button.dataset.id;
+    button.textContent = "Đang xử lý...";
+    try {
+      const { error } = await supabase.from("contact_messages").delete().eq("id", id);
+      if (error) throw error;
+      await loadContactMessages();
+      if (messagesStatus) setMessage(messagesStatus, "Đã xóa tin nhắn.", false);
+    } catch (error) {
+      console.error("Unable to delete contact message:", error);
+      if (messagesStatus) setMessage(messagesStatus, `Xóa thất bại: ${error.message || "Lỗi kết nối."}`, true);
+    } finally {
+      button.textContent = "Xóa";
     }
   });
 }
