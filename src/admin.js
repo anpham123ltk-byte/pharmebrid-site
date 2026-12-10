@@ -43,25 +43,40 @@ let previewObjectUrl = null;
 let articleSections = [];
 let hasContentTypeColumn = true;
 async function compressImage(file, maxWidth = 1920, quality = 0.95) {
-  if (file.size < 1024 * 1024) return file;
+  if (file.size < 1.5 * 1024 * 1024) return file;
   return new Promise((resolve) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      const scale = Math.min(1, maxWidth / img.width);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((blob) => {
-        if (!blob || blob.size >= file.size) resolve(file);
-        else resolve(new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
-      }, "image/webp", quality);
-    };
-    img.onerror = () => resolve(file);
-    img.src = url;
+    let settled = false;
+    const finish = (result) => { if (!settled) { settled = true; resolve(result); } };
+    const timer = setTimeout(() => finish(file), 3000);
+    try {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        try {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob((blob) => {
+            clearTimeout(timer);
+            if (!blob) finish(file);
+            else if (blob.size >= file.size) finish(file);
+            else finish(new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
+          }, "image/webp", quality);
+        } catch (e) {
+          clearTimeout(timer);
+          finish(file);
+        }
+      };
+      img.onerror = () => { clearTimeout(timer); URL.revokeObjectURL(url); finish(file); };
+      img.src = url;
+    } catch (e) {
+      clearTimeout(timer);
+      finish(file);
+    }
   });
 }
 
