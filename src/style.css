@@ -616,3 +616,5 @@ h1, h2, h3, p { margin-top: 0; }
 .article-detail-image, .article-card-link > img, .fb-photo-grid img { image-rendering: auto; }
 
 .home-showcase-section { margin: 24px 0; } .home-section-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; } .home-cards-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; } .home-card { background:#fff; border-radius:12px; padding:12px; } .home-card img { width:100%; height:180px; object-fit:cover; border-radius:8px; } .home-job-row { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius:12px; padding:12px; margin-bottom:8px; } [data-theme='dark'] .home-card, [data-theme='dark'] .home-job-row { background:#1f2937; color:#fff; } @media (max-width:900px){ .home-cards-grid { grid-template-columns:repeat(2,1fr); } } @media (max-width:600px){ .home-cards-grid { grid-template-columns:1fr; } }
+
+.home-job-row { cursor:pointer; text-decoration:none; } .home-job-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
