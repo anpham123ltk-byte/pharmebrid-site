@@ -226,6 +226,7 @@ function createContactMessageRow(msg) {
   phoneLink.textContent = msg.phone || "";
   phone.append(phoneLink);
   const subject = document.createElement("p");
+  subject.className = "admin-contact-subject";
   subject.textContent = msg.subject || "";
   const message = document.createElement("p");
   message.textContent = msg.message || "";
