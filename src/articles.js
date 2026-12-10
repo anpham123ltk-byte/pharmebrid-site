@@ -71,7 +71,8 @@ async function loadPublishedArticles() {
       .select("title, slug, excerpt, cover_image_path, published_at")
       .eq("content_type", contentType)
       .eq("is_published", true)
-      .order("published_at", { ascending: false });
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: false });
 
     if (error) {
       if (!isMissingContentTypeColumn(error)) throw error;
@@ -79,7 +80,8 @@ async function loadPublishedArticles() {
         .from("posts")
         .select("title, slug, excerpt, body, cover_image_path, published_at")
         .eq("is_published", true)
-        .order("published_at", { ascending: false });
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
       if (fallback.error) throw fallback.error;
       data = fallback.data.filter((post) => resolvePostContentType(post) === contentType);
     } else {
