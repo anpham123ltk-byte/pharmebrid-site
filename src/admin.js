@@ -42,7 +42,26 @@ let editingPost = null;
 let previewObjectUrl = null;
 let articleSections = [];
 let hasContentTypeColumn = true;
-const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
+async function compressImage(file, maxWidth = 1280, quality = 0.8) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, maxWidth / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        resolve(new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
+      }, "image/webp", quality);
+    };
+    img.onerror = () => resolve(file);
+    img.src = url;
+  });
+}
 
 const gmailButton = document.querySelector("#admin-gmail-btn");
 
@@ -423,6 +442,7 @@ if (postForm) {
     );
     const body = serializeArticleBody(mainContent, articleSections, contentType);
     const imageFile = imageInput?.files[0];
+    const compressedImageFile = imageFile ? await compressImage(imageFile) : null;
     if (!title || !excerpt) {
       setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
       return;
@@ -470,18 +490,14 @@ if (postForm) {
     }
 
     try {
-      if (imageFile) {
-        const extensionByType = {
-          "image/jpeg": "jpg",
-          "image/png": "png",
-          "image/webp": "webp",
-        };
-        newlyUploadedPath = `articles/${crypto.randomUUID()}.${extensionByType[imageFile.type]}`;
+      if (compressedImageFile) {
+        const extensionByType = { "image/webp": "webp" };
+        newlyUploadedPath = `articles/${crypto.randomUUID()}.webp`;
         const { error: uploadError } = await supabase.storage
           .from(imageBucket)
-          .upload(newlyUploadedPath, imageFile, {
+          .upload(newlyUploadedPath, compressedImageFile, {
             cacheControl: "31536000",
-            contentType: imageFile.type,
+            contentType: "image/webp",
             upsert: false,
           });
         if (uploadError) throw uploadError;
@@ -493,9 +509,9 @@ if (postForm) {
       const extraFiles = extraImagesInput?.files ? [...extraImagesInput.files] : [];
       if (extraFiles.length) {
         for (const f of extraFiles) {
-          const ext = f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg";
-          const path = `articles/${crypto.randomUUID()}.${ext}`;
-          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, f, { cacheControl: "31536000", contentType: f.type, upsert: false });
+          const compressed = await compressImage(f);
+          const path = `articles/${crypto.randomUUID()}.webp`;
+          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, compressed, { cacheControl: "31536000", contentType: "image/webp", upsert: false });
           if (upErr) throw upErr;
           extraImagePaths = extraImagePaths.concat(path);
         }
