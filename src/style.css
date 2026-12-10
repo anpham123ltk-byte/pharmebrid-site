@@ -489,9 +489,9 @@ h1, h2, h3, p { margin-top: 0; }
 .article-breadcrumb a { color: var(--text); }
 .article-breadcrumb a:hover { text-decoration: underline; }
 .article-breadcrumb > span[aria-hidden="true"] { color: var(--muted); }
-.article-detail { width: min(100%, 850px); margin: 0 auto; }
+.article-detail { width: min(100%, 960px); margin: 0 auto; }
 .article-detail h1 { margin: 0 0 25px;   font-family: "Roboto", sans-serif; font-size: clamp(30px, 5vw, 48px); line-height: 1.2; overflow-wrap: anywhere; }
-.article-detail-image { display: block; width: 100%; max-height: 480px; margin: 0 0 28px; border-radius: 12px; object-fit: cover; }
+.article-detail-image { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 0 28px; border-radius: 12px; object-fit: contain; }
 .article-detail-body { color: var(--text); font-size: 15px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
 .article-detail-body h2 { margin: 28px 0 12px;   font-family: "Roboto", sans-serif; font-size: clamp(20px, 3vw, 26px); line-height: 1.4; }
 .article-detail-body p { margin: 0 0 17px; }
