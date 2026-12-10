@@ -44,14 +44,12 @@ async function loadHomeSections() {
     }
     if (recruitmentsList) {
       recruitmentsList.innerHTML = recruitments.map((p) => `
-        <div class="home-job-row">
+        <a href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=recruitment" class="home-job-row">
           <div>
             <h3>${p.title}</h3>
             <p>TP. Hồ Chí Minh · Toàn thời gian · ${new Date(p.published_at).toLocaleDateString("vi-VN")}</p>
-            <span class="tag">Tuyển gấp</span>
           </div>
-          <a href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=recruitment" class="btn">Ứng tuyển ngay</a>
-        </div>`).join("");
+        </a>`).join("");
     }
   } catch (e) {
     console.error(e);
