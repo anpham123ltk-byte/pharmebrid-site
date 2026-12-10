@@ -32,60 +32,74 @@
           </div>
 
           <div class="admin-workspace">
-            <section class="admin-panel" aria-labelledby="editor-heading">
-              <div class="admin-panel-heading">
-                <div>
-                  <p class="admin-section-kicker"></p>
-                  <h2 id="editor-heading">Nội dung mới</h2>
+            <div class="admin-left-column" style="display:flex;flex-direction:column;gap:20px;">
+              <section class="admin-panel" aria-labelledby="editor-heading">
+                <div class="admin-panel-heading">
+                  <div>
+                    <p class="admin-section-kicker"></p>
+                    <h2 id="editor-heading">Nội dung mới</h2>
+                  </div>
+                  <span class="admin-panel-icon" aria-hidden="true"><i class="fa-regular fa-pen-to-square"></i></span>
                 </div>
-                <span class="admin-panel-icon" aria-hidden="true"><i class="fa-regular fa-pen-to-square"></i></span>
-              </div>
 
-              <form id="post-form" class="admin-form">
-                <label for="post-type">Đăng lên</label>
-                <select id="post-type" name="contentType">
-                  <option value="article">Bài viết</option>
-                  <option value="product">Sản phẩm</option>
-                  <option value="recruitment">Tuyển dụng</option>
-                </select>
+                <form id="post-form" class="admin-form">
+                  <label for="post-type">Đăng lên</label>
+                  <select id="post-type" name="contentType">
+                    <option value="article">Bài viết</option>
+                    <option value="product">Sản phẩm</option>
+                    <option value="recruitment">Tuyển dụng</option>
+                  </select>
 
-                <label for="post-title">Tiêu đề</label>
-                <input id="post-title" name="title" type="text" maxlength="140" required />
+                  <label for="post-title">Tiêu đề</label>
+                  <input id="post-title" name="title" type="text" maxlength="140" required />
 
-                <label for="post-main-content">Nội dung dưới tiêu đề chính</label>
-                <textarea id="post-main-content" name="mainContent" rows="4" maxlength="20000" required></textarea>
+                  <label for="post-main-content">Nội dung dưới tiêu đề chính</label>
+                  <textarea id="post-main-content" name="mainContent" rows="4" maxlength="20000" required></textarea>
 
-                <label for="post-excerpt">Mô tả ngắn</label>
-                <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="300" required></textarea>
+                  <label for="post-excerpt">Mô tả ngắn</label>
+                  <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="300" required></textarea>
 
-                <span class="admin-form-label" id="post-body-label">Các phần nội dung</span>
-                <div id="article-sections" class="article-editor-sections" aria-labelledby="post-body-label"></div>
-                <button class="article-editor-add" id="add-article-section" type="button">
-                  <span aria-hidden="true">+</span>
-                  Thêm tiêu đề và nội dung
-                </button>
-                <p class="admin-field-hint" id="post-body-hint">Mỗi phần có một tiêu đề riêng và nội dung tương ứng.</p>
-
-                <label for="post-image">Ảnh đại diện (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
-                <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
-                <div class="admin-image-preview" id="image-preview-wrap" hidden>
-                  <img id="image-preview" alt="Xem trước ảnh" />
-                </div>
-                <label for="extra-images-input">Ảnh phụ (chọn nhiều ảnh, JPG, PNG hoặc WebP)</label>
-                <input id="extra-images-input" name="extraImages" type="file" accept="image/jpeg,image/png,image/webp" multiple />
-                <div id="extra-images-preview" class="admin-image-preview"></div>
-
-                <div class="admin-form-actions">
-                  <button class="admin-reset" id="new-post" type="button">Nội dung mới</button>
-                  <button class="admin-reset" type="submit" name="publishState" value="draft">Lưu nháp</button>
-                  <button class="admin-save" type="submit" name="publishState" value="publish">
-                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
-                    Xuất bản
+                  <span class="admin-form-label" id="post-body-label">Các phần nội dung</span>
+                  <div id="article-sections" class="article-editor-sections" aria-labelledby="post-body-label"></div>
+                  <button class="article-editor-add" id="add-article-section" type="button">
+                    <span aria-hidden="true">+</span>
+                    Thêm tiêu đề và nội dung
                   </button>
+                  <p class="admin-field-hint" id="post-body-hint">Mỗi phần có một tiêu đề riêng và nội dung tương ứng.</p>
+
+                  <label for="post-image">Ảnh đại diện (JPG, PNG hoặc WebP, tối đa 5 MB)</label>
+                  <input id="post-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+                  <div class="admin-image-preview" id="image-preview-wrap" hidden>
+                    <img id="image-preview" alt="Xem trước ảnh" />
+                  </div>
+                  <label for="extra-images-input">Ảnh phụ (chọn nhiều ảnh, JPG, PNG hoặc WebP)</label>
+                  <input id="extra-images-input" name="extraImages" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+                  <div id="extra-images-preview" class="admin-image-preview"></div>
+
+                  <div class="admin-form-actions">
+                    <button class="admin-reset" id="new-post" type="button">Nội dung mới</button>
+                    <button class="admin-reset" type="submit" name="publishState" value="draft">Lưu nháp</button>
+                    <button class="admin-save" type="submit" name="publishState" value="publish">
+                      <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                      Xuất bản
+                    </button>
+                  </div>
+                  <p class="admin-save-status" id="post-form-status" role="status" aria-live="polite"></p>
+                </form>
+              </section>
+
+              <section class="admin-panel" aria-labelledby="messages-heading">
+                <div class="admin-panel-heading">
+                  <div>
+                    <p class="admin-section-kicker"></p>
+                    <h2 id="messages-heading">Tin nhắn liên hệ</h2>
+                  </div>
+                  <span class="admin-list-count" id="messages-count">—</span>
                 </div>
-                <p class="admin-save-status" id="post-form-status" role="status" aria-live="polite"></p>
-              </form>
-            </section>
+                <p class="admin-save-status" id="messages-list-status" role="status" aria-live="polite">Đang tải tin nhắn…</p>
+                <div class="admin-post-list" id="contact-messages-list"></div>
+              </section>
+            </div>
 
             <div class="admin-right-column" style="display:flex;flex-direction:column;gap:20px;">
               <section class="admin-panel" aria-labelledby="products-heading">
@@ -122,18 +136,6 @@
                 </div>
                 <p class="admin-save-status" id="recruitments-list-status" role="status" aria-live="polite">Đang tải…</p>
                 <div class="admin-post-list" id="recruitments-list"></div>
-              </section>
-
-              <section class="admin-panel" aria-labelledby="messages-heading">
-                <div class="admin-panel-heading">
-                  <div>
-                    <p class="admin-section-kicker"></p>
-                    <h2 id="messages-heading">Tin nhắn liên hệ</h2>
-                  </div>
-                  <span class="admin-list-count" id="messages-count">—</span>
-                </div>
-                <p class="admin-save-status" id="messages-list-status" role="status" aria-live="polite">Đang tải tin nhắn…</p>
-                <div class="admin-post-list" id="contact-messages-list"></div>
               </section>
             </div>
           </div>

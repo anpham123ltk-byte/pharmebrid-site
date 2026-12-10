@@ -1,5 +1,5 @@
 const articleBodyFormat = "pharmebrid-article-v2";
-const validContentTypes = new Set(["article", "product"]);
+const validContentTypes = new Set(["article", "product", "recruitment"]);
 
 export function isMissingContentTypeColumn(error) {
   const code = String(error?.code || "").toUpperCase();
