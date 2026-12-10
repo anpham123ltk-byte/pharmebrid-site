@@ -82,11 +82,19 @@ async function loadArticle() {
       return;
     }
 
-const contentType = resolvePostContentType(post);
-const isProduct = contentType === "product";
-const isRecruitment = contentType === "recruitment";
+const urlType = new URLSearchParams(window.location.search).get("type");
+const rawType = urlType || resolvePostContentType(post);
+const normalizedType = String(rawType).toLowerCase().trim();
+
+const recruitmentValues = ["tuyen-dung", "tuyen_dung", "recruitment", "job", "career", "tuyển dụng"];
+const productValues = ["san-pham", "san_pham", "product", "products", "sản phẩm"];
+
+const isRecruitment = recruitmentValues.includes(normalizedType);
+const isProduct = productValues.includes(normalizedType);
+
 const sectionLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
 const sectionPath = isProduct ? "san-pham/" : isRecruitment ? "tuyen-dung/" : "bai-viet/";
+
 document.title = `${post.title} — Pharmebrid`;
 document.querySelector('meta[name="description"]').content = post.excerpt;
 articleBreadcrumbSectionLink.href = `${import.meta.env.BASE_URL}${sectionPath}`;
@@ -94,8 +102,7 @@ articleBreadcrumbSectionLink.textContent = sectionLabel;
 articleTitle.textContent = post.title;
 articleBreadcrumbTitle.textContent = post.title;
 
-const navMap = { product: "Sản phẩm", recruitment: "Tuyển dụng", article: "Bài viết" };
-const activeLabel = navMap[contentType] || "Bài viết";
+const activeLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
 document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
   link.classList.remove("active");
   link.removeAttribute("aria-current");

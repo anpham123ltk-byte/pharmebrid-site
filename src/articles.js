@@ -20,7 +20,7 @@ function createContentCard(post) {
   const article = document.createElement("article");
   article.className = "article-card";
   const link = document.createElement("a");
-  link.href = `${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(post.slug)}`;
+  link.href = `${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(post.slug)}&type=${encodeURIComponent(contentType)}`;
   link.className = "article-card-link";
   link.setAttribute(
     "aria-label",
