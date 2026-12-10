@@ -32,7 +32,7 @@ const postsCount = document.querySelector("#posts-count");
 const messagesList = document.querySelector("#contact-messages-list");
 const messagesStatus = document.querySelector("#messages-list-status");
 const messagesCount = document.querySelector("#messages-count");
-const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
+const imageBucket = "article-images";
 const maximumImageSize = 5 * 1024 * 1024;
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -410,7 +410,7 @@ if (imageInput) {
     }
 
     renderImagePreview(URL.createObjectURL(file), file.name);
-    removeImageInput.checked = false;
+    if (removeImageInput) removeImageInput.checked = false;
   });
 }
 
