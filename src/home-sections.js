@@ -33,7 +33,7 @@ async function loadHomeSections() {
     if (productsGrid) {
       productsGrid.innerHTML = products.map((p) => {
         const img = p.cover_image_path ? supabase.storage.from("article-images").getPublicUrl(p.cover_image_path).data.publicUrl : "";
-        return `<a class="home-card" href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=product"><img src="${img}" alt="${p.title}" /><span class="badge">Dược phẩm</span><h3>${p.title}</h3><p>${p.excerpt || ""}</p></a>`;
+        return `<a class="home-card" href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=product"><img src="${img}" alt="${p.title}" /><h3>${p.title}</h3><p>${p.excerpt || ""}</p></a>`;
       }).join("");
     }
     if (articlesGrid) {
