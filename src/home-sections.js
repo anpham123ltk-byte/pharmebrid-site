@@ -47,7 +47,7 @@ async function loadHomeSections() {
         <a href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=recruitment" class="home-job-row">
           <div>
             <h3>${p.title}</h3>
-            <p>TP. Hồ Chí Minh · Toàn thời gian · ${new Date(p.published_at).toLocaleDateString("vi-VN")}</p>
+            <p>${new Date(p.published_at).toLocaleDateString("vi-VN")}</p>
           </div>
         </a>`).join("");
     }
