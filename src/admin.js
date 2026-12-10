@@ -27,15 +27,19 @@ const imagePreview = document.querySelector("#image-preview");
 const removeImageInput = document.querySelector("#remove-image");
 const removeImageWrap = document.querySelector("#remove-image-wrap");
 const newPostButton = document.querySelector("#new-post");
+
 const productsList = document.querySelector("#products-list");
 const productsStatus = document.querySelector("#products-list-status");
 const productsCount = document.querySelector("#products-count");
+
 const articlesList = document.querySelector("#articles-list");
 const articlesStatus = document.querySelector("#articles-list-status");
 const articlesCount = document.querySelector("#articles-count");
+
 const recruitmentsList = document.querySelector("#recruitments-list");
 const recruitmentsStatus = document.querySelector("#recruitments-list-status");
 const recruitmentsCount = document.querySelector("#recruitments-count");
+
 const messagesList = document.querySelector("#contact-messages-list");
 const messagesStatus = document.querySelector("#messages-list-status");
 const messagesCount = document.querySelector("#messages-count");
@@ -74,6 +78,7 @@ function stepDownscale(file, targetWidth = 1200, quality = 0.95) {
     img.src = url;
   });
 }
+
 const maximumImageSize = 5 * 1024 * 1024;
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -83,6 +88,8 @@ let editingPost = null;
 let previewObjectUrl = null;
 let articleSections = [];
 let hasContentTypeColumn = true;
+let hasSortOrderColumn = true;
+let currentUserEmail = null;
 const gmailButton = document.querySelector("#admin-gmail-btn");
 
 function setMessage(element, message, isError = false) {
@@ -196,37 +203,64 @@ function resetEditor() {
 }
 
 function showLogin(message = "", isError = false) {
+  currentUserEmail = null;
   if (loginPanel) loginPanel.hidden = false;
   if (dashboard) dashboard.hidden = true;
+  if (gmailButton) gmailButton.disabled = false;
   setMessage(loginStatus, message, isError);
 }
 
+function getSectionUI(type) {
+  if (type === "product") {
+    return { list: productsList, status: productsStatus, count: productsCount, emptyText: "Chưa có sản phẩm nào." };
+  }
+  if (type === "recruitment") {
+    return { list: recruitmentsList, status: recruitmentsStatus, count: recruitmentsCount, emptyText: "Chưa có tin tuyển dụng nào." };
+  }
+  return { list: articlesList, status: articlesStatus, count: articlesCount, emptyText: "Chưa có bài viết nào." };
+}
+
 async function loadPosts() {
-  setMessage(postsStatus, "Đang tải nội dung…");
+  [productsStatus, articlesStatus, recruitmentsStatus].forEach((el) => setMessage(el, "Đang tải…"));
   const baseColumns = "id, title, slug, excerpt, body, cover_image_path, is_published, published_at, created_at";
+
+  const fetchQuery = async (withContentType, withSortOrder) => {
+    const cols = [
+      withContentType ? "content_type" : null,
+      withSortOrder ? "sort_order" : null,
+      baseColumns,
+    ].filter(Boolean).join(", ");
+
+    let query = supabase.from("posts").select(cols);
+    if (withSortOrder) {
+      query = query.order("sort_order", { ascending: true }).order("created_at", { ascending: false });
+    } else {
+      query = query.order("created_at", { ascending: false });
+    }
+    return await query;
+  };
+
   try {
-    let result = await supabase
-      .from("posts")
-      .select(hasContentTypeColumn ? `content_type, ${baseColumns}` : baseColumns)
-      .order("created_at", { ascending: false });
+    let result = await fetchQuery(hasContentTypeColumn, hasSortOrderColumn);
+
+    if (result.error && hasSortOrderColumn && String(result.error.message || "").includes("sort_order")) {
+      hasSortOrderColumn = false;
+      result = await fetchQuery(hasContentTypeColumn, false);
+    }
 
     if (result.error && hasContentTypeColumn && isMissingContentTypeColumn(result.error)) {
       hasContentTypeColumn = false;
-      result = await supabase
-        .from("posts")
-        .select(baseColumns)
-        .order("created_at", { ascending: false });
+      result = await fetchQuery(false, hasSortOrderColumn);
     }
 
     if (result.error) throw result.error;
     posts = result.data || [];
-    if (postsCount) postsCount.textContent = String(posts.length);
-    setMessage(postsStatus, posts.length ? "" : "Chưa có nội dung. Hãy tạo nội dung đầu tiên.", false);
-    if (postsStatus) postsStatus.classList.remove("is-error");
     renderPosts();
   } catch (error) {
     console.error("Unable to load admin content:", error);
-    setMessage(postsStatus, `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`, true);
+    [productsStatus, articlesStatus, recruitmentsStatus].forEach((el) =>
+      setMessage(el, `Không tải được nội dung: ${error.message || "Lỗi kết nối."}`, true),
+    );
   }
 }
 
@@ -286,16 +320,19 @@ function createContactMessageRow(msg) {
   return row;
 }
 
-function createPostRow(post) {
+function createPostRow(post, type) {
   const row = document.createElement("article");
   row.className = "admin-post-row";
+  row.draggable = true;
+  row.dataset.id = String(post.id);
+  row.style.cursor = "grab";
 
   const details = document.createElement("div");
   details.className = "admin-post-details";
   const heading = document.createElement("h3");
-  heading.textContent = post.title;
+  heading.textContent = `⋮⋮  ${post.title}`;
   const metadata = document.createElement("p");
-  const contentLabel = resolvePostContentType(post) === "product" ? "Sản phẩm" : "Bài viết";
+  const contentLabel = type === "product" ? "Sản phẩm" : type === "recruitment" ? "Tuyển dụng" : "Bài viết";
   metadata.textContent = `${contentLabel} · ${post.is_published ? "Đã xuất bản" : "Bản nháp"} · ${new Date(post.created_at).toLocaleDateString("vi-VN")}`;
   metadata.className = post.is_published ? "admin-post-state is-published" : "admin-post-state";
   details.append(heading, metadata);
@@ -321,13 +358,89 @@ function createPostAction(label, action, postId, isDestructive = false) {
   return button;
 }
 
+function enableDragAndDrop(container, statusEl) {
+  if (!container) return;
+  let draggedRow = null;
+
+  container.querySelectorAll(".admin-post-row").forEach((row) => {
+    row.addEventListener("dragstart", (e) => {
+      draggedRow = row;
+      row.style.opacity = "0.45";
+      if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+    });
+
+    row.addEventListener("dragend", async () => {
+      row.style.opacity = "1";
+      draggedRow = null;
+
+      if (!hasSortOrderColumn) return;
+      const orderedRows = [...container.querySelectorAll(".admin-post-row")];
+      setMessage(statusEl, "Đang lưu thứ tự mới…");
+      try {
+        const updates = orderedRows.map((el, index) => {
+          const idRaw = el.dataset.id;
+          const id = idRaw !== null && !isNaN(idRaw) ? Number(idRaw) : idRaw;
+          const found = posts.find((p) => String(p.id) === String(id));
+          if (found) found.sort_order = index;
+          return supabase.from("posts").update({ sort_order: index }).eq("id", id);
+        });
+        const results = await Promise.all(updates);
+        const failed = results.find((r) => r.error);
+        if (failed) throw failed.error;
+        setMessage(statusEl, "Đã cập nhật thứ tự hiển thị.", false);
+        setTimeout(() => setMessage(statusEl, ""), 2500);
+      } catch (err) {
+        console.error("Failed to save sort order:", err);
+        setMessage(statusEl, `Không lưu được thứ tự: ${err.message || "Lỗi kết nối."}`, true);
+      }
+    });
+
+    row.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      if (!draggedRow || draggedRow === row) return;
+      const rect = row.getBoundingClientRect();
+      const after = e.clientY - rect.top > rect.height / 2;
+      if (after) {
+        row.after(draggedRow);
+      } else {
+        row.before(draggedRow);
+      }
+    });
+  });
+}
+
 function renderPosts() {
-  if (!postsList) return;
-  postsList.replaceChildren(...posts.map(createPostRow));
+  const buckets = {
+    product: [],
+    article: [],
+    recruitment: [],
+  };
+
+  posts.forEach((post) => {
+    const type = resolvePostContentType(post);
+    if (type === "product") buckets.product.push(post);
+    else if (type === "recruitment") buckets.recruitment.push(post);
+    else buckets.article.push(post);
+  });
+
+  (["product", "article", "recruitment"]).forEach((type) => {
+    const ui = getSectionUI(type);
+    const items = buckets[type];
+    if (ui.count) ui.count.textContent = String(items.length);
+    setMessage(ui.status, items.length ? "" : ui.emptyText, false);
+    if (ui.list) {
+      ui.list.replaceChildren(...items.map((item) => createPostRow(item, type)));
+      enableDragAndDrop(ui.list, ui.status);
+    }
+  });
 }
 
 async function enterDashboard(user) {
-  if (user?.email?.toLowerCase() !== ALLOWED_EMAIL) {
+  const email = user?.email?.toLowerCase();
+  if (!email) return;
+  if (currentUserEmail === email && dashboard && !dashboard.hidden) return;
+
+  if (email !== ALLOWED_EMAIL) {
     const { error: signOutError } = await supabase.auth.signOut();
     if (signOutError) console.error("Unable to clear unauthorized session:", signOutError);
     showLogin("Tài khoản này chưa được cấp quyền quản trị.", true);
@@ -349,6 +462,10 @@ async function enterDashboard(user) {
       return;
     }
 
+    currentUserEmail = email;
+    if (window.location.hash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
     if (loginPanel) loginPanel.hidden = true;
     if (dashboard) dashboard.hidden = false;
     resetEditor();
@@ -366,7 +483,7 @@ if (gmailButton) {
   gmailButton.addEventListener("click", async () => {
     if (!supabase) return;
     gmailButton.disabled = true;
-    setMessage(loginStatus, "Đang đăng nhập…");
+    setMessage(loginStatus, "Đang chuyển hướng đăng nhập…");
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -526,7 +643,6 @@ if (postForm) {
         coverImagePath = newlyUploadedPath;
       }
 
-      // Upload extra images
       let extraImagePaths = editingPost?.extra_images || [];
       const extraFiles = extraImagesInput?.files ? [...extraImagesInput.files] : [];
       if (extraFiles.length) {
@@ -541,6 +657,7 @@ if (postForm) {
 
       const payload = {
         ...(hasContentTypeColumn ? { content_type: contentType } : {}),
+        ...(hasSortOrderColumn && !editingPost ? { sort_order: 0 } : {}),
         title,
         slug: finalSlug,
         excerpt,
@@ -606,113 +723,91 @@ if (postForm) {
         }
       }
       console.error("Unable to save content:", error);
-      const friendlyMessage = error.code === "23505" || String(error.message).includes("duplicate key")
-        ? "Tiêu đề này đã tồn tại. Vui lòng đổi tiêu đề khác rồi lưu lại."
-        : `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}`;
-       setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}`, true);
+      setMessage(formStatus, `Lưu nội dung thất bại: ${error.message || "Lỗi không xác định."}${cleanupWarning}`, true);
     } finally {
       buttons.forEach((button) => { button.disabled = false; });
     }
   });
 }
 
-if (postsList) {
-  postsList.addEventListener("click", async (event) => {
-    const button = event.target.closest("button[data-action]");
-    if (!button || !supabase) {
-      console.warn("[admin] nut khong duoc tim thay hoac supabase chua khoi tao");
-      return;
-    }
+async function handlePostListClick(event, statusEl) {
+  const button = event.target.closest("button[data-action]");
+  if (!button || !supabase) return;
 
-    const action = button.dataset.action;
-    const postIdRaw = button.dataset.id;
-    const postId = postIdRaw !== null && !isNaN(postIdRaw) ? Number(postIdRaw) : postIdRaw;
-    console.log("[admin] click event:", action, "postId=", postId, "(raw=", postIdRaw, ")");
+  const action = button.dataset.action;
+  const postIdRaw = button.dataset.id;
+  const postId = postIdRaw !== null && !isNaN(postIdRaw) ? Number(postIdRaw) : postIdRaw;
 
-    const post = posts.find((item) => item.id === postId);
-    if (!post) {
-      console.warn("[admin] khong tim thay post trong danh sach:", postId);
-      return;
-    }
+  const post = posts.find((item) => item.id === postId);
+  if (!post) return;
 
-    if (action === "edit") {
-      button.textContent = "Dang xu ly...";
-      console.log("[admin] sua bai:", postId, post.title);
-      editingPost = post;
-      if (contentTypeInput) contentTypeInput.value = resolvePostContentType(post);
-      if (titleInput) titleInput.value = post.title;
-      const parsedBody = parseArticleBody(post.body);
-      if (mainContentInput) mainContentInput.value = parsedBody.format === "structured" ? parsedBody.intro : parsedBody.text;
-      if (excerptInput) excerptInput.value = post.excerpt;
-      articleSections = parsedBody.format === "structured"
-        ? parsedBody.sections.map((section) => ({
-          heading: section.heading,
-          content: section.content,
-        }))
-        : [];
-      renderArticleSections();
-      if (imageInput) imageInput.value = "";
-      if (removeImageInput) removeImageInput.checked = false;
-      if (formHeading) formHeading.textContent = "Chinh sua noi dung";
-      if (removeImageWrap) removeImageWrap.hidden = !post.cover_image_path;
-      renderImagePreview("");
-      setMessage(formStatus, "");
-      if (titleInput) titleInput.focus();
-      button.textContent = "Sua";
-      return;
-    }
+  if (action === "edit") {
+    editingPost = post;
+    if (contentTypeInput) contentTypeInput.value = resolvePostContentType(post);
+    if (titleInput) titleInput.value = post.title;
+    const parsedBody = parseArticleBody(post.body);
+    if (mainContentInput) mainContentInput.value = parsedBody.format === "structured" ? parsedBody.intro : parsedBody.text;
+    if (excerptInput) excerptInput.value = post.excerpt;
+    articleSections = parsedBody.format === "structured"
+      ? parsedBody.sections.map((section) => ({
+        heading: section.heading,
+        content: section.content,
+      }))
+      : [];
+    renderArticleSections();
+    if (imageInput) imageInput.value = "";
+    if (removeImageInput) removeImageInput.checked = false;
+    if (formHeading) formHeading.textContent = "Chỉnh sửa nội dung";
+    if (removeImageWrap) removeImageWrap.hidden = !post.cover_image_path;
+    renderImagePreview("");
+    setMessage(formStatus, "");
+    if (titleInput) titleInput.focus();
+    return;
+  }
 
-    if (action === "delete") {
-      button.textContent = "Dang xu ly...";
-      console.log("[admin] xoa bai:", postId, post.title);
-      try {
-        const { error } = await supabase
-          .from("posts")
-          .delete()
-          .eq("id", postId);
-        console.log("[admin] delete result:", { error });
-        if (error) throw error;
-        await loadPosts();
-        setMessage(postsStatus, "Da xoa noi dung.", false);
-        alert("Da xoa noi dung: " + post.title);
-      } catch (error) {
-        console.error("Unable to delete content:", error);
-        alert(error.message || "Loi ket noi.");
-        setMessage(postsStatus, "Xoa noi dung that bai: " + (error.message || "Loi ket noi."), true);
-      } finally {
-        button.textContent = "Xoa";
-      }
-      return;
+  if (action === "delete") {
+    button.textContent = "Đang xử lý...";
+    try {
+      const { error } = await supabase.from("posts").delete().eq("id", postId);
+      if (error) throw error;
+      await loadPosts();
+      setMessage(statusEl, "Đã xóa nội dung.", false);
+    } catch (error) {
+      console.error("Unable to delete content:", error);
+      setMessage(statusEl, `Xóa thất bại: ${error.message || "Lỗi kết nối."}`, true);
+    } finally {
+      button.textContent = "Xóa";
     }
+    return;
+  }
 
-    if (action === "unpublish") {
-      button.textContent = "Dang xu ly...";
-      console.log("[admin] toggle bai:", postId, post.title, "-> publish:", !post.is_published);
-      const publish = !post.is_published;
-      try {
-        const { error } = await supabase
-          .from("posts")
-          .update({
-            is_published: publish,
-            published_at: publish ? post.published_at || new Date().toISOString() : null,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("id", postId);
-        console.log("[admin] toggle result:", { error });
-        if (error) throw error;
-        await loadPosts();
-        setMessage(postsStatus, publish ? "Da xuat ban noi dung." : "Da goá noi dung khoi web.", false);
-        alert(publish ? "Da xuat ban bai: " + post.title : "Da goá bai khoi web: " + post.title);
-      } catch (error) {
-        console.error("Unable to change content publication state:", error);
-        alert(error.message || "Loi ket noi.");
-        setMessage(postsStatus, "Khong cap nhat duoc noi dung: " + (error.message || "Loi ket noi."), true);
-      } finally {
-        button.textContent = post.is_published ? "Gua khoi web" : "Xuat ban";
-      }
+  if (action === "unpublish") {
+    button.textContent = "Đang xử lý...";
+    const publish = !post.is_published;
+    try {
+      const { error } = await supabase
+        .from("posts")
+        .update({
+          is_published: publish,
+          published_at: publish ? post.published_at || new Date().toISOString() : null,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", postId);
+      if (error) throw error;
+      await loadPosts();
+      setMessage(statusEl, publish ? "Đã xuất bản nội dung." : "Đã gỡ nội dung khỏi web.", false);
+    } catch (error) {
+      console.error("Unable to change content publication state:", error);
+      setMessage(statusEl, `Không cập nhật được: ${error.message || "Lỗi kết nối."}`, true);
+    } finally {
+      button.textContent = post.is_published ? "Gỡ khỏi web" : "Xuất bản";
     }
-  });
+  }
 }
+
+if (productsList) productsList.addEventListener("click", (e) => handlePostListClick(e, productsStatus));
+if (articlesList) articlesList.addEventListener("click", (e) => handlePostListClick(e, articlesStatus));
+if (recruitmentsList) recruitmentsList.addEventListener("click", (e) => handlePostListClick(e, recruitmentsStatus));
 
 if (messagesList) {
   messagesList.addEventListener("click", async (event) => {
@@ -736,15 +831,22 @@ if (messagesList) {
 
 async function initializeAdmin() {
   if (!supabase) {
-    console.error("Supabase is not configured; content publishing is unavailable.");
-    showLogin("Chưa cấu hình Supabase. Hãy thêm URL và publishable key trước khi đăng nội dung.", true);
+    showLogin("Chưa cấu hình Supabase.", true);
     return;
   }
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    if (session?.user) {
+      enterDashboard(session.user);
+    }
+  });
 
   try {
     const { data, error } = await supabase.auth.getSession();
     if (error) throw error;
-    if (data.session) await enterDashboard(data.session.user);
+    if (data.session?.user) {
+      await enterDashboard(data.session.user);
+    }
   } catch (error) {
     console.error("Unable to restore admin session:", error);
     showLogin(`Không thể khôi phục phiên đăng nhập: ${error.message || "Lỗi kết nối."}`, true);
