@@ -33,13 +33,13 @@ async function loadHomeSections() {
     if (productsGrid) {
       productsGrid.innerHTML = products.map((p) => {
         const img = p.cover_image_path ? supabase.storage.from("article-images").getPublicUrl(p.cover_image_path).data.publicUrl : "";
-        return `<a class="home-card" href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=product"><img src="${img}" alt="${p.title}" /><h3>${p.title}</h3><p>${p.excerpt || ""}</p></a>`;
+        return `<article class="article-card"><a class="article-card-link" href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=product"><img src="${img}" alt="" /><div class="article-card-copy"><h2>${p.title}</h2><p>${p.excerpt || ""}</p></div></a></article>`;
       }).join("");
     }
     if (articlesGrid) {
       articlesGrid.innerHTML = articles.map((p) => {
         const img = p.cover_image_path ? supabase.storage.from("article-images").getPublicUrl(p.cover_image_path).data.publicUrl : "";
-        return `<a class="home-card" href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=article"><img src="${img}" alt="${p.title}" /><p class="date">${new Date(p.published_at).toLocaleDateString("vi-VN")}</p><h3>${p.title}</h3><p>${p.excerpt || ""}</p></a>`;
+        return `<article class="article-card"><a class="article-card-link" href="${import.meta.env.BASE_URL}post.html?slug=${encodeURIComponent(p.slug)}&type=article"><img src="${img}" alt="" /><div class="article-card-copy"><p class="article-card-date">${new Date(p.published_at).toLocaleDateString("vi-VN")}</p><h2>${p.title}</h2><p>${p.excerpt || ""}</p></div></a></article>`;
       }).join("");
     }
     if (recruitmentsList) {
