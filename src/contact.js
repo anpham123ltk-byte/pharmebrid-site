@@ -42,8 +42,8 @@ form?.addEventListener("submit", async (e) => {
     };
     const { error } = await supabase.from("contact_messages").insert([payload]);
     if (error) {
-      console.error(error.message);
-      statusEl.textContent = `Gửi thất bại: ${error.message}`;
+      console.error(error);
+      statusEl.textContent = "Gửi thất bại.";
       return;
     }
     localStorage.setItem("last_contact_sent_at", String(Date.now()));
