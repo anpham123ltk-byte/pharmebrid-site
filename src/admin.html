@@ -17,14 +17,14 @@
   <body>
     <div class="page-shell">
       <main class="main-content admin-main">
-<section class="admin-panel admin-login-panel" id="admin-login" aria-labelledby="login-heading">
-  <h2 id="login-heading">Đăng nhập bằng tài khoản</h2>
-  <button id="admin-gmail-btn" class="admin-save" type="button">
-    <i class="fa-brands fa-google" aria-hidden="true"></i>
-    <span>GMAIL</span>
-  </button>
-  <p class="admin-save-status" id="login-status" role="status" aria-live="polite"></p>
-</section>
+        <section class="admin-panel admin-login-panel" id="admin-login" aria-labelledby="login-heading">
+          <h2 id="login-heading">Đăng nhập bằng tài khoản</h2>
+          <button id="admin-gmail-btn" class="admin-save" type="button">
+            <i class="fa-brands fa-google" aria-hidden="true"></i>
+            <span>GMAIL</span>
+          </button>
+          <p class="admin-save-status" id="login-status" role="status" aria-live="polite"></p>
+        </section>
 
         <section id="admin-dashboard" hidden>
           <div class="admin-dashboard-bar">
@@ -88,55 +88,56 @@
             </section>
 
             <div class="admin-right-column" style="display:flex;flex-direction:column;gap:20px;">
-            <section class="admin-panel" aria-labelledby="products-heading">
-              <div class="admin-panel-heading">
-                <div>
-                  <p class="admin-section-kicker">SẢN PHẨM</p>
-                  <h2 id="products-heading">Sản phẩm đã đăng</h2>
+              <section class="admin-panel" aria-labelledby="products-heading">
+                <div class="admin-panel-heading">
+                  <div>
+                    <p class="admin-section-kicker">Kéo thả để sắp xếp thứ tự</p>
+                    <h2 id="products-heading">Sản phẩm</h2>
+                  </div>
+                  <span class="admin-list-count" id="products-count">—</span>
                 </div>
-                <span class="admin-list-count" id="products-count">—</span>
-              </div>
-              <p class="admin-save-status" id="products-list-status" role="status" aria-live="polite">Đang tải…</p>
-              <div class="admin-post-list" id="products-list"></div>
-            </section>
-            <section class="admin-panel" aria-labelledby="articles-heading">
-              <div class="admin-panel-heading">
-                <div>
-                  <p class="admin-section-kicker">BÀI VIẾT</p>
-                  <h2 id="articles-heading">Bài viết đã đăng</h2>
+                <p class="admin-save-status" id="products-list-status" role="status" aria-live="polite">Đang tải…</p>
+                <div class="admin-post-list" id="products-list"></div>
+              </section>
+
+              <section class="admin-panel" aria-labelledby="articles-heading">
+                <div class="admin-panel-heading">
+                  <div>
+                    <p class="admin-section-kicker">Kéo thả để sắp xếp thứ tự</p>
+                    <h2 id="articles-heading">Bài viết</h2>
+                  </div>
+                  <span class="admin-list-count" id="articles-count">—</span>
                 </div>
-                <span class="admin-list-count" id="articles-count">—</span>
-              </div>
-              <p class="admin-save-status" id="articles-list-status" role="status" aria-live="polite">Đang tải…</p>
-              <div class="admin-post-list" id="articles-list"></div>
-            </section>
-            <section class="admin-panel" aria-labelledby="recruitments-heading">
-              <div class="admin-panel-heading">
-                <div>
-                  <p class="admin-section-kicker">TUYỂN DỤNG</p>
-                  <h2 id="recruitments-heading">Tuyển dụng đã đăng</h2>
+                <p class="admin-save-status" id="articles-list-status" role="status" aria-live="polite">Đang tải…</p>
+                <div class="admin-post-list" id="articles-list"></div>
+              </section>
+
+              <section class="admin-panel" aria-labelledby="recruitments-heading">
+                <div class="admin-panel-heading">
+                  <div>
+                    <p class="admin-section-kicker">Kéo thả để sắp xếp thứ tự</p>
+                    <h2 id="recruitments-heading">Tuyển dụng</h2>
+                  </div>
+                  <span class="admin-list-count" id="recruitments-count">—</span>
                 </div>
-                <span class="admin-list-count" id="recruitments-count">—</span>
-              </div>
-              <p class="admin-save-status" id="recruitments-list-status" role="status" aria-live="polite">Đang tải…</p>
-              <div class="admin-post-list" id="recruitments-list"></div>
-            </section>
-            <section class="admin-panel" aria-labelledby="messages-heading">
-              <div class="admin-panel-heading">
-                <div>
-                  <p class="admin-section-kicker"></p>
-                  <h2 id="messages-heading">Tin nhắn liên hệ</h2>
+                <p class="admin-save-status" id="recruitments-list-status" role="status" aria-live="polite">Đang tải…</p>
+                <div class="admin-post-list" id="recruitments-list"></div>
+              </section>
+
+              <section class="admin-panel" aria-labelledby="messages-heading">
+                <div class="admin-panel-heading">
+                  <div>
+                    <p class="admin-section-kicker"></p>
+                    <h2 id="messages-heading">Tin nhắn liên hệ</h2>
+                  </div>
+                  <span class="admin-list-count" id="messages-count">—</span>
                 </div>
-                <span class="admin-list-count" id="messages-count">—</span>
-              </div>
-              <p class="admin-save-status" id="messages-list-status" role="status" aria-live="polite">Đang tải tin nhắn…</p>
-              <div class="admin-post-list" id="contact-messages-list"></div>
-            </section>
+                <p class="admin-save-status" id="messages-list-status" role="status" aria-live="polite">Đang tải tin nhắn…</p>
+                <div class="admin-post-list" id="contact-messages-list"></div>
+              </section>
             </div>
           </div>
         </section>
-
-
       </main>
     </div>
   </body>
