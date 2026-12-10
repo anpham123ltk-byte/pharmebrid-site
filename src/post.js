@@ -7,6 +7,7 @@ const articleTitle = document.querySelector("#article-title");
 const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
 const articleImage = document.querySelector("#article-image");
+const extraImagesGrid = document.querySelector("#extra-images-grid");
 const articleBreadcrumbTitle = document.querySelector("#article-breadcrumb-title");
 const articleBreadcrumbSectionLink = document.querySelector("#article-breadcrumb-section-link");
 
@@ -58,7 +59,7 @@ async function loadArticle() {
     let post;
     const { data: typedPost, error } = await supabase
       .from("posts")
-      .select("title, excerpt, body, cover_image_path, published_at, content_type")
+      .select("title, excerpt, body, cover_image_path, extra_images, published_at, content_type")
       .eq("slug", slug)
       .eq("is_published", true)
       .maybeSingle();
@@ -67,7 +68,7 @@ async function loadArticle() {
       if (!isMissingContentTypeColumn(error)) throw error;
       const fallback = await supabase
         .from("posts")
-        .select("title, excerpt, body, cover_image_path, published_at")
+        .select("title, excerpt, body, cover_image_path, extra_images, published_at")
         .eq("slug", slug)
         .eq("is_published", true)
         .maybeSingle();
@@ -124,6 +125,34 @@ document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
       articleImage.alt = post.title;
       articleImage.hidden = false;
     }
+    // extra images
+    const extras = Array.isArray(post.extra_images) ? post.extra_images : [];
+    if (extraImagesGrid) {
+      if (extras.length) {
+        extraImagesGrid.hidden = false;
+        extraImagesGrid.innerHTML = "";
+        const urls = extras.map(p => supabase.storage.from("article-images").getPublicUrl(p).data.publicUrl);
+        urls.forEach((u, i) => {
+          const img = document.createElement("img");
+          img.src = u;
+          img.className = "extra-image";
+          img.addEventListener("click", () => openLightbox(urls, i));
+          if (i === 2 && extras.length > 3) {
+            const overlay = document.createElement("div");
+            overlay.className = "extra-more";
+            overlay.textContent = `+${extras.length - 3}`;
+            const wrap = document.createElement("div");
+            wrap.className = "extra-wrap";
+            wrap.append(img, overlay);
+            extraImagesGrid.append(wrap);
+          } else if (i < 3 || extras.length <= 3) {
+            extraImagesGrid.append(img);
+          }
+        });
+      } else {
+        extraImagesGrid.hidden = true;
+      }
+    }
     statusMessage.hidden = true;
     articleContent.hidden = false;
   } catch (error) {
@@ -131,6 +160,29 @@ document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
     statusMessage.textContent = "Không tải được nội dung. Vui lòng thử lại sau.";
     statusMessage.classList.add("is-error");
   }
+}
+
+function openLightbox(urls, index) {
+  let i = index;
+  const overlay = document.createElement("div");
+  overlay.className = "lightbox";
+  const img = document.createElement("img");
+  img.src = urls[i];
+  const close = document.createElement("button");
+  close.textContent = "×";
+  close.className = "lightbox-close";
+  const prev = document.createElement("button");
+  prev.textContent = "‹";
+  prev.className = "lightbox-nav";
+  const next = document.createElement("button");
+  next.textContent = "›";
+  next.className = "lightbox-nav";
+  function update() { img.src = urls[i]; }
+  prev.addEventListener("click", () => { i = (i - 1 + urls.length) % urls.length; update(); });
+  next.addEventListener("click", () => { i = (i + 1) % urls.length; update(); });
+  close.addEventListener("click", () => overlay.remove());
+  overlay.append(img, close, prev, next);
+  document.body.append(overlay);
 }
 
 loadArticle();
