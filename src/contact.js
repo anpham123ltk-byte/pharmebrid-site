@@ -11,7 +11,7 @@ form?.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!form) return;
 
-  // Honeypot: bot filled hidden field -> fake success
+  // Honeypot
   const honeypot = form.elements.namedItem("website");
   if (honeypot && String(honeypot.value || "").trim() !== "") {
     statusEl.textContent = "Đã gửi tin nhắn thành công! Pharmebrid sẽ liên hệ lại với bạn sớm nhất.";
@@ -19,10 +19,10 @@ form?.addEventListener("submit", async (e) => {
     return;
   }
 
-  // Cooldown 60s
-  const lastSent = Number(localStorage.getItem("last_contact_sent_at") || 0);
-  if (lastSent && Date.now() - lastSent < 60000) {
-    statusEl.textContent = "Bạn vừa gửi tin nhắn. Vui lòng đợi 1 phút trước khi gửi tiếp.";
+  // 24h limit via localStorage
+  const lastAt = Number(localStorage.getItem("pharmebrid_last_contact_at") || 0);
+  if (lastAt && Date.now() - lastAt < 24 * 60 * 60 * 1000) {
+    statusEl.textContent = "Bạn đã gửi tin nhắn hôm nay. Mỗi người chỉ được gửi tối đa 1 tin nhắn mỗi ngày.";
     return;
   }
 
@@ -43,10 +43,16 @@ form?.addEventListener("submit", async (e) => {
     const { error } = await supabase.from("contact_messages").insert([payload]);
     if (error) {
       console.error(error);
-      statusEl.textContent = "Gửi thất bại.";
+      const msg = String(error.message || "").toLowerCase();
+      if (msg.includes("policy") || msg.includes("constraint") || msg.includes("duplicate") || msg.includes("unique")) {
+        statusEl.textContent = "Bạn đã gửi tin nhắn hôm nay hoặc thông tin chưa hợp lệ.";
+      } else {
+        statusEl.textContent = "Gửi thất bại.";
+      }
       return;
     }
-    localStorage.setItem("last_contact_sent_at", String(Date.now()));
+    localStorage.setItem("pharmebrid_last_contact_at", String(Date.now()));
+    localStorage.setItem("pharmebrid_last_contact_phone", String(payload.phone || ""));
     statusEl.textContent = "Đã gửi tin nhắn thành công! Pharmebrid sẽ liên hệ lại với bạn sớm nhất.";
     form.reset();
   } finally {
