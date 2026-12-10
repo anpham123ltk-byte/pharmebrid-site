@@ -32,7 +32,7 @@ const postsCount = document.querySelector("#posts-count");
 const messagesList = document.querySelector("#contact-messages-list");
 const messagesStatus = document.querySelector("#messages-list-status");
 const messagesCount = document.querySelector("#messages-count");
-const imageBucket = "article-images";
+const ALLOWED_EMAIL = "eric.pharmebrid@gmail.com";
 const maximumImageSize = 5 * 1024 * 1024;
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -309,7 +309,7 @@ function renderPosts() {
 }
 
 async function enterDashboard(user) {
-  if (user.email !== ALLOWED_EMAIL) {
+  if (user?.email?.toLowerCase() !== ALLOWED_EMAIL) {
     const { error: signOutError } = await supabase.auth.signOut();
     if (signOutError) console.error("Unable to clear unauthorized session:", signOutError);
     showLogin("Tài khoản này chưa được cấp quyền quản trị.", true);
