@@ -105,8 +105,6 @@ if (contactWidget) {
       const subject = String(formData.get("subject")).trim() || `Liên hệ từ ${name}`;
       const message = String(formData.get("message")).trim();
       const body = [`Họ tên: ${name}`, `Số điện thoại: ${phone}`, "", message].join("\n");
-
-      window.location.href = `mailto:Pharmebrid.info@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
 
