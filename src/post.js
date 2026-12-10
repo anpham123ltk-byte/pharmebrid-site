@@ -6,7 +6,6 @@ const articleContent = document.querySelector("#article-content");
 const articleTitle = document.querySelector("#article-title");
 const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
-const articleImage = document.querySelector("#article-image");
 const photoGrid = document.querySelector("#fb-photo-grid");
 const articleBreadcrumbTitle = document.querySelector("#article-breadcrumb-title");
 const articleBreadcrumbSectionLink = document.querySelector("#article-breadcrumb-section-link");
@@ -118,22 +117,12 @@ document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
       day: "numeric",
     });
     renderArticleBody(post.body);
-    if (post.cover_image_path) {
-      articleImage.src = supabase.storage
-        .from("article-images")
-        .getPublicUrl(post.cover_image_path).data.publicUrl;
-      articleImage.alt = post.title;
-      articleImage.hidden = false;
-    }
-    // extra images
     const extras = Array.isArray(post.extra_images) ? post.extra_images : [];
-    const allImages = [];
-    if (post.cover_image_path) allImages.push(post.cover_image_path);
-    allImages.push(...extras);
-    const urls = allImages.map(p => supabase.storage.from("article-images").getPublicUrl(p).data.publicUrl);
+    const allImages = [post.cover_image_path, ...extras].filter(Boolean);
+    const unique = [...new Set(allImages)];
+    const urls = unique.map(p => supabase.storage.from("article-images").getPublicUrl(p).data.publicUrl);
     if (photoGrid) {
       if (urls.length) {
-        articleImage.hidden = true;
         photoGrid.hidden = false;
         photoGrid.innerHTML = "";
         const n = urls.length;
