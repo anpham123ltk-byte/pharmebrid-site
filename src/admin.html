@@ -71,10 +71,9 @@
                 <div class="admin-image-preview" id="image-preview-wrap" hidden>
                   <img id="image-preview" alt="Xem trước ảnh" />
                 </div>
-                <label class="admin-remove-image" id="remove-image-wrap" hidden>
-                  <input id="remove-image" type="checkbox" />
-                  Gỡ ảnh hiện tại
-                </label>
+                <label for="extra-images-input">Ảnh phụ (chọn nhiều ảnh, JPG, PNG hoặc WebP)</label>
+                <input id="extra-images-input" name="extraImages" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+                <div id="extra-images-preview" class="admin-image-preview"></div>
 
                 <div class="admin-form-actions">
                   <button class="admin-reset" id="new-post" type="button">Nội dung mới</button>

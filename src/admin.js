@@ -20,6 +20,7 @@ const excerptInput = document.querySelector("#post-excerpt");
 const articleSectionsContainer = document.querySelector("#article-sections");
 const addArticleSectionButton = document.querySelector("#add-article-section");
 const imageInput = document.querySelector("#post-image");
+const extraImagesInput = document.querySelector("#extra-images-input");
 const imagePreviewWrap = document.querySelector("#image-preview-wrap");
 const imagePreview = document.querySelector("#image-preview");
 const removeImageInput = document.querySelector("#remove-image");
@@ -487,6 +488,19 @@ if (postForm) {
         coverImagePath = newlyUploadedPath;
       }
 
+      // Upload extra images
+      let extraImagePaths = editingPost?.extra_images || [];
+      const extraFiles = extraImagesInput?.files ? [...extraImagesInput.files] : [];
+      if (extraFiles.length) {
+        for (const f of extraFiles) {
+          const ext = f.type === "image/png" ? "png" : f.type === "image/webp" ? "webp" : "jpg";
+          const path = `articles/${crypto.randomUUID()}.${ext}`;
+          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, f, { cacheControl: "31536000", contentType: f.type, upsert: false });
+          if (upErr) throw upErr;
+          extraImagePaths = extraImagePaths.concat(path);
+        }
+      }
+
       const payload = {
         ...(hasContentTypeColumn ? { content_type: contentType } : {}),
         title,
@@ -494,6 +508,7 @@ if (postForm) {
         excerpt,
         body,
         cover_image_path: coverImagePath,
+        extra_images: extraImagePaths,
         is_published: shouldPublish,
         published_at: shouldPublish
           ? editingPost?.published_at || new Date().toISOString()
