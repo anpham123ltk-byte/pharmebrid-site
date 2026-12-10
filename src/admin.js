@@ -1,3 +1,4 @@
+const ALLOWED_EMAIL = 'eric.pharmebrid@gmail.com';
 import { supabase } from "./supabaseClient.js";
 import {
   isMissingContentTypeColumn,
