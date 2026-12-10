@@ -612,3 +612,5 @@ h1, h2, h3, p { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.article-detail-image, .article-card-link > img, .fb-photo-grid img { image-rendering: -webkit-optimize-contrast; }
