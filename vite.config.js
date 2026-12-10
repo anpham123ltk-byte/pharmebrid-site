@@ -30,6 +30,7 @@ export default defineConfig({
         contactPage: resolve(sourceDirectory, "lien-he", "index.html"),
         admin: resolve(sourceDirectory, "admin.html"),
         post: resolve(sourceDirectory, "post.html"),
+        recruitment: resolve(sourceDirectory, "tuyen-dung", "index.html"),
       },
     },
   },

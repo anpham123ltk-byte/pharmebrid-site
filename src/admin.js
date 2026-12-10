@@ -344,7 +344,7 @@ if (postForm) {
     const submitter = event.submitter;
     const shouldPublish = submitter?.value === "publish";
     const contentType = contentTypeInput?.value;
-    if (!["article", "product"].includes(contentType)) {
+    if (!["article", "product", "recruitment"].includes(contentType)) {
       setMessage(formStatus, "Vui lòng chọn nơi đăng nội dung.", true);
       contentTypeInput?.focus();
       return;
@@ -476,8 +476,8 @@ if (postForm) {
       setMessage(
         formStatus,
         `${shouldPublish
-          ? `Đã xuất bản ${contentType === "product" ? "sản phẩm." : "bài viết."}`
-          : `Đã lưu ${contentType === "product" ? "sản phẩm" : "bài viết"} vào bản nháp.`}${cleanupWarning}`,
+          ? `Đã xuất bản ${contentType === "product" ? "sản phẩm." : contentType === "recruitment" ? "tin tuyển dụng." : "bài viết."}`
+          : `Đã lưu ${contentType === "product" ? "sản phẩm" : contentType === "recruitment" ? "tin tuyển dụng" : "bài viết"} vào bản nháp.`}${cleanupWarning}`,
       );
       await loadPosts();
     } catch (error) {
