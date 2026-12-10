@@ -620,3 +620,5 @@ h1, h2, h3, p { margin-top: 0; }
 .home-job-row { cursor:pointer; text-decoration:none; } .home-job-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
 
 .home-card { text-decoration:none; color:inherit; cursor:pointer; }
+
+:root.dark body .home-card, :root.dark body .home-job-row { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
