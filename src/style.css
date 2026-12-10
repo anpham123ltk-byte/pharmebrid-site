@@ -575,7 +575,7 @@ h1, h2, h3, p { margin-top: 0; }
 .extra-wrap { position: relative; }
 .extra-more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.5rem; font-weight: 700; background: rgba(0,0,0,.45); border-radius: 8px; pointer-events: none; }
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; z-index: 9999; }
-.lightbox img { max-width: 90vw; max-height: 90vh; }
+.lightbox img { width: auto; height: auto; max-width: 100%; max-height: 85vh; object-fit: contain; }
 .lightbox-close, .lightbox-nav { position: absolute; color: #fff; background: none; border: none; font-size: 2rem; cursor: pointer; }
 .lightbox-close { top: 20px; right: 30px; }
 .lightbox-nav:first-of-type { left: 20px; }
