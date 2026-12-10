@@ -42,7 +42,8 @@ let editingPost = null;
 let previewObjectUrl = null;
 let articleSections = [];
 let hasContentTypeColumn = true;
-async function compressImage(file, maxWidth = 1280, quality = 0.8) {
+async function compressImage(file, maxWidth = 1920, quality = 0.95) {
+  if (file.size < 1024 * 1024) return file;
   return new Promise((resolve) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
@@ -55,7 +56,8 @@ async function compressImage(file, maxWidth = 1280, quality = 0.8) {
       const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       canvas.toBlob((blob) => {
-        resolve(new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
+        if (!blob || blob.size >= file.size) resolve(file);
+        else resolve(new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
       }, "image/webp", quality);
     };
     img.onerror = () => resolve(file);
