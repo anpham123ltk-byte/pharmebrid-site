@@ -496,13 +496,15 @@ if (postForm) {
 
     let finalSlug = slugify(title);
     if (!editingPost) {
+      finalSlug = `${finalSlug}-${Date.now().toString(36).slice(-4)}`;
+    } else {
       const { data: existing } = await supabase
         .from("posts")
         .select("slug")
         .eq("slug", finalSlug)
         .maybeSingle();
-      if (existing) {
-        finalSlug = `${finalSlug}-${Date.now().toString().slice(-6)}`;
+      if (existing && existing.slug !== editingPost.slug) {
+        finalSlug = `${finalSlug}-${Date.now().toString(36).slice(-4)}`;
       }
     }
 
