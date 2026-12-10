@@ -7,7 +7,7 @@ const articleTitle = document.querySelector("#article-title");
 const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
 const articleImage = document.querySelector("#article-image");
-const extraImagesGrid = document.querySelector("#extra-images-grid");
+const photoGrid = document.querySelector("#fb-photo-grid");
 const articleBreadcrumbTitle = document.querySelector("#article-breadcrumb-title");
 const articleBreadcrumbSectionLink = document.querySelector("#article-breadcrumb-section-link");
 
@@ -127,30 +127,46 @@ document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
     }
     // extra images
     const extras = Array.isArray(post.extra_images) ? post.extra_images : [];
-    if (extraImagesGrid) {
-      if (extras.length) {
-        extraImagesGrid.hidden = false;
-        extraImagesGrid.innerHTML = "";
-        const urls = extras.map(p => supabase.storage.from("article-images").getPublicUrl(p).data.publicUrl);
-        urls.forEach((u, i) => {
-          const img = document.createElement("img");
-          img.src = u;
-          img.className = "extra-image";
-          img.addEventListener("click", () => openLightbox(urls, i));
-          if (i === 2 && extras.length > 3) {
-            const overlay = document.createElement("div");
-            overlay.className = "extra-more";
-            overlay.textContent = `+${extras.length - 3}`;
+    const allImages = [];
+    if (post.cover_image_path) allImages.push(post.cover_image_path);
+    allImages.push(...extras);
+    const urls = allImages.map(p => supabase.storage.from("article-images").getPublicUrl(p).data.publicUrl);
+    if (photoGrid) {
+      if (urls.length) {
+        articleImage.hidden = true;
+        photoGrid.hidden = false;
+        photoGrid.innerHTML = "";
+        const n = urls.length;
+        let cls = "grid-count-1";
+        if (n === 2) cls = "grid-count-2";
+        else if (n === 3) cls = "grid-count-3";
+        else if (n === 4) cls = "grid-count-4";
+        else if (n >= 5) cls = "grid-count-5";
+        photoGrid.className = `fb-photo-grid ${cls}`;
+        const renderCount = n >= 5 ? 5 : n;
+        for (let i = 0; i < renderCount; i++) {
+          if (i === 4 && n > 5) {
             const wrap = document.createElement("div");
-            wrap.className = "extra-wrap";
+            wrap.className = "fb-photo-cell";
+            const img = document.createElement("img");
+            img.src = urls[i];
+            img.className = "fb-photo-img";
+            img.addEventListener("click", () => openLightbox(urls, i));
+            const overlay = document.createElement("div");
+            overlay.className = "fb-photo-more";
+            overlay.textContent = `+${n - 5}`;
             wrap.append(img, overlay);
-            extraImagesGrid.append(wrap);
-          } else if (i < 3 || extras.length <= 3) {
-            extraImagesGrid.append(img);
+            photoGrid.append(wrap);
+          } else {
+            const img = document.createElement("img");
+            img.src = urls[i];
+            img.className = "fb-photo-img";
+            img.addEventListener("click", () => openLightbox(urls, i));
+            photoGrid.append(img);
           }
-        });
+        }
       } else {
-        extraImagesGrid.hidden = true;
+        photoGrid.hidden = true;
       }
     }
     statusMessage.hidden = true;
