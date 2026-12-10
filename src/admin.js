@@ -34,6 +34,40 @@ const messagesList = document.querySelector("#contact-messages-list");
 const messagesStatus = document.querySelector("#messages-list-status");
 const messagesCount = document.querySelector("#messages-count");
 const imageBucket = "article-images";
+
+function stepDownscale(file, targetWidth = 1200, quality = 0.95) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+      let source = img;
+      while (width > targetWidth * 2) {
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(width / 2);
+        canvas.height = Math.round(height / 2);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+        source = canvas;
+        width = canvas.width;
+        height = canvas.height;
+      }
+      const finalCanvas = document.createElement("canvas");
+      const scale = Math.min(1, targetWidth / width);
+      finalCanvas.width = Math.round(width * scale);
+      finalCanvas.height = Math.round(height * scale);
+      const fctx = finalCanvas.getContext("2d");
+      fctx.drawImage(source, 0, 0, finalCanvas.width, finalCanvas.height);
+      finalCanvas.toBlob((blob) => {
+        if (!blob) resolve(file);
+        else resolve(new File([blob], file.name.replace(/\.[^.]+$/, ".webp"), { type: "image/webp" }));
+      }, "image/webp", quality);
+    };
+    img.onerror = () => resolve(file);
+    img.src = url;
+  });
+}
 const maximumImageSize = 5 * 1024 * 1024;
 const allowedImageTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
@@ -422,6 +456,7 @@ if (postForm) {
     );
     const body = serializeArticleBody(mainContent, articleSections, contentType);
     const imageFile = imageInput?.files[0];
+    const compressedCover = imageFile ? await stepDownscale(imageFile) : null;
     if (!title || !excerpt) {
       setMessage(formStatus, "Vui lòng nhập tiêu đề và mô tả ngắn.", true);
       return;
@@ -471,14 +506,14 @@ if (postForm) {
     }
 
     try {
-      if (imageFile) {
-        const ext = imageFile.name.split(".").pop() || "jpg";
+      if (compressedCover) {
+        const ext = "webp";
         newlyUploadedPath = `articles/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const { error: uploadError } = await supabase.storage
           .from(imageBucket)
-          .upload(newlyUploadedPath, imageFile, {
+          .upload(newlyUploadedPath, compressedCover, {
             cacheControl: "31536000",
-            contentType: imageFile.type || "image/jpeg",
+            contentType: "image/webp",
             upsert: false,
           });
         if (uploadError) throw uploadError;
@@ -490,9 +525,9 @@ if (postForm) {
       const extraFiles = extraImagesInput?.files ? [...extraImagesInput.files] : [];
       if (extraFiles.length) {
         for (const f of extraFiles) {
-          const ext = f.name.split(".").pop() || "jpg";
-          const path = `articles/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, f, { cacheControl: "31536000", contentType: f.type || "image/jpeg", upsert: false });
+          const compressed = await stepDownscale(f);
+          const path = `articles/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;
+          const { error: upErr } = await supabase.storage.from(imageBucket).upload(path, compressed, { cacheControl: "31536000", contentType: "image/webp", upsert: false });
           if (upErr) throw upErr;
           extraImagePaths = extraImagePaths.concat(path);
         }
