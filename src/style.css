@@ -34,15 +34,14 @@ button { font: inherit; }
   z-index: 3;
   display: flex;
   width: 100%;
-  min-height: 76px;
+  min-height: 74px;
   align-items: center;
   padding: 10px max(24px, calc((100% - 1560px) / 2 + 37px));
   border-bottom: 1px solid var(--line);
   background: var(--surface);
 }
-.brand { display: flex; flex: 0 0 190px; align-items: center; padding: 2px 1px 0; }
-.brand-logo { display: block; width: 100%; }
-.brand-logo img { display: block; width: 100%; height: auto; }
+.brand { display: flex; flex: 0 0 190px; align-items: center; padding: 2px 1px 0; flex-shrink: 0; }
+.brand-logo img { display: block; width: auto; height: 52px; object-fit: contain; }
 .mobile-menu-toggle, .mobile-menu-backdrop, .mobile-menu-heading { display: none; }
 .mobile-menu-panel { display: flex; min-width: 0; flex: 1; align-items: center; }
 .main-nav { display: flex; align-items: center; gap: 24px; flex: 0 0 auto; margin-left: auto; margin-right: 24px; justify-content: flex-end; }
@@ -622,3 +621,5 @@ h1, h2, h3, p { margin-top: 0; }
 .home-card { text-decoration:none; color:inherit; cursor:pointer; }
 
 :root.dark body .home-card, :root.dark body .home-job-row { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
+
+@media (max-width:768px){ .brand-logo img { height:42px; } }
