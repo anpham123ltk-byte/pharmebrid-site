@@ -41,16 +41,16 @@ button { font: inherit; }
   background: var(--surface);
 }
 .brand { display: flex; flex: 0 0 190px; align-items: center; padding: 2px 1px 0; flex-shrink: 0; }
-.brand-logo img { display: block; width: auto; height: 52px; object-fit: contain; }
+.brand-logo img { display: block; width: auto; height: 48px; object-fit: contain; }
 .mobile-menu-toggle, .mobile-menu-backdrop, .mobile-menu-heading { display: none; }
 .mobile-menu-panel { display: flex; min-width: 0; flex: 1; align-items: center; }
 .main-nav { display: flex; align-items: center; gap: 24px; flex: 0 0 auto; margin-left: auto; margin-right: 24px; justify-content: flex-end; }
-.nav-link { display: flex; height: 42px; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 8px; color: var(--muted); font-size: 16px; font-weight: 500; transition: background .2s, color .2s; }
+.nav-link { display: flex; height: 42px; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 8px; color: var(--muted); font-size: 15.5px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; }
 .nav-link:hover, .nav-link.active { background: var(--green-dark); color: #fff; }
 .sidebar-bottom { display: flex; align-items: center; gap: 12px; margin-left: 0; }
 .site-search { position: relative; flex: 0 0 200px; min-width: 180px; max-width: 200px; }
 .site-search i { position: absolute; top: 50%; left: 12px; color: var(--muted); font-size: 12px; pointer-events: none; transform: translateY(-50%); }
-.site-search input[type="search"] { width: 100%; height: 36px; padding: 0 12px 0 34px; border: 1px solid var(--line); border-radius: 8px; appearance: none; -webkit-appearance: none; background: var(--page); color: var(--text); font: inherit; font-size: 11px; outline: none; }
+.site-search input[type="search"] { width: 100%; height: 38px; padding: 0 12px 0 34px; border: 1px solid var(--line); border-radius: 8px; appearance: none; -webkit-appearance: none; background: var(--page); color: var(--text); font: inherit; font-size: 11px; outline: none; }
 .site-search input[type="search"]::-webkit-search-decoration,
 .site-search input[type="search"]::-webkit-search-cancel-button,
 .site-search input[type="search"]::-webkit-search-results-button,
@@ -622,4 +622,4 @@ h1, h2, h3, p { margin-top: 0; }
 
 :root.dark body .home-card, :root.dark body .home-job-row { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
 
-@media (max-width:768px){ .brand-logo img { height:42px; } }
+@media (max-width:768px){ .brand-logo img { height:38px; } }
