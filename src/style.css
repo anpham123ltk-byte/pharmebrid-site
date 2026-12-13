@@ -46,7 +46,7 @@ button { font: inherit; }
 .mobile-menu-toggle, .mobile-menu-backdrop, .mobile-menu-heading { display: none; }
 .mobile-menu-panel { display: flex; min-width: 0; flex: 1; align-items: center; }
 .main-nav { display: flex; align-items: center; gap: 5px; margin-left: auto; margin-right: 24px; }
-.nav-link { display: flex; height: 42px; align-items: center; gap: 12px; padding: 0 11px; border-radius: 8px; color: var(--muted); font-size: 12px; font-weight: 500; transition: background .2s, color .2s; }
+.nav-link { display: flex; height: 42px; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 8px; color: var(--muted); font-size: 16px; font-weight: 500; transition: background .2s, color .2s; }
 .nav-link:hover, .nav-link.active { background: var(--green-dark); color: #fff; }
 .sidebar-bottom { display: flex; align-items: center; gap: 12px; margin-left: auto; }
 .site-search { position: relative; flex: 0 0 200px; min-width: 180px; max-width: 200px; }
