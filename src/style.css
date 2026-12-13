@@ -45,11 +45,11 @@ button { font: inherit; }
 .brand-logo img { display: block; width: 100%; height: auto; }
 .mobile-menu-toggle, .mobile-menu-backdrop, .mobile-menu-heading { display: none; }
 .mobile-menu-panel { display: flex; min-width: 0; flex: 1; align-items: center; }
-.main-nav { display: flex; align-items: center; gap: 5px; margin-left: 32px; }
+.main-nav { display: flex; align-items: center; gap: 5px; margin-left: auto; margin-right: 24px; }
 .nav-link { display: flex; height: 42px; align-items: center; gap: 12px; padding: 0 11px; border-radius: 8px; color: var(--muted); font-size: 12px; font-weight: 500; transition: background .2s, color .2s; }
 .nav-link:hover, .nav-link.active { background: var(--green-dark); color: #fff; }
 .sidebar-bottom { display: flex; align-items: center; gap: 12px; margin-left: auto; }
-.site-search { position: relative; flex: 1 1 180px; min-width: 130px; max-width: 270px; }
+.site-search { position: relative; flex: 0 0 200px; min-width: 180px; max-width: 200px; }
 .site-search i { position: absolute; top: 50%; left: 12px; color: var(--muted); font-size: 12px; pointer-events: none; transform: translateY(-50%); }
 .site-search input[type="search"] { width: 100%; height: 36px; padding: 0 12px 0 34px; border: 1px solid var(--line); border-radius: 8px; appearance: none; -webkit-appearance: none; background: var(--page); color: var(--text); font: inherit; font-size: 11px; outline: none; }
 .site-search input[type="search"]::-webkit-search-decoration,
@@ -58,7 +58,7 @@ button { font: inherit; }
 .site-search input[type="search"]::-webkit-search-results-decoration { display: none; }
 .site-search input::placeholder { color: var(--muted); }
 .site-search input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgb(2 132 199 / 12%); }
-.theme-toggle { display: flex; width: auto; align-items: center; gap: 9px; padding: 10px 7px; border: 0; background: none; color: var(--muted); font-size: 11px; text-align: left; cursor: pointer; }
+.theme-toggle { display: flex; width: auto; align-items: center; gap: 9px; padding: 10px 7px; border: 0; background: none; color: var(--muted); font-size: 11px; text-align: left; cursor: pointer; white-space: nowrap; }
 .toggle-track { width: 29px; height: 16px; margin-left: auto; padding: 2px; border-radius: 12px; background: var(--surface-soft); transition: background .2s; }
 .toggle-track span { display: block; width: 12px; height: 12px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; transition: transform .2s; }
 
