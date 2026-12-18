@@ -483,7 +483,7 @@ h1, h2, h3, p { margin-top: 0; }
 .article-card-date { margin-bottom: 9px; color: var(--muted); font-size: 10px; }
 .article-card h2 { margin: 0 0 9px;   font-family: "Roboto", sans-serif; font-size: 17px; line-height: 1.4; overflow-wrap: anywhere; }
 .article-card-copy > p:not(.article-card-date) { margin: 0 0 15px; color: var(--muted); font-size: 11px; line-height: 1.7; white-space: pre-line; }
-.article-page { padding-top: 35px; padding-bottom: 55px; }
+.article-page { padding-top: 35px; }
 .article-breadcrumb { display: flex; width: fit-content; max-width: 100%; min-height: 32px; align-items: center; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--page); color: var(--text); font-size: 11px; }
 .article-breadcrumb a { color: var(--text); }
 .article-breadcrumb a:hover { text-decoration: underline; }
