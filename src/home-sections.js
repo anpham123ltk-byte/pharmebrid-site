@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient.js";
 import { resolvePostContentType } from "./article-content.js";
+import { getCached, setCached } from "./cache.js";
 
 const productsGrid = document.querySelector("#home-products-grid");
 const articlesGrid = document.querySelector("#home-articles-grid");
@@ -7,7 +8,16 @@ const recruitmentsList = document.querySelector("#home-recruitments-list");
 
 async function loadHomeSections() {
   if (!supabase) return;
-  try {
+  const cacheName = "home-sections";
+  const cached = getCached(cacheName);
+  if (cached) {
+    try {
+      renderHome(cached);
+      return;
+    } catch (_) {}
+  }
+
+  async function fetchAndRender() {
     let data;
     const { data: typed, error } = await supabase
       .from("posts")
@@ -26,6 +36,11 @@ async function loadHomeSections() {
     } else {
       data = typed;
     }
+    setCached(cacheName, data);
+    renderHome(data);
+  }
+
+  function renderHome(data) {
     const products = data.filter((p) => resolvePostContentType(p) === "product").slice(0, 3);
     const articles = data.filter((p) => resolvePostContentType(p) === "article").slice(0, 3);
     const recruitments = data.filter((p) => resolvePostContentType(p) === "recruitment").slice(0, 3);
@@ -51,6 +66,11 @@ async function loadHomeSections() {
           </div>
         </a>`).join("");
     }
+  }
+
+  try {
+    await fetchAndRender();
+    fetchAndRender();
   } catch (e) {
     console.error(e);
   }

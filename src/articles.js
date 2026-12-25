@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient.js";
 import { isMissingContentTypeColumn, resolvePostContentType } from "./article-content.js";
+import { getCached, setCached } from "./cache.js";
 
 const articlesList = document.querySelector("#articles-list");
 const articlesStatus = document.querySelector("#articles-status");
@@ -64,7 +65,17 @@ async function loadPublishedArticles() {
     return;
   }
 
-  try {
+  const cacheName = `articles:${contentType}`;
+  const cached = getCached(cacheName);
+  if (cached) {
+    try {
+      data = cached;
+      processArticles(data);
+      return;
+    } catch (_) {}
+  }
+
+  async function fetchAndRender() {
     let data;
     const { data: typedData, error } = await supabase
       .from("posts")
@@ -87,7 +98,11 @@ async function loadPublishedArticles() {
     } else {
       data = typedData;
     }
+    setCached(cacheName, data);
+    processArticles(data);
+  }
 
+  function processArticles(data) {
     if (data.length === 0) {
       articlesStatus.textContent = `Chưa có ${contentLabel} nào được xuất bản.`;
       return;
@@ -113,6 +128,11 @@ async function loadPublishedArticles() {
 
     renderArticles(query);
     searchInput?.addEventListener("input", () => renderArticles(searchInput.value));
+  }
+
+  try {
+    await fetchAndRender();
+    fetchAndRender();
   } catch (error) {
     console.error("Unable to load published content:", error);
     articlesStatus.textContent = `Không tải được ${contentLabel}. Vui lòng thử lại sau.`;

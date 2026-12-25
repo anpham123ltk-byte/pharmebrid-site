@@ -1,5 +1,6 @@
 import { supabase } from "./supabaseClient.js";
 import { isMissingContentTypeColumn, parseArticleBody, resolvePostContentType } from "./article-content.js";
+import { getCached, setCached } from "./cache.js";
 
 const statusMessage = document.querySelector("#article-status");
 const articleContent = document.querySelector("#article-content");
@@ -54,7 +55,17 @@ async function loadArticle() {
     return;
   }
 
-  try {
+  const cacheName = `post:${slug}`;
+  const cached = getCached(cacheName);
+  if (cached) {
+    try {
+      post = cached;
+      applyPost(post);
+      return;
+    } catch (_) {}
+  }
+
+  async function fetchAndApply() {
     let post;
     const { data: typedPost, error } = await supabase
       .from("posts")
@@ -76,41 +87,46 @@ async function loadArticle() {
     } else {
       post = typedPost;
     }
+    setCached(cacheName, post);
+    applyPost(post);
+  }
 
+  function applyPost(post) {
     if (!post) {
       statusMessage.textContent = "Nội dung không tồn tại hoặc chưa được xuất bản.";
       return;
     }
 
-const urlType = new URLSearchParams(window.location.search).get("type");
-const rawType = urlType || resolvePostContentType(post);
-const normalizedType = String(rawType).toLowerCase().trim();
+    const urlType = new URLSearchParams(window.location.search).get("type");
+    const rawType = urlType || resolvePostContentType(post);
+    const normalizedType = String(rawType).toLowerCase().trim();
 
-const recruitmentValues = ["tuyen-dung", "tuyen_dung", "recruitment", "job", "career", "tuyển dụng"];
-const productValues = ["san-pham", "san_pham", "product", "products", "sản phẩm"];
+    const recruitmentValues = ["tuyen-dung", "tuyen_dung", "recruitment", "job", "career", "tuyển dụng"];
+    const productValues = ["san-pham", "san_pham", "product", "products", "sản phẩm"];
 
-const isRecruitment = recruitmentValues.includes(normalizedType);
-const isProduct = productValues.includes(normalizedType);
+    const isRecruitment = recruitmentValues.includes(normalizedType);
+    const isProduct = productValues.includes(normalizedType);
 
-const sectionLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
-const sectionPath = isProduct ? "san-pham/" : isRecruitment ? "tuyen-dung/" : "bai-viet/";
+    const sectionLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
+    const sectionPath = isProduct ? "san-pham/" : isRecruitment ? "tuyen-dung/" : "bai-viet/";
 
-document.title = `${post.title} — Pharmebrid`;
-document.querySelector('meta[name="description"]').content = post.excerpt;
-articleBreadcrumbSectionLink.href = `${import.meta.env.BASE_URL}${sectionPath}`;
-articleBreadcrumbSectionLink.textContent = sectionLabel;
-articleTitle.textContent = post.title;
-articleBreadcrumbTitle.textContent = post.title;
+    document.title = `${post.title} — Pharmebrid`;
+    document.querySelector('meta[name="description"]').content = post.excerpt;
+    articleBreadcrumbSectionLink.href = `${import.meta.env.BASE_URL}${sectionPath}`;
+    articleBreadcrumbSectionLink.textContent = sectionLabel;
+    articleTitle.textContent = post.title;
+    articleBreadcrumbTitle.textContent = post.title;
 
-const activeLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
-document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
-  link.classList.remove("active");
-  link.removeAttribute("aria-current");
-  if (link.textContent.trim() === activeLabel) {
-    link.classList.add("active");
-    link.setAttribute("aria-current", "page");
-  }
-});
+    const activeLabel = isProduct ? "Sản phẩm" : isRecruitment ? "Tuyển dụng" : "Bài viết";
+    document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
+      link.classList.remove("active");
+      link.removeAttribute("aria-current");
+      if (link.textContent.trim() === activeLabel) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      }
+    });
+
     articleDate.textContent = new Date(post.published_at).toLocaleDateString("vi-VN", {
       year: "numeric",
       month: "long",
@@ -160,6 +176,11 @@ document.querySelectorAll(".main-nav .nav-link").forEach((link) => {
     }
     statusMessage.hidden = true;
     articleContent.hidden = false;
+  }
+
+  try {
+    await fetchAndApply();
+    fetchAndApply();
   } catch (error) {
     console.error("Unable to load content:", error);
     statusMessage.textContent = "Không tải được nội dung. Vui lòng thử lại sau.";

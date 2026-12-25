@@ -623,3 +623,5 @@ h1, h2, h3, p { margin-top: 0; }
 :root.dark body .home-card, :root.dark body .home-job-row { background: var(--surface); color: var(--text); border: 1px solid var(--line); }
 
 @media (max-width:768px){ .brand-logo img { height:38px; } }
+
+@view-transition { navigation: auto; } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.15s; }

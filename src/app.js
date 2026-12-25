@@ -112,10 +112,35 @@ if (contactWidget) {
     if (!contactWidget.contains(event.target)) setContactMenuOpen(false);
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && contactToggle.getAttribute("aria-expanded") === "true") {
-      setContactMenuOpen(false);
-      contactToggle.focus();
-    }
-  });
+  }
+
+const prefetched = new Set();
+function prefetchLink(url) {
+  if (prefetched.has(url)) return;
+  prefetched.add(url);
+  const link = document.createElement("link");
+  link.rel = "prefetch";
+  link.href = url;
+  document.head.append(link);
 }
+
+function handlePrefetch(event) {
+  const a = event.target.closest("a");
+  if (!a) return;
+  const url = a.href;
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch (e) {
+    return;
+  }
+  if (parsed.origin !== location.origin) return;
+  if (parsed.hash && parsed.pathname === location.pathname) return;
+  if (url.includes("admin.html")) return;
+  if (a.hasAttribute("download")) return;
+  if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return;
+  prefetchLink(url);
+}
+
+document.addEventListener("pointerenter", handlePrefetch, { passive: true, capture: true });
+document.addEventListener("touchstart", handlePrefetch, { passive: true, capture: true });

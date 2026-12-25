@@ -6,6 +6,7 @@ import {
   resolvePostContentType,
   serializeArticleBody,
 } from "./article-content.js";
+import { clearCache } from "./cache.js";
 
 const loginPanel = document.querySelector("#admin-login");
 const loginStatus = document.querySelector("#login-status");
@@ -703,6 +704,8 @@ if (postForm) {
         }
       }
 
+      clearCache();
+
       resetEditor();
       setMessage(
         formStatus,
@@ -770,6 +773,7 @@ async function handlePostListClick(event, statusEl) {
     try {
       const { error } = await supabase.from("posts").delete().eq("id", postId);
       if (error) throw error;
+      clearCache();
       await loadPosts();
       setMessage(statusEl, "Đã xóa nội dung.", false);
     } catch (error) {
