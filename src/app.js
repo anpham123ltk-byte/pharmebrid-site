@@ -1,20 +1,23 @@
-const themeToggle = document.querySelector(".theme-toggle");
-const themeLabel = themeToggle?.querySelector(".theme-label");
+const themeSwitch = document.querySelector(".theme-switch");
 
-function updateThemeToggle(isDark) {
-  if (!themeToggle || !themeLabel) return;
-  themeToggle.setAttribute(
+function updateThemeSwitch(isDark) {
+  if (!themeSwitch) return;
+  themeSwitch.setAttribute("aria-checked", isDark ? "true" : "false");
+  themeSwitch.setAttribute(
     "aria-label",
     isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối",
   );
-  themeLabel.textContent = isDark ? "Giao diện sáng" : "Giao diện tối";
+  themeSwitch.setAttribute(
+    "title",
+    isDark ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối",
+  );
 }
 
-updateThemeToggle(document.documentElement.classList.contains("dark"));
+updateThemeSwitch(document.documentElement.classList.contains("dark"));
 
-themeToggle?.addEventListener("click", () => {
+themeSwitch?.addEventListener("click", () => {
   const isDark = document.documentElement.classList.toggle("dark");
-  updateThemeToggle(isDark);
+  updateThemeSwitch(isDark);
   try {
     localStorage.setItem("pharmebrid-theme", isDark ? "dark" : "light");
   } catch (error) {
