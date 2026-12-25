@@ -57,13 +57,9 @@ button { font: inherit; }
 .site-search input[type="search"]::-webkit-search-results-decoration { display: none; }
 .site-search input::placeholder { color: var(--muted); }
 .site-search input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgb(2 132 199 / 12%); }
-.theme-toggle { display: flex; width: auto; align-items: center; gap: 16px; padding: 10px 7px; border: 0; background: none; color: var(--muted); font-size: 11px; text-align: left; cursor: pointer; white-space: nowrap; }
-.toggle-track { width: 29px; height: 16px; margin-left: auto; padding: 2px; border-radius: 12px; background: var(--surface-soft); transition: background .2s; }
-.toggle-track span { display: block; width: 12px; height: 12px; border-radius: 50%; background: white; box-shadow: 0 1px 3px #0002; transition: transform .2s; }
 
 .main-content { max-width: 1560px; min-height: 100vh; margin: 0 auto; padding: 0 37px; }
 .empty-main { display: flex; min-height: calc(100vh - 76px); flex-direction: column; }
-.empty-main .site-footer { margin-top: auto; }
 h1, h2, h3, p { margin-top: 0; }
 .contact-section { display: grid; width: min(100%, 1240px); grid-template-columns: .85fr 1.15fr; gap: 64px; margin: 55px auto 45px; }
 .contact-details h1, .contact-message h2 { margin: 0 0 48px; color: var(--green-dark);   font-family: "Roboto", sans-serif; font-size: 23px; font-weight: 600; letter-spacing: -.5px; }
@@ -84,7 +80,7 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-submit:hover { transform: translateY(-1px); background: #0274a8; }
 .contact-map { grid-column: 1 / -1; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .contact-map iframe { display: block; width: 100%; height: 420px; border: 0; }
-.site-footer { position: relative; isolation: isolate; margin: 56px 0 0; padding: 24px; border-radius: 14px; background: transparent; }
+.site-footer { position: relative; isolation: isolate; margin: 64px 0 0; padding: 24px; border-radius: 14px; background: transparent; }
 .site-footer::before { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; background: var(--surface-soft); content: ""; transform: translateX(-50%); }
 .footer-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; padding: 31px 2px 25px; }
 .footer-company, .footer-links { min-width: 0; }
@@ -126,9 +122,7 @@ h1, h2, h3, p { margin-top: 0; }
 :root.dark body .contact-form input, :root.dark body .contact-form textarea { border-color: var(--line); }
 :root.dark body .nav-link.active { background: var(--green-dark); color: #042F2E; }
 :root.dark body .nav-link:hover { background: #1E4A48; color: #fff; }
-:root.dark body .nav-link, :root.dark body .theme-toggle { color: var(--muted); }
-:root.dark body .toggle-track { background: var(--surface-soft); }
-:root.dark body .toggle-track span { transform: translateX(13px); }
+:root.dark body .nav-link { color: var(--muted); }
 @media (max-width: 1120px) {
   .sidebar { padding-right: 24px; padding-left: 24px; }
   .main-content { padding-right: 24px; padding-left: 24px; }
@@ -138,7 +132,6 @@ h1, h2, h3, p { margin-top: 0; }
   .brand { flex-basis: 150px; }
   .main-nav { gap: 2px; margin-left: 12px; }
   .nav-link { gap: 6px; padding-right: 7px; padding-left: 7px; font-size: 11px; }
-  .theme-toggle { gap: 6px; font-size: 10px; }
 }
 @media (max-width: 850px) {
   .sidebar { min-height: 68px; padding: 8px 20px; }
@@ -148,11 +141,12 @@ h1, h2, h3, p { margin-top: 0; }
   .nav-link span { display: inline; }
   .sidebar-bottom { display: flex; width: auto; justify-items: initial; margin: 0 0 0 12px; }
   .site-search { flex-basis: 145px; }
-  .theme-toggle { width: auto; padding: 8px; }
-  .toggle-track { display: block; }
   .main-content { margin: 0 auto; padding-right: 20px; padding-left: 20px; }
   .contact-section { grid-template-columns: 1fr; gap: 42px; margin-top: 40px; }
   .contact-details h1, .contact-message h2 { margin-bottom: 25px; }
+}
+@media (max-width: 768px) {
+  .site-footer { margin-top: 40px; }
 }
 @media (max-width: 600px) {
   body.mobile-menu-open { overflow: hidden; }
@@ -176,9 +170,6 @@ h1, h2, h3, p { margin-top: 0; }
   .nav-link:hover, .nav-link.active { background: transparent; color: var(--green-dark); }
   .sidebar-bottom { display: flex; width: 100%; align-items: stretch; flex-direction: column; gap: 14px; margin: auto 0 0; }
   .site-search { width: 100%; flex: 0 0 auto; min-width: 0; max-width: none; }
-  .theme-toggle { width: 100%; justify-content: space-between; gap: 8px; padding: 8px 0; font-size: 13px; }
-  .toggle-track { width: 27px; height: 15px; }
-  .toggle-track span { width: 11px; height: 11px; }
   .main-content { padding-right: 14px; padding-left: 14px; }
   .empty-main { min-height: calc(100vh - 104px); }
   .contact-section { gap: 34px; margin: 32px auto; }
@@ -190,7 +181,7 @@ h1, h2, h3, p { margin-top: 0; }
   .contact-field-full { grid-column: auto; }
   .contact-submit { width: 100%; }
   .contact-map iframe { height: 320px; }
-  .site-footer { margin-top: 40px; padding: 14px; }
+  .site-footer { padding: 14px; }
   .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; padding: 25px 1px 18px; }
   .footer-company { grid-column: 1 / -1; gap: 10px; }
   .footer-wordmark strong { font-size: 16px; }
@@ -488,7 +479,7 @@ h1, h2, h3, p { margin-top: 0; }
 .article-breadcrumb a { color: var(--text); }
 .article-breadcrumb a:hover { text-decoration: underline; }
 .article-breadcrumb > span[aria-hidden="true"] { color: var(--muted); }
-.article-detail { width: min(100%, 960px); margin: 0 auto 100px; }
+.article-detail { width: min(100%, 960px); margin: 0 auto; }
 .article-detail h1 { margin: 0 0 25px;   font-family: "Roboto", sans-serif; font-size: clamp(30px, 5vw, 48px); line-height: 1.2; overflow-wrap: anywhere; }
 .article-detail-image { display: block; width: 100%; max-width: 960px; height: auto; margin: 0 0 28px; border-radius: 12px; object-fit: contain; }
 .article-detail-body { color: var(--text); font-size: 15px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
