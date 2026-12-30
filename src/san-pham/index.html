@@ -3,31 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Các sản phẩm của Pharmebrid." />
-    <title>Sản phẩm — Pharmebrid</title>
-    <link rel="icon" type="image/png" href="%BASE_URL%logo.png" />
-    <link rel="apple-touch-icon" href="%BASE_URL%logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <meta
+      name="description"
+      content="Danh mục dược phẩm, thiết bị y tế và thực phẩm chức năng do Công ty TNHH Pharmebrid phân phối."
+    />
+    <title>Sản phẩm | Pharmebrid</title>
+
+    <!-- Open Graph (Hiển thị đẹp khi chia sẻ qua Zalo/Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pharmebrid.vn/san-pham/" />
+    <meta property="og:site_name" content="Pharmebrid" />
+    <meta property="og:title" content="Sản phẩm | Pharmebrid" />
+    <meta
+      property="og:description"
+      content="Danh mục dược phẩm, thiết bị y tế và thực phẩm chức năng do Công ty TNHH Pharmebrid phân phối."
+    />
+    <meta property="og:image" content="https://pharmebrid.vn/logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
     <script src="%BASE_URL%theme.js"></script>
     <link rel="stylesheet" href="../style.css" />
     <script type="module" src="../app.js"></script>
     <script type="module" src="../articles.js"></script>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co;">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co;"
+    />
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
-  <link rel="apple-touch-icon" href="%BASE_URL%favicon.png" />
-</head>
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.png" />
+  </head>
   <body>
     <div class="page-shell">
       <aside class="sidebar" aria-label="Điều hướng chính">
         <a class="brand" href="../" aria-label="Pharmebrid, về trang chủ">
           <picture class="brand-logo">
-            <img src="%BASE_URL%assets/pharmebrid-logo-transparent.png" alt="Pharmebrid — Connecting values, building trust" />
+            <img
+              src="%BASE_URL%assets/pharmebrid-logo-transparent.png"
+              alt="Pharmebrid — Connecting values, building trust"
+            />
           </picture>
         </a>
 
-        <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu-panel" aria-label="Mở menu">
+        <button
+          class="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="Mở menu"
+        >
           <span></span><span></span><span></span>
         </button>
         <button class="mobile-menu-backdrop" type="button" aria-label="Đóng menu" hidden></button>
@@ -46,9 +74,32 @@
           <div class="sidebar-bottom">
             <form class="site-search" action="%BASE_URL%bai-viet/" method="get" role="search" aria-label="Tìm bài viết">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <input id="site-search-input" type="search" name="q" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm" />
+              <input
+                id="site-search-input"
+                type="search"
+                name="q"
+                placeholder="Tìm sản phẩm..."
+                aria-label="Tìm sản phẩm"
+              />
             </form>
-            <button type="button" role="switch" class="theme-switch" aria-checked="false" aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối"><span class="theme-switch-check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span></button>
+            <button
+              type="button"
+              role="switch"
+              class="theme-switch"
+              aria-checked="false"
+              aria-label="Chuyển sang giao diện tối"
+              title="Chuyển sang giao diện tối"
+            >
+              <span class="theme-switch-check">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+                </svg>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              </span>
+            </button>
           </div>
         </div>
       </aside>
@@ -97,7 +148,6 @@
               <a href="#">Nhân sự</a>
               <a href="../lien-he/">Liên hệ</a>
             </nav>
-            
           </div>
         </footer>
       </main>
@@ -131,7 +181,3 @@
     </nav>
   </body>
 </html>
-
-
-
-
