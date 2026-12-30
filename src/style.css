@@ -451,11 +451,11 @@ p {
 .footer-zalo-col { align-self: center; }
 .footer-zalo-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto auto;
   align-items: center;
-  gap: 8px;
-  max-width: 310px;
-  padding: 10px 12px;
+  gap: 18px;
+  width: fit-content;
+  padding: 10px 14px;
   border: 1px solid #e5e7eb;
   border-radius: 0;
   background: #ffffff;
@@ -657,7 +657,7 @@ p {
 
   .main-nav {
     gap: 2px;
-    margin-left: 50px;
+    align-self: center;
   }
 
   .nav-link {
