@@ -176,7 +176,8 @@ button {
 .main-content {
   max-width: 1560px;
   min-height: 100vh;
-  margin: 0 auto;
+  align-self: flex-end;
+  margin: 0 0 0 auto;
   padding: 0 37px;
 }
 
@@ -453,7 +454,7 @@ p {
   display: grid;
   grid-template-columns: auto auto;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   width: fit-content;
   padding: 16px;
   border: 1px solid #e5e7eb;
