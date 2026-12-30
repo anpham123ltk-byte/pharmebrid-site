@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://pharmebrid.vn/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://pharmebrid.vn/bai-viet/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharmebrid.vn/san-pham/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharmebrid.vn/tuyen-dung/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pharmebrid.vn/gioi-thieu/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pharmebrid.vn/lien-he/</loc>
+    <priority>0.7</priority>
+  </url>
+</urlset>
