@@ -83,7 +83,7 @@ h1, h2, h3, p { margin-top: 0; }
 .site-footer { position: relative; isolation: isolate; margin: 0; padding: 24px; border-radius: 14px; background: transparent; }
 .empty-main > .site-footer { margin-top: auto; margin-bottom: 0; }
 .site-footer::before { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; background: var(--surface-soft); content: ""; transform: translateX(-50%); }
-.footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 31px 2px 25px; }
+.footer-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding: 31px 90px 25px 2px; }
 .footer-company, .footer-links { min-width: 0; }
 .footer-company { display: flex; align-items: flex-start; flex-direction: column; gap: 15px; }
 .footer-wordmark { display: grid; gap: 5px; }
@@ -97,6 +97,7 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-links h2 { margin: 0 0 3px; color: var(--green-dark);   font-family: "Roboto", sans-serif; font-size: 13px; font-weight: 800; }
 .footer-links a { color: var(--muted); font-size: 11px; transition: color .2s; }
 .footer-links a:hover { color: var(--green-dark); }
+.footer-zalo-qr { display: block; width: 112px; height: 112px; object-fit: contain; border-radius: 8px; }
 
 :root.dark {
   color-scheme: dark;
@@ -189,6 +190,7 @@ h1, h2, h3, p { margin-top: 0; }
   .footer-links { gap: 9px; }
   .footer-links h2 { font-size: 11px; }
   .footer-links a, .footer-contact-list > a, .footer-contact-list > span { font-size: 10px; }
+  .footer-zalo-qr { width: 96px; height: 96px; }
 }
 .contact-widget {
   position: fixed;
