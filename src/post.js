@@ -7,19 +7,20 @@ const articleContent = document.querySelector("#article-content");
 const articleTitle = document.querySelector("#article-title");
 const articleDate = document.querySelector("#article-date");
 const articleBody = document.querySelector("#article-body");
+const productIntro = document.querySelector("#product-intro");
 const photoGrid = document.querySelector("#fb-photo-grid");
 const articleBreadcrumbTitle = document.querySelector("#article-breadcrumb-title");
 const articleBreadcrumbSectionLink = document.querySelector("#article-breadcrumb-section-link");
 
-function renderArticleBody(body) {
+function renderArticleBody(body, { skipIntro = false } = {}) {
   const parsedBody = parseArticleBody(body);
   if (parsedBody.format === "legacy") {
     articleBody.textContent = parsedBody.text;
-    return;
+    return parsedBody;
   }
 
   const content = document.createDocumentFragment();
-  if (parsedBody.intro.trim()) {
+  if (!skipIntro && parsedBody.intro.trim()) {
     const introduction = document.createElement("p");
     introduction.textContent = parsedBody.intro;
     content.append(introduction);
@@ -39,6 +40,7 @@ function renderArticleBody(body) {
     }
   }
   articleBody.replaceChildren(content);
+  return parsedBody;
 }
 
 async function loadArticle() {
@@ -127,12 +129,45 @@ async function loadArticle() {
       }
     });
 
-    articleDate.textContent = new Date(post.published_at).toLocaleDateString("vi-VN", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-    renderArticleBody(post.body);
+    articleDate.textContent = post.published_at
+      ? new Date(post.published_at).toLocaleDateString("vi-VN", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+      : "";
+    articleDate.hidden = !articleDate.textContent;
+
+    articleContent.classList.toggle("is-product", isProduct);
+    const parsedBody = renderArticleBody(post.body, { skipIntro: isProduct });
+
+    if (isProduct) {
+      let hero = articleContent.querySelector(".product-hero");
+      if (!hero) {
+        hero = document.createElement("div");
+        hero.className = "product-hero";
+        const heroMedia = document.createElement("div");
+        heroMedia.className = "product-hero-media";
+        const heroInfo = document.createElement("div");
+        heroInfo.className = "product-hero-info";
+        heroMedia.append(photoGrid);
+        heroInfo.append(articleDate, articleTitle, productIntro);
+        hero.append(heroMedia, heroInfo);
+        articleContent.prepend(hero);
+      }
+
+      const introText = parsedBody.format === "structured" ? parsedBody.intro.trim() : "";
+      if (introText) {
+        productIntro.textContent = introText;
+        productIntro.hidden = false;
+      } else {
+        productIntro.textContent = "";
+        productIntro.hidden = true;
+      }
+    } else {
+      productIntro.textContent = "";
+      productIntro.hidden = true;
+    }
     const extras = Array.isArray(post.extra_images) ? post.extra_images : [];
     const allImages = [post.cover_image_path, ...extras].filter(Boolean);
     const unique = [...new Set(allImages)];
