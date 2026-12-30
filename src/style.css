@@ -97,21 +97,7 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-links h2 { margin: 0 0 3px; color: var(--green-dark);   font-family: "Roboto", sans-serif; font-size: 13px; font-weight: 800; }
 .footer-links a { color: var(--muted); font-size: 11px; transition: color .2s; }
 .footer-links a:hover { color: var(--green-dark); }
-.footer-zalo-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  padding: 7px 14px;
-  border-radius: 8px;
-  background: #e6f2ff;
-  color: #0b5ed7;
-  font-size: 11px;
-  font-weight: 600;
-  transition: background .2s, color .2s, transform .2s;
-}
-.footer-zalo-btn:hover { background: #d0e7ff; color: #084298; transform: translateY(-1px); }
-:root.dark body .footer-zalo-btn { background: #1e3a5f; color: #8cc4ff; }
-:root.dark body .footer-zalo-btn:hover { background: #274b7a; color: #b8dcff; }
+.footer-zalo-qr { display: block; width: 112px; height: 112px; object-fit: contain; border-radius: 8px; }
 
 :root.dark {
   color-scheme: dark;
@@ -204,6 +190,7 @@ h1, h2, h3, p { margin-top: 0; }
   .footer-links { gap: 9px; }
   .footer-links h2 { font-size: 11px; }
   .footer-links a, .footer-contact-list > a, .footer-contact-list > span { font-size: 10px; }
+  .footer-zalo-qr { width: 96px; height: 96px; }
 }
 .contact-widget {
   position: fixed;
