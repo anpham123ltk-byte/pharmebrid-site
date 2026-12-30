@@ -97,8 +97,6 @@ h1, h2, h3, p { margin-top: 0; }
 .footer-links h2 { margin: 0 0 3px; color: var(--green-dark);   font-family: "Roboto", sans-serif; font-size: 13px; font-weight: 800; }
 .footer-links a { color: var(--muted); font-size: 11px; transition: color .2s; }
 .footer-links a:hover { color: var(--green-dark); }
-.footer-zalo-qr { display: block; width: 112px; height: 112px; object-fit: contain; border-radius: 8px; }
-
 :root.dark {
   color-scheme: dark;
   --page: #0B131E;
@@ -190,8 +188,7 @@ h1, h2, h3, p { margin-top: 0; }
   .footer-links { gap: 9px; }
   .footer-links h2 { font-size: 11px; }
   .footer-links a, .footer-contact-list > a, .footer-contact-list > span { font-size: 10px; }
-  .footer-zalo-qr { width: 96px; height: 96px; }
-}
+  }
 .contact-widget {
   position: fixed;
   right: 35px;
