@@ -16,7 +16,7 @@ export default defineConfig({
   root: sourceDirectory,
   envDir: rootDirectory,
   publicDir: publicDirectory,
-  base: "/pharmebrid-site/",
+  base: "/",
   build: {
     outDir: resolve(rootDirectory, "dist"),
     emptyOutDir: true,
