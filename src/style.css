@@ -360,12 +360,7 @@ p {
   transform: translateX(-50%);
 }
 
-.footer-columns {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 0.85fr)) minmax(300px, 1.45fr);
-  gap: 24px;
-  padding: 31px 90px 25px 2px;
-}
+.footer-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 31px 2px 25px; }
 
 .footer-company,
 .footer-links {
